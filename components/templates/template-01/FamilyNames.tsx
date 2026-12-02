@@ -28,7 +28,7 @@ function ParentCard({ name, parents, label, theme }: { name: string; parents: st
       <p className="italic mb-2" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1.1rem, 3vw, 1.35rem)', color: theme.ink }}>
         {name}
       </p>
-      <p style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1rem, 3.4vw, 1.1rem)', color: withAlpha(theme.ink, 0.8), lineHeight: 1.6 }}>{parents}</p>
+      <p style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1rem, 3.4vw, 1.1rem)', color: withAlpha(theme.ink, 0.8), lineHeight: 1.6, whiteSpace: 'pre-line' }}>{parents}</p>
     </motion.div>
   )
 }
