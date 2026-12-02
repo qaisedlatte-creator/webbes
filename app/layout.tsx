@@ -36,6 +36,8 @@ export const metadata: Metadata = {
   ],
   robots: { index: true, follow: true },
   metadataBase: new URL('https://www.webbes.in'),
+  // 3 Dec 2026: Meta business domain verification for webbes.in (Tech Provider / App Review)
+  verification: { other: { 'facebook-domain-verification': 'njgya7zifjt87954gkfj666o69idtl' } },
   alternates: { canonical: 'https://www.webbes.in/' },
   openGraph: {
     type: 'website',

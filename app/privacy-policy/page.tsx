@@ -83,6 +83,30 @@ export default function PrivacyPolicyPage() {
           </p>
         </Section>
 
+        <Section title="WhatsApp Business Messaging">
+          <p>
+            Webbes builds and runs WhatsApp automations (for example AI replies, order and booking updates) for
+            businesses, using Meta&apos;s official WhatsApp Business Platform. When you message a WhatsApp number that
+            Webbes operates for itself or for a client business, we process:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Your WhatsApp number, profile name, and the messages, voice notes, and files you send</li>
+            <li>Delivery and read status information provided by Meta</li>
+          </ul>
+          <p>
+            We use this only to reply to you, deliver the service the business offers you, and keep a conversation
+            history for that business. Messages pass through Meta&apos;s WhatsApp Business Platform, our automation
+            servers (n8n, hosted by PikaPods in the EU), and AI providers that generate or transcribe replies (such as
+            Google Gemini and Anthropic). We do not sell this data or use it for advertising. The client business you
+            are talking to is responsible for its own use of your data; Webbes processes it on their behalf.
+          </p>
+          <p>
+            To stop messages, reply STOP. To have your WhatsApp conversation data deleted, email us at the address
+            below with your WhatsApp number and we will delete it within 30 days, except where the law requires us to
+            keep it.
+          </p>
+        </Section>
+
         <Section title="Your Rights">
           <p>
             You can request access to, correction of, or deletion of your personal data by contacting us using the
