@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { ColorPreset } from '@/lib/templates/types'
 import { withAlpha } from '@/lib/templates/color'
@@ -15,45 +15,43 @@ export default function MusicToggle({ src, theme }: { src: string; theme: ColorP
     return () => clearTimeout(t)
   }, [])
 
-  const startOnGesture = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio || playing) return
-    audio
-      .play()
-      .then(() => {
-        setPlaying(true)
-        document.removeEventListener('click', startOnGesture)
-        document.removeEventListener('touchstart', startOnGesture)
-      })
-      .catch(() => {})
-  }, [playing])
-
+  // iOS Safari: touchstart is NOT a user activation, so play() was rejected and the once-listener was used up.
+  // Listen on real activation events (pointerup / touchend / click, capture phase so nothing can stop them),
+  // keep listening until play() actually succeeds, then remove them.
+  const playingRef = useRef(false)
+  const btnRef = useRef<HTMLButtonElement | null>(null)
   useEffect(() => {
-    document.addEventListener('click', startOnGesture, { once: true })
-    document.addEventListener('touchstart', startOnGesture, { once: true })
-    return () => {
-      document.removeEventListener('click', startOnGesture)
-      document.removeEventListener('touchstart', startOnGesture)
+    const events = ['pointerup', 'touchend', 'click', 'keydown'] as const
+    const remove = () => events.forEach((e) => window.removeEventListener(e, start, true))
+    function start(ev: Event) {
+      if (btnRef.current && ev.target instanceof Node && btnRef.current.contains(ev.target)) return // the button handles its own tap
+      const audio = audioRef.current
+      if (!audio || playingRef.current) return remove()
+      const p = audio.play()
+      if (p && typeof p.then === 'function') {
+        p.then(() => { playingRef.current = true; setPlaying(true); remove() }).catch(() => {})
+      }
     }
-  }, [startOnGesture])
+    events.forEach((e) => window.addEventListener(e, start, true))
+    return remove
+  }, [src])
 
-  const toggle = () => {
+  const toggle = (ev: React.MouseEvent) => {
+    ev.stopPropagation()
     const audio = audioRef.current
     if (!audio) return
-    if (playing) {
+    if (!audio.paused) {
       audio.pause()
+      playingRef.current = true // user chose pause: don't auto-restart on the next tap
       setPlaying(false)
     } else {
-      audio.play().catch(() => {})
-      setPlaying(true)
+      audio.play().then(() => { playingRef.current = true; setPlaying(true) }).catch(() => setPlaying(false))
     }
   }
 
   return (
     <>
-      <audio ref={audioRef} loop preload="auto">
-        <source src={src} />
-      </audio>
+      <audio key={src} ref={audioRef} src={src} loop preload="auto" playsInline />
 
       <AnimatePresence>
         {visible && (
@@ -62,6 +60,7 @@ export default function MusicToggle({ src, theme }: { src: string; theme: ColorP
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.6, y: 16 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            ref={btnRef}
             onClick={toggle}
             aria-label={playing ? 'Pause music' : 'Play music'}
             style={{
