@@ -12,6 +12,7 @@ interface Props {
   brideParents: string
   groomParents: string
   theme: ColorPreset
+  groomFirst?: boolean
 }
 
 function ParentCard({ name, parents, label, theme }: { name: string; parents: string; label: string; theme: ColorPreset }) {
@@ -27,12 +28,12 @@ function ParentCard({ name, parents, label, theme }: { name: string; parents: st
       <p className="italic mb-2" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1.1rem, 3vw, 1.35rem)', color: theme.ink }}>
         {name}
       </p>
-      <p style={{ fontFamily: 'var(--invite-serif)', fontSize: '0.85rem', color: withAlpha(theme.ink, 0.55), lineHeight: 1.6 }}>{parents}</p>
+      <p style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1rem, 3.4vw, 1.1rem)', color: withAlpha(theme.ink, 0.8), lineHeight: 1.6 }}>{parents}</p>
     </motion.div>
   )
 }
 
-export default function FamilyNames({ brideName, groomName, brideParents, groomParents, theme }: Props) {
+export default function FamilyNames({ brideName, groomName, brideParents, groomParents, theme, groomFirst }: Props) {
   if (!brideParents.trim() && !groomParents.trim()) return null
 
   return (
@@ -45,7 +46,8 @@ export default function FamilyNames({ brideName, groomName, brideParents, groomP
             <div className="h-px w-14" style={{ background: `linear-gradient(to left, transparent, ${withAlpha(theme.gold, 0.42)})` }} />
           </motion.div>
 
-          <div className="flex flex-col md:flex-row gap-5 md:gap-6">
+          {/* 2 Dec 2026: groom's family first when the couple chose groomFirst */}
+          <div className={`flex gap-5 md:gap-6 ${groomFirst ? 'flex-col-reverse md:flex-row-reverse' : 'flex-col md:flex-row'}`}>
             {brideParents.trim() && <ParentCard name={brideName} parents={brideParents} label="Daughter of" theme={theme} />}
             {groomParents.trim() && <ParentCard name={groomName} parents={groomParents} label="Son of" theme={theme} />}
           </div>

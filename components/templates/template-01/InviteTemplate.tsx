@@ -165,6 +165,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
                   groomName={data.groomName || 'Groom'}
                   brideParents={data.brideParents}
                   groomParents={data.groomParents}
+                  groomFirst={data.nameOrder === 'groomFirst'}
                   theme={theme}
                 />
                 {data.showWeddingDetails && (
