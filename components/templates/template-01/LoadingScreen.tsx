@@ -158,7 +158,7 @@ export default function LoadingScreen({ brideName, groomName, monogram, invitati
                 textShadow: `0 2px 12px ${withAlpha(theme.accent, 0.15)}`,
               }}
             >
-              {brideName}<span style={{ margin: '0 0.3em' }}>&amp;</span>{groomName}
+              {brideName}<span style={{ margin: '0 0.3em 0 0.6em' }}>&amp;</span>{groomName}
             </h1>
 
             <p
