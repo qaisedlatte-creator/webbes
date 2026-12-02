@@ -78,7 +78,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
   // nameOrder swaps which real name lands in which slot.
   const [firstName, secondName] =
     data.nameOrder === 'groomFirst' ? [data.groomName || 'Groom', data.brideName || 'Bride'] : [data.brideName || 'Bride', data.groomName || 'Groom']
-  const monogram = `${initials(firstName)} & ${initials(secondName)}`
+  const monogram = data.monogram?.trim() || `${initials(firstName)} & ${initials(secondName)}`
   const eventLabel = data.eventLabel || terminology.eventLabel
   const heroSubtitle = data.heroSubtitle || terminology.heroSubtitle
   const closingLine = data.closingLine || terminology.closingLine

@@ -72,6 +72,8 @@ export interface InviteData {
   footerBlessing: string;
   /** Which name appears first everywhere the couple's names are shown together. */
   nameOrder: 'brideFirst' | 'groomFirst';
+  /** Optional custom monogram (e.g. "S S"). Blank/missing = initials of the two names in nameOrder. */
+  monogram?: string;
   /** Section visibility — Hero and RSVP (separately gated) are always on. */
   showCountdown: boolean;
   showWeddingDetails: boolean;
