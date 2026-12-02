@@ -2,20 +2,26 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
   { label: 'AI Automation', href: '/ai-automation' },
   { label: 'Wedding Invitations', href: '/wedding-invitations' },
   { label: 'Websites', href: '/portfolio' },
+  { label: 'Academy', href: '/academy' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ] as const
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
+  const [pastHeroScroll, setPastHero] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+  // White pages (Academy) have no dark hero, so the nav starts in its light style.
+  const lightPage = !!pathname?.startsWith('/academy')
+  const pastHero = pastHeroScroll || lightPage
 
   useEffect(() => {
     const onScroll = () => {
@@ -108,10 +114,13 @@ export default function Nav() {
             </svg>
           </a>
           <Link
-            href="/contact"
-            className="text-[12px] font-semibold bg-[#2563EB] text-white px-4 py-2 rounded-full hover:bg-[#1d4ed8] transition-colors duration-150"
+            href={lightPage ? '/academy#waitlist' : '/contact'}
+            className={cn(
+              'text-[12px] font-semibold text-white px-4 py-2 rounded-full transition-colors duration-150',
+              lightPage ? 'bg-[#0a0a0a] hover:bg-[#262626]' : 'bg-[#2563EB] hover:bg-[#1d4ed8]'
+            )}
           >
-            Get Started
+            {lightPage ? 'Join waitlist' : 'Get Started'}
           </Link>
         </div>
 

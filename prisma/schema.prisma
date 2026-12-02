@@ -66,3 +66,19 @@ model RsvpResponse {
 
   @@index([inviteId])
 }
+
+// Webbes Academy waitlist (webbes.in/academy). Table created additively with
+// raw SQL (RLS on, no policies), never via `prisma db push`: this database is
+// shared with the webbes-dashboard tables, which are not in this schema.
+model AcademyWaitlist {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String
+  email     String
+  stage     String // "zero" | "learning" | "freelancing" | "business"
+  source    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([whatsapp])
+}

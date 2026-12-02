@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/`, changeFrequency: 'weekly', priority: 1 },
     { url: `${BASE}/ai-automation`, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${BASE}/wedding-invitations`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE}/academy`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/templates`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/portfolio`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/work`, changeFrequency: 'monthly', priority: 0.6 },

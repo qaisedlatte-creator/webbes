@@ -4,6 +4,7 @@ const SERVICES_LINKS = [
   { label: 'AI Automation', href: '/ai-automation' },
   { label: 'Wedding Invitations', href: '/wedding-invitations' },
   { label: 'Websites', href: '/portfolio' },
+  { label: 'Webbes Academy', href: '/academy' },
   { label: 'All Services', href: '/services' },
 ]
 
