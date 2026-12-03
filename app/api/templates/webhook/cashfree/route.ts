@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getInvite, markInvitePaid } from '@/lib/templates/invites'
 import { verifyCashfreeWebhookSignature, inviteIdFromOrderId, getTotalPricePaise } from '@/lib/templates/cashfree'
 import { sendPurchaseEvent } from '@/lib/templates/meta-capi'
+import { KIT, isKitOrderId, isMockOrderId } from '@/lib/academy/kit'
 
 const SITE_ORIGIN = 'https://www.webbes.in'
 
@@ -27,6 +28,24 @@ export async function POST(req: NextRequest) {
 
   if (event.type === 'PAYMENT_SUCCESS_WEBHOOK' && event.data?.payment?.payment_status === 'SUCCESS') {
     const orderId: string | undefined = event.data?.order?.order_id
+
+    // Academy Reel Kit (order ids kit_...): delivery happens on the thank-you page
+    // (/academy/kit/thanks verifies with Cashfree and hands out a signed link), so
+    // the webhook only records the sale for Meta. Never touches invites.
+    if (orderId && isKitOrderId(orderId)) {
+      if (!isMockOrderId(orderId)) {
+        console.log('[templates/webhook/cashfree] Reel Kit sale', orderId)
+        const result = await sendPurchaseEvent({
+          inviteId: orderId,
+          valueInr: KIT.pricePaise / 100,
+          eventSourceUrl: `${SITE_ORIGIN}/academy/kit`,
+          whatsapp: event.data?.customer_details?.customer_phone ?? null,
+        })
+        if (!result.ok) console.error('[templates/webhook/cashfree] Meta CAPI (kit) failed', orderId, result.error)
+      }
+      return NextResponse.json({ received: true })
+    }
+
     const inviteId = orderId ? inviteIdFromOrderId(orderId) : null
 
     if (inviteId) {
