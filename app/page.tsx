@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import HeroCinematic from '@/components/HeroCinematic'
 import ChatWidget from '@/components/ai-demo/ChatWidget'
+import DemoPickerButton from '@/components/DemoPicker'
 import { TEMPLATE_VARIANTS } from '@/lib/templates/posterVariants'
 import { BASE_PRICE_INR, LIST_PRICE_INR, formatINR } from '@/lib/templates/pricing'
 
@@ -91,9 +92,9 @@ export default function HomePage() {
             I build the AI agent that replies instantly instead. Webbes — AI automation, wedding invitations, and websites. Kochi, India.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <a href="#ai-demo" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
-              Try the live demo ↓
-            </a>
+            <DemoPickerButton className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+              Try the live demo →
+            </DemoPickerButton>
           </div>
         </div>
       </HeroCinematic>

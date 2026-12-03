@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import DemoPickerButton from '@/components/DemoPicker'
 import { notFound } from 'next/navigation'
 import { BLOG_POSTS, getPost, getRelatedPosts } from '@/lib/blog/posts'
 
@@ -100,13 +101,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.55)', marginBottom: 20, lineHeight: 1.6 }}>
               Try the live AI automation demo — chat with a real working agent, no signup needed.
             </p>
-            <Link
-              href="/ai-automation#demo"
+            <DemoPickerButton
               className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full bg-accent text-ink hover:bg-accent-hover active:bg-accent-press transition-colors"
               style={{ fontFamily: "'Syne', sans-serif" }}
             >
               Try the live demo →
-            </Link>
+            </DemoPickerButton>
           </div>
 
           {/* Related posts */}

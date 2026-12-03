@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import HeroCinematic from '@/components/HeroCinematic'
 import ChatWidget from '@/components/ai-demo/ChatWidget'
+import DemoPickerButton from '@/components/DemoPicker'
 import { AI_AUTOMATION_FAQS } from '@/lib/ai-demo/faqs'
 
 const VP = { once: true, margin: '-60px' } as const
@@ -49,13 +50,12 @@ export default function AIAutomationClient() {
             I build the AI agent that replies instantly instead — qualifies the lead, books the appointment, and hands off to you only when it actually matters.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <a
-              href="#demo"
+            <DemoPickerButton
               className="glass-btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}
             >
-              Try the live demo ↓
-            </a>
+              Try the live demo →
+            </DemoPickerButton>
             <a
               href="https://wa.me/918075959157"
               target="_blank"
