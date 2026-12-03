@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
         <Section title="Contact Us">
           <p>
             For any privacy-related questions or requests, contact us at:{' '}
-            <a href="mailto:webbes.in@gmail.com" className="underline" style={{ color: '#2563EB' }}>
+            <a href="mailto:webbes.in@gmail.com" className="link-accent">
               webbes.in@gmail.com
             </a>
             .

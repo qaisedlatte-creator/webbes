@@ -36,6 +36,53 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Syne', var(--font-plus-jakarta), sans-serif;
 }
 
+/* ── Webbes accent: Signal Green #1FB259 (brand book v2, page 7) ─────────
+   Green fills ALWAYS take ink text: white on #1FB259 is 2.77:1 (fails AA),
+   ink is 7.14:1. Text/links on white use #137A3E (5.41:1). ─────────────── */
+:root {
+  --wb-accent:              #1FB259;
+  --wb-accent-hover:        #1A9E4F;
+  --wb-accent-press:        #178C46;
+  --wb-on-accent:           #0A0A0A;
+  --wb-accent-text:         #137A3E;
+  --wb-accent-text-hover:   #0F5C2E;
+  --wb-accent-on-dark:      #1FB259;
+  --wb-accent-on-dark-hover:#2BD46E;
+  --wb-focus:               #137A3E; /* 5.41:1 on white, 3.66:1 on ink: one ring works on both */
+}
+
+/* One keyboard focus ring for every link and button */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--wb-focus);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--wb-accent) !important;
+  color: var(--wb-on-accent) !important;
+  border-color: var(--wb-accent) !important;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn-primary:hover  { background: var(--wb-accent-hover) !important; border-color: var(--wb-accent-hover) !important; }
+.btn-primary:active { background: var(--wb-accent-press) !important; border-color: var(--wb-accent-press) !important; }
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] {
+  background: #D9D9D6 !important; border-color: #D9D9D6 !important;
+  color: #6B6B6B !important; cursor: not-allowed;
+}
+
+/* Ghost pill on dark sections: hover border goes green */
+.btn-ghost-dark { transition: border-color .15s ease, background-color .15s ease; }
+.btn-ghost-dark:hover { border-color: var(--wb-accent-on-dark) !important; background: rgba(255,255,255,0.12) !important; }
+
+.link-accent { color: var(--wb-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.link-accent:hover { color: var(--wb-accent-text-hover); }
+.link-accent-plain { color: var(--wb-accent-text); text-decoration: none; }
+.link-accent-plain:hover { color: var(--wb-accent-text-hover); text-decoration: underline; text-underline-offset: 3px; }
+
 /* ── Glass design tokens ─────────────────────────────────────────────────── */
 :root {
   --glass-bg:           rgba(255, 255, 255, 0.06);

@@ -102,8 +102,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </p>
             <Link
               href="/ai-automation#demo"
-              className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full"
-              style={{ fontFamily: "'Syne', sans-serif", background: '#2563EB', color: '#fff' }}
+              className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full bg-accent text-ink hover:bg-accent-hover active:bg-accent-press transition-colors"
+              style={{ fontFamily: "'Syne', sans-serif" }}
             >
               Try the live demo →
             </Link>

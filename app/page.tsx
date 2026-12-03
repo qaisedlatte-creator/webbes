@@ -91,7 +91,7 @@ export default function HomePage() {
             I build the AI agent that replies instantly instead. Webbes — AI automation, wedding invitations, and websites. Kochi, India.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <a href="#ai-demo" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: 'rgba(255,255,255,0.95)', border: '1.5px solid rgba(255,255,255,0.85)', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <a href="#ai-demo" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Try the live demo ↓
             </a>
           </div>
@@ -122,7 +122,7 @@ export default function HomePage() {
                 </motion.div>
               ))}
               <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.35, delay: 0.3 }} style={{ marginTop: 28 }}>
-                <Link href="/ai-automation" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
+                <Link href="/ai-automation" className="glass-btn btn-ghost-dark" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
                   See pricing & how it works →
                 </Link>
               </motion.div>
@@ -185,7 +185,7 @@ export default function HomePage() {
                 Full websites & e-commerce, when you need one.
               </h2>
             </div>
-            <Link href="/portfolio" className="text-sm font-semibold" style={{ fontFamily: "'Syne', sans-serif", color: '#2563EB' }}>
+            <Link href="/portfolio" className="text-sm font-semibold link-accent-plain" style={{ fontFamily: "'Syne', sans-serif" }}>
               See all sites →
             </Link>
           </div>
@@ -246,10 +246,10 @@ export default function HomePage() {
             Tell us about your project and we&apos;ll get back within 24 hours. No sales pitch — just straight talk.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.88rem', color: '#0a0a0a', background: 'rgba(255,255,255,0.95)', border: '1.5px solid rgba(255,255,255,0.85)', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}>
+            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.88rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}>
               Start a Project →
             </Link>
-            <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="glass-btn"
+            <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="glass-btn btn-ghost-dark"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1.5px solid rgba(255,255,255,0.15)', color: '#ffffff', padding: '13px 28px', fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.88rem', background: 'rgba(255,255,255,0.07)', borderRadius: 100, textDecoration: 'none' }}>
               Chat on WhatsApp
             </a>

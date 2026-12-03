@@ -51,8 +51,8 @@ export default function AIAutomationClient() {
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             <a
               href="#demo"
-              className="glass-btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: 'rgba(255,255,255,0.95)', border: '1.5px solid rgba(255,255,255,0.85)', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}
+              className="glass-btn btn-primary"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}
             >
               Try the live demo ↓
             </a>
@@ -60,7 +60,7 @@ export default function AIAutomationClient() {
               href="https://wa.me/918075959157"
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-btn"
+              className="glass-btn btn-ghost-dark"
               style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}
             >
               Chat on WhatsApp
@@ -159,8 +159,8 @@ export default function AIAutomationClient() {
             href="https://wa.me/918075959157"
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-btn"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#fff', background: 'linear-gradient(135deg, #2563EB, #1d4ed8)', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}
+            className="glass-btn btn-primary"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}
           >
             Get a quote on WhatsApp →
           </a>
@@ -201,7 +201,7 @@ export default function AIAutomationClient() {
             Tell me about your business and I&apos;ll show you exactly what an automation for it would look like.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#fff', background: '#0a0a0a', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Start a project →
             </Link>
             <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="glass-btn"

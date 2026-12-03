@@ -77,11 +77,11 @@ export default function RefundPolicyPage() {
         <Section title="Contact us">
           <p>
             For payment issues, questions, or anything not covered above, reach us at{' '}
-            <a href="mailto:webbes.in@gmail.com" className="underline" style={{ color: '#2563EB' }}>
+            <a href="mailto:webbes.in@gmail.com" className="link-accent">
               webbes.in@gmail.com
             </a>{' '}
             or on{' '}
-            <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: '#2563EB' }}>
+            <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="link-accent">
               WhatsApp
             </a>
             .

@@ -116,8 +116,8 @@ export default function Nav() {
           <Link
             href={lightPage ? '/academy#waitlist' : '/contact'}
             className={cn(
-              'text-[12px] font-semibold text-white px-4 py-2 rounded-full transition-colors duration-150',
-              lightPage ? 'bg-[#0a0a0a] hover:bg-[#262626]' : 'bg-[#2563EB] hover:bg-[#1d4ed8]'
+              'text-[12px] font-semibold px-4 py-2 rounded-full transition-colors duration-150',
+              lightPage ? 'text-white bg-[#0a0a0a] hover:bg-[#262626]' : 'text-ink bg-accent hover:bg-accent-hover active:bg-accent-press'
             )}
           >
             {lightPage ? 'Join waitlist' : 'Get Started'}
@@ -162,7 +162,7 @@ export default function Nav() {
         ))}
         <Link
           href="/contact"
-          className="mt-4 inline-flex justify-center text-[13px] font-semibold bg-[#2563EB] text-white px-6 py-3 rounded-full w-fit hover:bg-[#1d4ed8] transition-colors"
+          className="mt-4 inline-flex justify-center text-[13px] font-semibold bg-accent text-ink px-6 py-3 rounded-full w-fit hover:bg-accent-hover active:bg-accent-press transition-colors"
           onClick={() => setMobileOpen(false)}
         >
           Get Started

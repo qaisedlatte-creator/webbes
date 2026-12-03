@@ -220,19 +220,19 @@ export default function ContactPage() {
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' as const }}>
                 <button
                   type="submit"
+                  className="btn-primary"
                   style={{
-                    background: '#0a0a0a',
-                    color: '#ffffff',
-                    border: 'none',
+                    background: '#1FB259',
+                    color: '#0a0a0a',
+                    border: '1.5px solid #1FB259',
+                    borderRadius: 100,
+                    cursor: 'pointer',
                     padding: '14px 36px',
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: '0.88rem',
-                    transition: 'opacity 0.2s',
                     flexShrink: 0,
                   }}
-                  onMouseEnter={e => (e.currentTarget.style.opacity = '0.8')}
-                  onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
                 >
                   Send Message →
                 </button>
@@ -252,6 +252,8 @@ export default function ContactPage() {
                     fontWeight: 600,
                     fontSize: '0.88rem',
                     background: 'transparent',
+                    borderRadius: 100,
+                    textDecoration: 'none',
                     transition: 'border-color 0.2s',
                   }}
                   onMouseEnter={e => (e.currentTarget.style.borderColor = '#0a0a0a')}
