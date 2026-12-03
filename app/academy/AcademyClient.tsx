@@ -175,7 +175,7 @@ export default function AcademyClient() {
           <div>
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white py-1.5 pl-1.5 pr-4">
               <Logo size={26} />
-              <span className="text-[13px] font-semibold text-black/70">Webbes Academy · Batch 1 waitlist open</span>
+              <span className="text-[13px] font-semibold text-black/70">Webbes Academy · Batch 1 opens Sun 13 Dec, 7 PM IST</span>
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
@@ -193,7 +193,7 @@ export default function AcademyClient() {
               <a href="#waitlist" className="rounded-full bg-[#0a0a0a] px-6 py-3.5 text-[15px] font-bold text-white hover:-translate-y-px transition-transform">Join the waitlist</a>
               <a href={IG} target="_blank" rel="noopener noreferrer" className="rounded-full border border-black/15 px-6 py-3.5 text-[15px] font-semibold text-[#0a0a0a] hover:border-black/40">@webbes.academy</a>
             </div>
-            <p className="mt-4 text-[13px] text-black/45">Join the waitlist for the founding price.</p>
+            <p className="mt-4 text-[13px] text-black/45">Doors open Sun 13 Dec, 7 PM IST. The waitlist gets the link at 6 PM, with the founding price.</p>
           </div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative">
@@ -325,10 +325,10 @@ export default function AcademyClient() {
             <Label>Batch 1 waitlist</Label>
             <H2>Get in before the doors open.</H2>
             <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-black/60">
-              The waitlist hears the launch date first and gets the founding price before anyone else. The monthly community will be &#8377;199/month; the founding batch pays less.
+              Doors open Sunday 13 Dec at 7 PM IST. The waitlist gets the link an hour early, at 6 PM, and the founding price before anyone else. The monthly community will be &#8377;199/month; the founding batch pays less.
             </p>
             <ul className="mt-7 grid gap-3">
-              {['Launch date before it goes public', 'Founding batch price', 'The free one-page quote template'].map((x) => (
+              {['The link at 6 PM, an hour early', 'Founding batch price', 'The free one-page quote template'].map((x) => (
                 <li key={x} className="flex items-center gap-3 text-[15px] font-medium">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={OR} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                   {x}

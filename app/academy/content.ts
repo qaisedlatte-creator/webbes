@@ -32,7 +32,7 @@ export const FOR_WHO = [
 export const STEPS = [
   { title: 'Join the waitlist', desc: 'Two minutes. Name, WhatsApp, email and where you’re starting.' },
   { title: 'Get the free stuff first', desc: 'Comment QUOTE on any @webbes.academy reel for the one-page quote template we use with clients.' },
-  { title: 'Doors open to the list first', desc: 'Batch 1 opens to the waitlist before anyone else, with the founding price.' },
+  { title: 'Doors open to the list first', desc: 'Batch 1 opens Sun 13 Dec, 7 PM IST. The waitlist gets the link at 6 PM, with the founding price.' },
   { title: 'Build, then sell', desc: 'Course by course: websites, then AI video, then automation. Each one ends with a real offer you can sell.' },
   { title: 'Stay in the room', desc: 'A monthly community for members to share work, get feedback and post wins.' },
 ] as const
@@ -72,7 +72,7 @@ export const FAQS = [
   },
   {
     q: 'When does it open, and what does it cost?',
-    a: 'Batch 1 opens to the waitlist first. The monthly community will be ₹199/month, and the founding batch gets a lower founding price. Join the waitlist to hear the date and the founding price before anyone else.',
+    a: 'Batch 1 opens Sunday 13 Dec 2026 at 7 PM IST, and the waitlist gets the link an hour early, at 6 PM. The monthly community will be ₹199/month, and the founding batch gets a lower founding price. Join the waitlist to get it before anyone else.',
   },
   {
     q: 'Will I definitely get a paying client?',

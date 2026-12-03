@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: URL,
     title: 'Webbes Academy: websites, AI video & automation',
-    description: 'Learn the skills, then get your first paying client. Batch 1 waitlist is open.',
+    description: 'Learn the skills, then get your first paying client. Batch 1 opens Sun 13 Dec, 7 PM IST. Join the waitlist.',
     siteName: 'Webbes',
     locale: 'en_IN',
     images: [{ url: 'https://www.webbes.in/academy/og.png', width: 1200, height: 630, alt: 'Webbes Academy' }],
