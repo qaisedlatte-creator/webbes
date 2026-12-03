@@ -11,6 +11,7 @@ interface Props {
   brideName: string
   groomName: string
   monogram: string
+  monogramCaps?: boolean
   invitationLabel: string
   dateDotted: string
   theme: ColorPreset
@@ -32,7 +33,7 @@ const SCREEN_PETALS = Array.from({ length: 20 }, (_, i) => ({
   dark: i % 2 === 0,
 }))
 
-function WaxSeal({ monogram, theme }: { monogram: string; theme: ColorPreset }) {
+function WaxSeal({ monogram, theme, caps }: { monogram: string; theme: ColorPreset; caps?: boolean }) {
   return (
     <div
       style={{
@@ -52,8 +53,9 @@ function WaxSeal({ monogram, theme }: { monogram: string; theme: ColorPreset }) 
       <div style={{ position: 'absolute', inset: 9, borderRadius: '50%', border: `0.5px solid ${withAlpha(theme.gold, 0.2)}` }} />
       <span
         style={{
-          fontFamily: 'var(--invite-script)',
-          fontSize: 'clamp(1.7rem, 4.5vw, 2.3rem)',
+          fontFamily: caps ? 'var(--invite-heading)' : 'var(--invite-script)',
+          fontSize: caps ? 'clamp(1.35rem, 3.6vw, 1.8rem)' : 'clamp(1.7rem, 4.5vw, 2.3rem)',
+          ...(caps ? { textTransform: 'uppercase' as const, letterSpacing: '0.08em', fontStyle: 'normal' } : {}),
           color: withAlpha(theme.goldBright, 0.95),
           lineHeight: 1,
           position: 'relative',
@@ -67,7 +69,7 @@ function WaxSeal({ monogram, theme }: { monogram: string; theme: ColorPreset }) 
   )
 }
 
-export default function LoadingScreen({ brideName, groomName, monogram, invitationLabel, dateDotted, theme, onComplete }: Props) {
+export default function LoadingScreen({ brideName, groomName, monogram, monogramCaps, invitationLabel, dateDotted, theme, onComplete }: Props) {
   const [phase, setPhase] = useState<Phase>('sealed')
 
   const handleOpen = () => {
@@ -209,7 +211,7 @@ export default function LoadingScreen({ brideName, groomName, monogram, invitati
               </svg>
 
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ zIndex: 30 }}>
-                <WaxSeal monogram={monogram} theme={theme} />
+                <WaxSeal monogram={monogram} theme={theme} caps={monogramCaps} />
               </div>
 
               <motion.div

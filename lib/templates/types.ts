@@ -74,6 +74,8 @@ export interface InviteData {
   nameOrder: 'brideFirst' | 'groomFirst';
   /** Optional custom monogram (e.g. "S S"). Blank/missing = initials of the two names in nameOrder. */
   monogram?: string;
+  /** 'caps' = plain capital letters (serif, upright) instead of the script font. */
+  monogramStyle?: 'script' | 'caps';
   /** Section visibility — Hero and RSVP (separately gated) are always on. */
   showCountdown: boolean;
   showWeddingDetails: boolean;

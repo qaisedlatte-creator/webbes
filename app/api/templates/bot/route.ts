@@ -42,8 +42,16 @@ export async function POST(req: NextRequest) {
       colorPresetId: variant.kind === 'envelope' ? variant.colorPresetId : '',
     }
     const existing = await prisma.invite.findFirst({ where: { whatsapp, templateId: variant.id, status: { not: 'paid' } }, orderBy: { createdAt: 'desc' } })
+    // 4 Dec 2026 (Friday): a new bot preview must never wipe what the customer already asked for (name order, monogram,
+    // wording, parents, photos...). Keep the old data, overwrite only what the bot sends now; accept the extra fields too.
+    const prev = (existing?.data as Record<string, unknown>) || {}
+    const extra: Record<string, unknown> = {}
+    if (b.nameOrder === 'groomFirst' || b.nameOrder === 'brideFirst') extra.nameOrder = b.nameOrder
+    if (s(b.monogram, 12)) { extra.monogram = s(b.monogram, 12); if (/^[A-Z](\s*[&+]?\s*)[A-Z]$/.test(s(b.monogram, 12))) extra.monogramStyle = 'caps' }
+    if (b.monogramStyle === 'caps' || b.monogramStyle === 'script') extra.monogramStyle = b.monogramStyle
+    if (s(b.heroSubtitle, 160)) extra.heroSubtitle = s(b.heroSubtitle, 160)
     const invite = await upsertInvite({
-      id: existing?.id, templateId: variant.id, religion: variant.religion, data,
+      id: existing?.id, templateId: variant.id, religion: variant.religion, data: { ...prev, ...data, ...extra },
       whatsapp, contactName: s(b.contactName, 40) || undefined, rsvpEnabled: b.rsvp === true,
     })
     const row = await prisma.invite.update({

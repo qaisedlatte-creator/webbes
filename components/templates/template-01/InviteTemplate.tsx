@@ -80,7 +80,8 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
     data.nameOrder === 'groomFirst' ? [data.groomName || 'Groom', data.brideName || 'Bride'] : [data.brideName || 'Bride', data.groomName || 'Groom']
   const monogram = data.monogram?.trim() || `${initials(firstName)} & ${initials(secondName)}`
   const eventLabel = data.eventLabel || terminology.eventLabel
-  const heroSubtitle = data.heroSubtitle || terminology.heroSubtitle
+  // 4 Dec 2026: a custom event (e.g. Engagement) also changes the default hero line, e.g. '... celebrate our Engagement'
+  const heroSubtitle = data.heroSubtitle || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.heroSubtitle.replace(terminology.eventLabel, data.eventLabel) : terminology.heroSubtitle)
   const closingLine = data.closingLine || terminology.closingLine
   const footerBlessing = data.footerBlessing || terminology.footerBlessing
   const audioSrc = data.audioUrl || music.src
@@ -97,6 +98,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
           brideName={firstName}
           groomName={secondName}
           monogram={monogram}
+          monogramCaps={data.monogramStyle === 'caps'}
           invitationLabel={terminology.invitationLabel}
           dateDotted={formatDateDotted(data.date)}
           theme={theme}
