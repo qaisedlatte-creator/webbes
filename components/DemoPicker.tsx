@@ -16,12 +16,12 @@ export const DEMOS = [
   {
     keyword: 'RIDEZ',
     title: 'Car & bike dealer',
-    desc: 'Used cars and bikes: budget, model, test drive and a lead handed to sales.',
+    desc: 'Used cars and bikes: budget and model, then books a test ride or showroom visit.',
   },
   {
     keyword: 'RUHH',
-    title: 'Wedding planner',
-    desc: 'Event date, guests and packages with real prices, then books a call.',
+    title: 'Wedding photography',
+    desc: 'Packages with real prices, events to cover, and holds the wedding date.',
   },
 ] as const
 
@@ -194,7 +194,7 @@ export default function DemoPickerButton({ children, className, style }: Props) 
                 ))}
               </ul>
               <p style={{ fontSize: '0.74rem', color: 'rgba(10,10,10,0.5)', margin: '14px 2px 0', lineHeight: 1.5 }}>
-                On your own number it works without a keyword.
+                Your own agent runs on your business number, trained on your prices.
               </p>
               <style>{`.demo-pick:hover{border-color:#1FB259 !important;background:rgba(31,178,89,0.06)}.demo-pick:focus-visible{outline:2px solid #137A3E;outline-offset:2px}`}</style>
             </div>
