@@ -23,6 +23,13 @@ function isoDate(raw: string): string {
   return d.toISOString().slice(0, 10)
 }
 
+// 4 Dec 2026 (Friday): fields a human fixed by hand (data.lockedFields) are never overwritten by a later bot preview.
+function lockKeep(prev: Record<string, unknown>, next: Record<string, unknown>) {
+  const locked = Array.isArray(prev.lockedFields) ? (prev.lockedFields as string[]) : []
+  for (const k of locked) if (k in prev) next[k] = prev[k]
+  return next
+}
+
 export async function POST(req: NextRequest) {
   const key = process.env.BOT_KEY
   if (!key || req.headers.get('x-bot-key') !== key) return NextResponse.json({ error: 'unauthorised' }, { status: 401 })
@@ -51,7 +58,7 @@ export async function POST(req: NextRequest) {
     if (b.monogramStyle === 'caps' || b.monogramStyle === 'script') extra.monogramStyle = b.monogramStyle
     if (s(b.heroSubtitle, 160)) extra.heroSubtitle = s(b.heroSubtitle, 160)
     const invite = await upsertInvite({
-      id: existing?.id, templateId: variant.id, religion: variant.religion, data: { ...prev, ...data, ...extra },
+      id: existing?.id, templateId: variant.id, religion: variant.religion, data: lockKeep(prev, { ...prev, ...data, ...extra }),
       whatsapp, contactName: s(b.contactName, 40) || undefined, rsvpEnabled: b.rsvp === true,
     })
     const row = await prisma.invite.update({
