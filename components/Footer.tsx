@@ -83,10 +83,14 @@ export default function Footer() {
             className="block text-white/40 text-[13px] mb-2.5 hover:text-white transition-colors duration-150">
             Instagram
           </a>
-          <a href="mailto:webbes.in@gmail.com"
+          <Link href="/contact"
             className="block text-white/40 text-[13px] mb-2.5 hover:text-white transition-colors duration-150">
-            webbes.in@gmail.com
-          </a>
+            Send an enquiry
+          </Link>
+          <Link href="/book"
+            className="block text-white/40 text-[13px] mb-2.5 hover:text-white transition-colors duration-150">
+            Book a 10-min call
+          </Link>
           <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer"
             className="block text-white/40 text-[13px] mb-2.5 hover:text-white transition-colors duration-150">
             WhatsApp

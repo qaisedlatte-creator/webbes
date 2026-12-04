@@ -82,3 +82,67 @@ model AcademyWaitlist {
   @@index([createdAt])
   @@index([whatsapp])
 }
+
+// webbes-site agent, 5 Dec 2026. Tables created additively with raw SQL (RLS on, no policies), never `prisma db push`.
+// Website enquiries from the /contact form.
+model WebbesLead {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String
+  email     String
+  need      String
+  budget    String?
+  source    String?
+  page      String?
+  isTest    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+// 10-minute calls booked on /book. slotStart is stored in UTC.
+model CallBooking {
+  id        String   @id @default(cuid())
+  name      String
+  whatsapp  String
+  email     String
+  business  String
+  note      String?
+  slotStart DateTime @unique
+  status    String   @default("booked") // booked | cancelled | done
+  source    String?
+  isTest    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// Private quote links at /q/<number>-<slug>. Amounts are whole currency units (rupees, AED...).
+model WebbesQuote {
+  id           String      @id @default(cuid())
+  number       String      @unique
+  slug         String      @unique
+  client       String
+  title        String
+  items        Json // [{ name, detail?, qty, price }]
+  currency     String      @default("INR")
+  total        Int
+  validUntil   DateTime
+  notes        String?
+  payUrl       String?
+  status       String      @default("sent") // sent | accepted | paid | lost | test
+  isTest       Boolean     @default(false)
+  viewCount    Int         @default(0)
+  lastViewedAt DateTime?
+  createdAt    DateTime    @default(now())
+  views        QuoteView[]
+}
+
+model QuoteView {
+  id        String      @id @default(cuid())
+  quoteId   String
+  quote     WebbesQuote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  userAgent String?
+  country   String?
+  createdAt DateTime    @default(now())
+
+  @@index([quoteId])
+}

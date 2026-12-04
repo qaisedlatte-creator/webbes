@@ -61,8 +61,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${dmSans.variable}`}>
       <head>
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-        <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <meta name="theme-color" content="#ffffff" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <script
           type="application/ld+json"
@@ -73,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'Organization',
                 name: 'Webbes',
                 url: 'https://webbes.in',
-                logo: 'https://webbes.in/favicon.png',
+                logo: 'https://www.webbes.in/logo-sharp.png',
                 email: 'webbes.in@gmail.com',
                 foundingLocation: {
                   '@type': 'Place',
@@ -103,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   'Webbes is a digital agency based in Kochi, Kerala, India. We build websites, set up e-commerce stores, automate businesses with AI, and get you found on Google and AI search engines.',
                 url: 'https://webbes.in',
                 email: 'webbes.in@gmail.com',
-                image: 'https://webbes.in/favicon.png',
+                image: 'https://www.webbes.in/logo-sharp.png',
                 priceRange: '$$',
                 currenciesAccepted: 'INR, AED, USD',
                 address: {

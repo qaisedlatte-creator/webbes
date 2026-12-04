@@ -20,7 +20,7 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
   // White pages (Academy) have no dark hero, so the nav starts in its light style.
-  const lightPage = !!pathname?.startsWith('/academy')
+  const lightPage = !!pathname && ['/academy', '/book'].some(p => pathname.startsWith(p))
   const pastHero = pastHeroScroll || lightPage
 
   useEffect(() => {
@@ -66,8 +66,8 @@ export default function Nav() {
           aria-label="Webbes — Home"
         >
           <svg className="w-[26px] h-[26px]" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <g stroke="currentColor" strokeWidth="16" fill="none">
-              <rect x="24" y="24" width="152" height="152" rx="32" />
+            <g stroke="currentColor" strokeWidth="16" fill="none" strokeLinejoin="miter">
+              <rect x="24" y="24" width="152" height="152" />
               <line x1="100" y1="176" x2="100" y2="60" />
               <line x1="100" y1="120" x2="176" y2="120" />
             </g>
