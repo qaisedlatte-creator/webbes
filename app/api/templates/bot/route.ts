@@ -1,5 +1,6 @@
 // 2 Dec 2026 (Friday): server-to-server API for the WhatsApp wedding bot (n8n). Secured by the x-bot-key header (env BOT_KEY).
-//   { action: 'preview', variant, whatsapp, contactName, brideName, groomName, date, time, venue, venueCity, eventLabel, rsvp }
+//   { action: 'preview', variant, whatsapp, contactName, brideName, groomName, date, time, venue, venueCity, eventLabel, rsvp,
+//     optional: nameOrder, monogram, monogramStyle, heroSubtitle, endDate, venueAddress, groomParents, brideParents, mapsUrl }
 //      -> creates (or updates, same whatsapp + variant) a DRAFT invite and returns its watermarked preview link
 //         (previewUrl = /templates/share/<token>: watermark, no self-serve pay bar, so the customer never sees builder prices).
 //         The abandoned-cart reminder is switched off for bot invites (the bot does its own follow-ups).
@@ -57,6 +58,12 @@ export async function POST(req: NextRequest) {
     if (s(b.monogram, 12)) { extra.monogram = s(b.monogram, 12); if (/^[A-Z](\s*[&+]?\s*)[A-Z]$/.test(s(b.monogram, 12))) extra.monogramStyle = 'caps' }
     if (b.monogramStyle === 'caps' || b.monogramStyle === 'script') extra.monogramStyle = b.monogramStyle
     if (s(b.heroSubtitle, 160)) extra.heroSubtitle = s(b.heroSubtitle, 160)
+    // 4 Dec 2026 (Friday, patch 24): a second event (reception on another date/venue) + parents + map pin, like the hand fixes.
+    if (s(b.endDate, 40)) { const e = isoDate(s(b.endDate, 40)); if (/^\d{4}-\d{2}-\d{2}$/.test(e)) extra.endDate = e }
+    if (s(b.venueAddress, 200)) extra.venueAddress = s(b.venueAddress, 200)
+    if (s(b.groomParents, 120)) extra.groomParents = s(b.groomParents, 120)
+    if (s(b.brideParents, 120)) extra.brideParents = s(b.brideParents, 120)
+    if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i.test(s(b.mapsUrl, 200))) extra.mapsUrl = s(b.mapsUrl, 200)
     const invite = await upsertInvite({
       id: existing?.id, templateId: variant.id, religion: variant.religion, data: lockKeep(prev, { ...prev, ...data, ...extra }),
       whatsapp, contactName: s(b.contactName, 40) || undefined, rsvpEnabled: b.rsvp === true,
