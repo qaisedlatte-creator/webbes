@@ -60,7 +60,8 @@ export default function HeroCinematic({ text, speed = 18, children }: Props) {
           margin: 0,
         }}
       >
-        {displayed}
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true">{displayed}</span>
         {/* Blinking cursor — 0.6s interval, hides once sub-content shows */}
         <span
           aria-hidden="true"

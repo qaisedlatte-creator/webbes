@@ -1,0 +1,81 @@
+{
+  "slug": "whatsapp-business-app-vs-api",
+  "title": "WhatsApp Business App vs WhatsApp Business API: Which One Does Your Business Need?",
+  "description": "A plain-English comparison of the free WhatsApp Business app and the WhatsApp Business API (Business Platform) for small businesses in Kerala and the UAE: limits, costs, automation and when to switch.",
+  "keyword": "WhatsApp Business API vs WhatsApp Business app",
+  "date": "2026-12-05",
+  "readMinutes": 7,
+  "intro": [
+    "Almost every small business in Kerala and the Gulf already uses WhatsApp Business. It is free, it is on the owner's phone, and customers are used to it. Then the business grows. Messages pile up, two staff need to reply from the same number, and someone suggests \"getting the API\". That word scares people, because it sounds expensive and technical.",
+    "This post explains the difference in plain terms, what each one costs, and how to tell which one your business actually needs right now."
+  ],
+  "sections": [
+    {
+      "heading": "The WhatsApp Business app, in one paragraph",
+      "paragraphs": [
+        "The WhatsApp Business app is the green app with the B icon that you install on a phone. It gives you a business profile, a catalogue, quick replies, labels, a greeting message and an away message. It is free. It is designed for a person replying by hand, and it works well for a shop or a consultant handling a manageable number of chats a day."
+      ]
+    },
+    {
+      "heading": "The WhatsApp Business API, in one paragraph",
+      "paragraphs": [
+        "The WhatsApp Business API (Meta now calls it the WhatsApp Business Platform, or Cloud API) has no app of its own. Instead, your WhatsApp number is connected to software: a shared team inbox, a CRM, or an AI agent. That software can read incoming messages and send replies automatically, at any hour, from the same number your customers already know. It is how businesses run things like instant replies, booking confirmations, order updates and payment links."
+      ]
+    },
+    {
+      "heading": "The real differences that matter day to day",
+      "paragraphs": [
+        "Automation: the app can send a fixed greeting or away message. That is all. The API can reply to each message based on what the customer actually asked, look up prices or free slots, take a booking and alert you about a serious lead. This is the core reason businesses move to the API.",
+        "Team use: the app is tied to one phone, with a small number of linked devices. With the API, several staff can work from one shared inbox, see who replied to whom, and pick up a chat where a colleague left off.",
+        "Messaging rules: on the API, when a customer messages you, you have a 24 hour window to reply freely. Outside that window, or when you message someone first, you must use a pre-approved message template, such as a booking reminder or an order update. This rule exists to stop spam, and it is why you cannot blast random promotional messages from the API.",
+        "Cost: the app is free. With the API, Meta charges per template message that you send, at rates that depend on the category (marketing, utility, authentication) and the customer's country. Replies inside the 24 hour window to customers who messaged you first are generally free. On top of that you pay for whatever software sits on the number, such as an inbox or an AI agent."
+      ]
+    },
+    {
+      "heading": "Can I keep using the app on the same number?",
+      "paragraphs": [
+        "This used to be the biggest worry: moving to the API meant losing the app on that number. Meta now supports coexistence for many business numbers, which lets you keep the WhatsApp Business app on your phone while the same number is connected to the API. You can keep chatting by hand from your phone, and the automation works alongside it.",
+        "Whether coexistence is available for your number depends on your country and account, so check it during setup rather than assuming."
+      ]
+    },
+    {
+      "heading": "Signs you are fine with the app",
+      "paragraphs": [
+        "You reply to most messages within an hour. Only one or two people handle WhatsApp. Customers mostly ask different questions, so a fixed quick reply would not help much. You are not losing customers because of slow replies. If that sounds like your business, stay on the free app and spend the money on something else, such as a better website or Google reviews."
+      ]
+    },
+    {
+      "heading": "Signs you need the API",
+      "paragraphs": [
+        "Messages arrive after closing time and wait until morning. The same five questions make up most of your chats. Leads go cold because the reply comes hours later. Staff argue about who replied to which customer. You want to send appointment reminders or order updates automatically. Any two of these usually mean the API, with an AI agent or a shared inbox on top, will pay for itself.",
+        "A clinic is a good example. Most of its WhatsApp traffic is timings, fees and booking requests, which is exactly what an [AI receptionist for clinics](/blog/ai-receptionist-clinics-kerala) handles on the API. A real estate developer is another: buyers ask for price lists and site visit slots at night, and the first company to reply often gets the visit."
+      ]
+    },
+    {
+      "heading": "What setting up the API involves",
+      "paragraphs": [
+        "You need a Meta Business account (verified for higher limits), a phone number for WhatsApp, a display name that matches your business, and software connected to the number. You then write message templates for anything you will send first, such as reminders, and submit them to Meta for approval, which is usually quick for simple utility messages.",
+        "For most small businesses the hard part is not the paperwork but deciding what the automation should say. That means writing correct answers for your common questions, deciding when a human takes over, and testing it like a customer would. This is the part we spend most of our time on when we set up a [WhatsApp AI agent](/ai-automation) for a client."
+      ]
+    },
+    {
+      "heading": "A note for UAE businesses",
+      "paragraphs": [
+        "The rules are the same in the UAE, but message charges differ by the customer's country, so a business in Dubai messaging customers in the UAE, India and Saudi Arabia will see different rates for each. When we set this up for Gulf clients, we estimate the monthly template volume first so there are no surprises. See our [web design for UAE businesses](/web-design-uae) page for how we work with clients there."
+      ]
+    },
+    {
+      "heading": "The short answer",
+      "paragraphs": [
+        "If you are replying on time and only one person handles chats, keep the free app. If messages are piling up, arriving after hours, or need more than one person, move to the API with automation on top, ideally keeping the app on your phone through coexistence. If you are not sure which side you are on, [book a free 10 minute call](/book) and we will look at your actual message volume and tell you which one fits, even if the answer is that the free app is enough."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is the difference between WhatsApp Business app and WhatsApp Business API?", "a": "The WhatsApp Business app is a free phone app for replying by hand, with basic quick replies and away messages. The WhatsApp Business API (WhatsApp Business Platform) connects your number to software, so messages can be answered automatically, several staff can share one inbox, and you can send approved reminders and updates." },
+    { "q": "Is the WhatsApp Business API free?", "a": "Not entirely. Replies to customers who message you first are generally free within a 24 hour window, but Meta charges per template message you send first, by category and country. You also pay for the software connected to the number." },
+    { "q": "Can I use the WhatsApp Business app and the API on the same number?", "a": "Meta now supports coexistence for many business numbers, which lets you keep using the WhatsApp Business app on your phone while the same number is connected to the API. Availability depends on the country and account." },
+    { "q": "When should a small business switch to the WhatsApp Business API?", "a": "Switch when messages regularly wait hours for a reply, the same questions make up most chats, more than one person needs to reply from the same number, or you want to send automatic reminders and order updates." }
+  ],
+  "related": ["whatsapp-business-automation-guide", "whatsapp-ai-chatbot-2026"]
+}

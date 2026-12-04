@@ -22,7 +22,7 @@ const dmSans = DM_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Webbes — Web Design & AI Automation Agency in India | Kochi, Kerala & GCC',
+  title: 'Webbes | Web Design & WhatsApp AI Automation Agency in Kochi, Kerala',
   description:
     'Webbes is a digital agency based in Kochi, India. We build websites, set up e-commerce stores, automate businesses with AI, and get you found on Google and AI search engines.',
   authors: [{ name: 'Webbes' }],
@@ -38,7 +38,6 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.webbes.in'),
   // 3 Dec 2026: Meta business domain verification for webbes.in (Tech Provider / App Review)
   verification: { other: { 'facebook-domain-verification': 'njgya7zifjt87954gkfj666o69idtl' } },
-  alternates: { canonical: 'https://www.webbes.in/' },
   openGraph: {
     type: 'website',
     url: 'https://www.webbes.in/',
@@ -47,11 +46,13 @@ export const metadata: Metadata = {
       'Webbes builds websites, e-commerce stores, AI automations, and gets you found on Google and AI search engines. Based in Kochi, India — serving India & the GCC.',
     locale: 'en_IN',
     siteName: 'Webbes',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Webbes, web design and AI automation, Kochi' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Webbes — Web Design & AI Automation Agency',
     description: 'Websites, e-commerce, AI automation, and SEO. Based in Kochi, India.',
+    images: ['/og.png'],
   },
 }
 
@@ -76,9 +77,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@context': 'https://schema.org',
                 '@type': 'Organization',
                 name: 'Webbes',
-                url: 'https://webbes.in',
+                url: 'https://www.webbes.in',
                 logo: 'https://www.webbes.in/logo-sharp.png',
-                email: 'webbes.in@gmail.com',
+                email: 'hello@webbes.in',
+                telephone: '+91-80759-59157',
                 foundingLocation: {
                   '@type': 'Place',
                   address: {
@@ -101,26 +103,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {
                 '@context': 'https://schema.org',
                 '@type': 'LocalBusiness',
-                '@id': 'https://webbes.in/#localbusiness',
+                '@id': 'https://www.webbes.in/#localbusiness',
                 name: 'Webbes',
                 description:
                   'Webbes is a digital agency based in Kochi, Kerala, India. We build websites, set up e-commerce stores, automate businesses with AI, and get you found on Google and AI search engines.',
-                url: 'https://webbes.in',
-                email: 'webbes.in@gmail.com',
+                url: 'https://www.webbes.in',
+                email: 'hello@webbes.in',
+                telephone: '+91-80759-59157',
                 image: 'https://www.webbes.in/logo-sharp.png',
                 priceRange: '$$',
                 currenciesAccepted: 'INR, AED, USD',
                 address: {
                   '@type': 'PostalAddress',
+                  streetAddress: 'Shanmugham Road, Ernakulam',
                   addressLocality: 'Kochi',
                   addressRegion: 'Kerala',
-                  postalCode: '682001',
+                  postalCode: '682011',
                   addressCountry: 'IN',
                 },
                 geo: {
                   '@type': 'GeoCoordinates',
-                  latitude: 9.9312,
-                  longitude: 76.2673,
+                  latitude: 9.9816,
+                  longitude: 76.2773,
                 },
                 areaServed: [
                   { '@type': 'Country', name: 'India' },

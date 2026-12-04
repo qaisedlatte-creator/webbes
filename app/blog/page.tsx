@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BLOG_POSTS } from '@/lib/blog/posts'
+import { STATIC_GUIDES } from '@/lib/blog/static-guides'
 
 export const metadata: Metadata = {
-  title: 'Blog — AI Automation & Business Growth | Webbes',
-  description: 'Practical, no-jargon guides on AI automation, WhatsApp business automation, and growing a business in Kerala and the GCC.',
+  title: 'Blog: Web Design, WhatsApp Automation & AI Guides for Kerala and UAE Businesses | Webbes',
+  description: 'Practical guides on websites, WhatsApp automation, AI receptionists and getting found on Google, for businesses in Kerala, the UAE and the GCC. New posts every day.',
   robots: { index: true, follow: true },
   alternates: { canonical: 'https://www.webbes.in/blog' },
 }
@@ -23,7 +24,7 @@ export default function BlogIndexPage() {
           Webbes Blog
         </p>
         <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 48 }}>
-          AI automation & business growth.
+          Web design and AI automation guides.
         </h1>
 
         <div className="space-y-3">
@@ -43,6 +44,15 @@ export default function BlogIndexPage() {
               <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>{post.description}</p>
             </Link>
           ))}
+          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: '1rem', fontWeight: 700, color: 'rgba(255,255,255,0.6)', marginTop: 48, marginBottom: 14 }}>More guides</h2>
+          <ul style={{ listStyle: 'none', padding: 0 }}>
+            {STATIC_GUIDES.map((g) => (
+              <li key={g.slug} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '12px 0' }}>
+                <a href={`/blog/${g.slug}`} style={{ color: '#fff', fontWeight: 600 }}>{g.title}</a>
+              </li>
+            ))}
+          </ul>
+
         </div>
       </div>
     </section>

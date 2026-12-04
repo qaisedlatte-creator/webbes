@@ -20,7 +20,7 @@ export default function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
   // White pages (Academy) have no dark hero, so the nav starts in its light style.
-  const lightPage = !!pathname && ['/academy', '/book'].some(p => pathname.startsWith(p))
+  const lightPage = !!pathname && ['/academy', '/book', '/web-design-'].some(p => pathname.startsWith(p))
   const pastHero = pastHeroScroll || lightPage
 
   useEffect(() => {

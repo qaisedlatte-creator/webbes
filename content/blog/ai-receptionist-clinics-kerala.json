@@ -1,0 +1,77 @@
+{
+  "slug": "ai-receptionist-clinics-kerala",
+  "title": "AI Receptionist for Clinics in Kerala: What It Answers, What It Hands Back to Your Staff",
+  "description": "How an AI receptionist on WhatsApp works for dental, skin and physiotherapy clinics in Kerala: the questions it handles, the bookings it makes, and where a human must take over.",
+  "keyword": "AI receptionist for clinics",
+  "date": "2026-12-05",
+  "readMinutes": 6,
+  "intro": [
+    "Walk into most clinics in Kochi or Thrissur at 11 in the morning and you will see the same thing: one person at the front desk, a phone ringing, three patients waiting to pay, and a WhatsApp screen with twenty unread messages. Half of those messages ask the same four things. What time do you open on Sunday? How much is a consultation? Is the doctor available tomorrow? Where exactly are you?",
+    "An AI receptionist is built to take those four questions off the front desk. This post explains what it does, what it should never do, and how a clinic can tell whether it is worth setting up."
+  ],
+  "sections": [
+    {
+      "heading": "What an AI receptionist actually is",
+      "paragraphs": [
+        "It is a program connected to your clinic's WhatsApp number (and, if you want, a chat box on your website). When a patient sends a message, it reads what they wrote, looks up your real information (timings, doctors, consultation fees, address, which treatments you offer) and replies in plain language within seconds. When the patient wants an appointment, it checks the free slots and books one.",
+        "It is not a menu that says \"press 1 for timings\". Patients type the way they talk, often mixing English and Malayalam, and a good setup understands \"doctor nale undo?\" as well as \"is the doctor in tomorrow\"."
+      ]
+    },
+    {
+      "heading": "The questions it can handle well",
+      "paragraphs": [
+        "In most clinics, the bulk of messages fall into a short list: opening hours and holiday timings, consultation fees, which doctor is in on which day, directions and parking, whether a treatment is offered, what to bring for a first visit, and booking, moving or cancelling an appointment.",
+        "These have fixed, correct answers that you write once. The AI receptionist gives the same accurate answer at 7 in the morning and at 11 at night, and it never forgets to mention that the clinic is closed on the second Saturday."
+      ]
+    },
+    {
+      "heading": "What it must hand back to a person",
+      "paragraphs": [
+        "This is the part that decides whether an AI receptionist is safe for a clinic. It should never diagnose, suggest medicine, or tell a patient whether a symptom is serious. Any message that mentions pain, bleeding, a reaction to medicine, a child with fever, or anything that sounds urgent should go straight to your staff with an alert, and the patient should be told to call the clinic or go to emergency care.",
+        "We set these hand-back rules up first, before anything else, and we test them by sending exactly the kind of messages a worried patient would send. If you are looking at any AI tool for your clinic, ask the provider to show you this part working."
+      ]
+    },
+    {
+      "heading": "How booking works without double bookings",
+      "paragraphs": [
+        "The receptionist needs one source of truth for appointments. For smaller clinics that can be a shared Google Calendar per doctor. Larger clinics may already use practice software, and the AI can read and write slots there if the software allows it.",
+        "When a patient asks for tomorrow evening, the AI offers the real free times, confirms the one they pick, and sends a reminder the day before. If the patient replies \"can't come\", it offers the next free slots. Your staff see every booking appear in the calendar, just as if they had typed it in themselves."
+      ]
+    },
+    {
+      "heading": "A typical day with and without it",
+      "paragraphs": [
+        "Without it: messages that arrive after closing wait until the next morning. By then some of those patients have booked at the clinic down the road, because that clinic answered first. The ones who do wait get a reply between patients, often in a hurry.",
+        "With it: the 10 pm message about Sunday timings gets an answer at 10 pm, along with an offer to book. The front desk starts the morning with a list of confirmed appointments and a short list of conversations marked for a human, instead of forty unread chats."
+      ]
+    },
+    {
+      "heading": "What it costs to run",
+      "paragraphs": [
+        "There are usually three parts: the one-time setup (writing your clinic's answers, connecting WhatsApp and the calendar, testing), a monthly fee for the AI and hosting, and WhatsApp's own message charges if you send reminders through the official WhatsApp Business Platform. Replies to patients who message you first are generally free within the 24 hour window, while reminders you start yourself are charged per message by Meta. We explain the difference in our post on [WhatsApp Business automation](/blog/whatsapp-business-automation-guide).",
+        "The fair way to judge the cost is against one number: how many appointments a month you lose because nobody replied in time. If it is even a handful, the setup usually pays for itself."
+      ]
+    },
+    {
+      "heading": "Will patients mind talking to an AI?",
+      "paragraphs": [
+        "Most patients care about two things: a fast answer and a correct one. They mind much more when a clinic replies six hours later. That said, the receptionist should be honest. It introduces itself as the clinic's assistant, and any patient who types \"I want to talk to someone\" gets passed to a person straight away.",
+        "Older patients who prefer calling can still call. The AI receptionist simply takes the WhatsApp load off the same desk that answers the phone."
+      ]
+    },
+    {
+      "heading": "How to try it before you commit",
+      "paragraphs": [
+        "You can chat with a working demo agent on our [AI automation page](/ai-automation) to see how it handles real questions. If you run a clinic in Kerala or the UAE and want to see it set up with your own timings and fees, [book a free 10 minute call](/book). We will ask about your busiest hours, the questions your front desk answers most, and which messages must always reach a human, and then tell you honestly whether it fits.",
+        "If you also need a proper clinic website with a page for each treatment, our [web design in Kerala](/web-design-kerala) page explains how we build those so they show up when patients search."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is an AI receptionist for a clinic?", "a": "An AI receptionist is an assistant connected to the clinic's WhatsApp number or website chat. It answers common questions such as timings, fees, doctor availability and directions using the clinic's real information, and it books, moves or cancels appointments in the clinic calendar." },
+    { "q": "Can an AI receptionist give medical advice?", "a": "No, and it should be set up so it never does. Any message that mentions symptoms, pain, medicine or anything urgent is passed straight to clinic staff with an alert, and the patient is told to call the clinic or seek emergency care." },
+    { "q": "Does an AI receptionist work in Malayalam?", "a": "Yes. A well set up AI receptionist understands messages in English, Malayalam and the mixed Manglish many patients type, and can reply in the language the patient used." },
+    { "q": "How much does an AI receptionist cost for a clinic?", "a": "Costs usually include a one-time setup, a monthly fee for the AI and hosting, and Meta's WhatsApp message charges for reminders the clinic sends first. Webbes gives a fixed written quote after a free 10-minute call." }
+  ],
+  "related": ["whatsapp-ai-chatbot-2026", "automate-customer-support-human-touch"]
+}

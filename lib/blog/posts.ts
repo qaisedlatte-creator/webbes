@@ -3,6 +3,11 @@ export interface BlogSection {
   paragraphs: string[]
 }
 
+export interface BlogFaq {
+  q: string
+  a: string
+}
+
 export interface BlogPost {
   slug: string
   title: string
@@ -12,9 +17,12 @@ export interface BlogPost {
   intro: string[]
   sections: BlogSection[]
   related: string[]
+  keyword?: string
+  updated?: string
+  faq?: BlogFaq[]
 }
 
-export const BLOG_POSTS: BlogPost[] = [
+const CORE_POSTS: BlogPost[] = [
   {
     slug: 'whatsapp-ai-chatbot-2026',
     title: 'Why Your Business Needs a WhatsApp AI Chatbot in 2026',
@@ -404,6 +412,30 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ['whatsapp-ai-chatbot-2026', 'ai-automation-saves-kerala-smbs-20-hours'],
   },
 ]
+
+// Daily posts live as JSON files in content/blog/<slug>.json (written by jarvis/blog_daily.ps1).
+// Read at build time; every importer of this module is a server component.
+function loadDailyPosts(): BlogPost[] {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require('fs') as typeof import('fs')
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const path = require('path') as typeof import('path')
+    const dir = path.join(process.cwd(), 'content', 'blog')
+    if (!fs.existsSync(dir)) return []
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as BlogPost)
+      .filter((p) => p.slug && p.title && Array.isArray(p.sections))
+  } catch (e) {
+    console.error('[blog] could not load daily posts', e)
+    return []
+  }
+}
+
+// Newest first.
+export const BLOG_POSTS: BlogPost[] = [...loadDailyPosts(), ...CORE_POSTS].sort((a, b) => b.date.localeCompare(a.date))
 
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug)
