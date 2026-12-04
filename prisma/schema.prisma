@@ -83,6 +83,28 @@ model AcademyWaitlist {
   @@index([whatsapp])
 }
 
+// Webbes Academy course sales (/academy/kit). One row per Cashfree order.
+// Founding seats = count of LIVE + PAID rows with founding = true (first 50 buyers, any course).
+model AcademyOrder {
+  orderId      String    @id
+  product      String // "website" | "ai-video" | "automation"
+  amountPaise  Int
+  mode         String // "TEST" | "LIVE"
+  status       String    @default("PENDING") // PENDING | PAID
+  founding     Boolean   @default(false)
+  name         String
+  email        String
+  phone        String
+  source       String?
+  createdAt    DateTime  @default(now())
+  paidAt       DateTime?
+  deliveredAt  DateTime?
+  deliveryNote String?
+
+  @@index([status, mode, founding])
+  @@index([createdAt])
+}
+
 // webbes-site agent, 5 Dec 2026. Tables created additively with raw SQL (RLS on, no policies), never `prisma db push`.
 // Website enquiries from the /contact form.
 model WebbesLead {

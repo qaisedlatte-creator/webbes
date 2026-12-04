@@ -1,6 +1,6 @@
 'use client'
 
-// Thank-you page for the Reel Kit. Cashfree's modal (or its redirect fallback) lands here with ?order_id=...
+// Thank-you page + bookmarkable access page for Webbes Academy courses (the Reel Kit ships in AI video). Cashfree's modal (or its redirect fallback) lands here with ?order_id=...
 // We ask the server whether Cashfree says PAID; if so, the signed download link appears straight away.
 
 import { Suspense, useEffect, useState } from 'react'
@@ -14,6 +14,7 @@ function ThanksInner() {
   const test = params.get('test') || ''
   const [state, setState] = useState<'checking' | 'paid' | 'pending' | 'error'>('checking')
   const [link, setLink] = useState('')
+  const [info, setInfo] = useState<{ courseName: string; courseUrl: string | null; founding: boolean; communityUrl: string | null; course: string }>({ courseName: '', courseUrl: null, founding: false, communityUrl: null, course: '' })
   const [tries, setTries] = useState(0)
 
   useEffect(() => {
@@ -32,7 +33,8 @@ function ThanksInner() {
         const j = await r.json().catch(() => ({}))
         if (stop) return
         if (j.paid) {
-          setLink(j.download)
+          setLink(j.download || '')
+          setInfo({ courseName: j.courseName || '', courseUrl: j.courseUrl || null, founding: Boolean(j.founding), communityUrl: j.communityUrl || null, course: j.course || '' })
           setState('paid')
         } else if (tries < 10) {
           setState('pending')
@@ -55,11 +57,29 @@ function ThanksInner() {
         {test && <p className="mb-4 inline-block rounded-lg bg-[#FFF1E6] px-3 py-1.5 text-[13px] font-semibold text-[#9a3412]">TEST MODE · no real money moved</p>}
         {state === 'paid' ? (
           <>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>Your Reel Kit is ready.</h1>
-            <p className="mt-3 text-[16px] text-black/60">Tap the button to download the zip. Open <b>01-START-HERE.pdf</b> first.</p>
-            <a href={link} className="mt-7 inline-flex rounded-xl bg-[#0a0a0a] px-8 py-4 text-[17px] font-bold text-white">Download now</a>
+            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>You&rsquo;re in.</h1>
+            <p className="mt-3 text-[16px] text-black/60">{info.courseName}. We also emailed this page to you. Bookmark it: it is your access.</p>
+            <div className="mt-7 grid gap-3 text-left">
+              {link && (
+                <a href={link} className="rounded-xl bg-[#0a0a0a] px-6 py-4 text-center text-[17px] font-bold text-white">Download the Reel Kit</a>
+              )}
+              {info.courseUrl ? (
+                <a href={info.courseUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-black/15 px-6 py-4 text-center text-[16px] font-bold">Open the course</a>
+              ) : (
+                <p className="rounded-xl border border-black/10 bg-[#fafafa] px-5 py-4 text-[15px] text-black/70">
+                  {info.course === 'website' ? 'Lesson 1 opens Sun 13 Dec, 7 PM IST.' : 'Lessons come out week by week.'} The course link will appear on this page and come to your email the moment it opens.
+                </p>
+              )}
+              {info.founding && (
+                info.communityUrl ? (
+                  <a href={info.communityUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-black/15 px-6 py-4 text-center text-[16px] font-bold">Join the Academy community (free, founding seat)</a>
+                ) : (
+                  <p className="rounded-xl border border-black/10 bg-[#fafafa] px-5 py-4 text-[15px] text-black/70">You have a founding seat: the Academy community is free for you. The invite comes to your email when the community opens.</p>
+                )
+              )}
+            </div>
             <p className="mt-5 text-[13px] leading-relaxed text-black/45">
-              This link works for 7 days. Bookmark this page to download again. Order: {orderId}
+              {link ? 'The Reel Kit link works for 7 days; open this page again for a fresh one. ' : ''}Order: {orderId}
               <br />Trouble? Email <a className="underline" href="mailto:hello@webbes.in">hello@webbes.in</a> with your order number.
             </p>
           </>
@@ -78,7 +98,7 @@ function ThanksInner() {
           <>
             <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 800 }}>Order not found</h1>
             <p className="mt-3 text-[15px] text-black/60">Open the link from your payment again, or email hello@webbes.in.</p>
-            <a href="/academy/kit" className="mt-6 inline-flex rounded-xl border border-black/15 px-6 py-3 text-[15px] font-semibold">Back to the Reel Kit</a>
+            <a href="/academy/kit" className="mt-6 inline-flex rounded-xl border border-black/15 px-6 py-3 text-[15px] font-semibold">Back to the courses</a>
           </>
         )}
       </div>

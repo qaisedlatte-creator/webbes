@@ -7,40 +7,66 @@ const OR = '#FF6A00'
 const SYNE = "'Syne', sans-serif"
 const IG = 'https://instagram.com/webbes.academy'
 
-const INSIDE = [
-  ['The skill', 'A Claude skill (plus a copy-paste prompt for free ChatGPT or Gemini). Type a business, get 3 hooks, 5 automations that business would really pay for, the card text, the voiceover, the caption and the comment keyword.'],
-  ['The template', 'The white numbered reel with the phone mockup, as code you own. Change one file (reel.json) and it renders your reel, with your logo and colour.'],
-  ['The no-code player', 'No laptop? Open one file in your phone browser, paste the reel text, press play and screen-record. Same look, no install.'],
-  ['13 ready niches', 'Dental, gym, bakery, salon, real estate, travel, restaurant, skin clinic, coaching, interior, car wash, wedding planner, physio. Each with the script and the caption.'],
-  ['The guide', 'A short PDF: make your first reel in 30 minutes, then post it with a comment keyword so it brings DMs, not just views.'],
-]
+type CourseView = { id: 'website' | 'ai-video' | 'automation'; anchor: string; price: number; now: number }
 
-const STEPS = [
-  ['1', 'Type the business', '"Dental clinic in Kochi." The skill writes the whole reel.'],
-  ['2', 'Drop it in the template', 'Paste the text. Your logo, your colour.'],
-  ['3', 'Post with a keyword', '"Comment AGENT." The caption is already written.'],
-]
+const COPY: Record<CourseView['id'], { n: string; short: string; title: string; pitch: string; get: string[]; when: string }> = {
+  website: {
+    n: '01',
+    short: 'Websites',
+    title: 'Websites that don’t look like AI slop',
+    pitch: 'Plan, design and ship a business website that looks hand-made, from a blank page to live, the way we build real Webbes client sites.',
+    get: ['A real client site built from blank page to live', 'Layout, type, photos and speed: the details clients notice', 'Copy that sells, and a hand-over clients can use', 'How to quote it (the one-page quote template)'],
+    when: 'Lesson 1 opens Sun 13 Dec, 7 PM IST. The next lessons come out every week.',
+  },
+  'ai-video': {
+    n: '02',
+    short: 'AI video',
+    title: 'AI video',
+    pitch: 'Make reels and ads for businesses with AI: script, voice, edit and captions. Starts with the Reel Kit, the system behind our “If I built a website today” reels.',
+    get: [
+      'The Reel Kit, to download right after you pay: a Claude skill, the white numbered template, a no-code phone player and 13 ready niches',
+      'Hooks that stop the scroll, voice, captions and the edit',
+      'Ad cuts for local businesses',
+      'Each lesson by email as it comes out',
+    ],
+    when: 'The Reel Kit download is instant. The video lessons come out week by week after the Website course.',
+  },
+  automation: {
+    n: '03',
+    short: 'AI automation',
+    title: 'AI automation',
+    pitch: 'Build the systems small businesses pay for every month: WhatsApp replies, lead follow-ups and review requests, step by step in n8n.',
+    get: ['WhatsApp and lead bots', 'n8n workflows, step by step', 'How to price and sell a monthly retainer', 'Each lesson by email as it comes out'],
+    when: 'Lessons come out after the AI video course. You get each one by email the day it is out.',
+  },
+}
 
 const FAQS = [
-  ['Do I need to know coding?', 'No. The no-code player works in a phone browser. The Remotion template is there if you have a laptop and want the exact animation; the guide walks you through it step by step.'],
-  ['Which AI do I need?', 'Any. The skill works best in Claude, and the prompt pack works in free ChatGPT, Gemini or Claude.'],
-  ['Is music or a voice included?', 'No. Add a track from Instagram’s own music library when you post, and record the voiceover in your own voice (the script is written for you).'],
-  ['Can I make reels for my clients?', 'Yes. Use it for your own business and for your clients. You can’t resell or share the kit itself.'],
-  ['How do I get it?', 'Right after you pay, the download button appears on the next page. The link works for 7 days, so download it to your phone or laptop.'],
-  ['Refunds?', 'It’s a digital download, so there are no refunds once it’s downloaded. If the download doesn’t work, email hello@webbes.in and we’ll fix it the same day.'],
+  ['What do the first 50 get?', 'The first 50 buyers, of any course, get the Webbes Academy community free. The Website course is also ₹99 instead of ₹199 while those 50 seats last. The counter on this page counts real paid orders only.'],
+  ['What happens after the 50?', 'The Website course goes back to ₹199 and the community is ₹199/month. Course prices stay the same.'],
+  ['How do I get the course?', 'Right after you pay, the next page shows your access, and we email the same link to you. Bookmark that page: it is your way back in.'],
+  ['Do I need to know coding?', 'No. Every lesson starts from zero and shows the full screen. The Reel Kit has a no-code player that works in a phone browser.'],
+  ['Refunds?', 'These are digital courses, so there are no refunds once you have access. If something does not open, email hello@webbes.in and we fix it the same day.'],
 ]
 
-function BuyForm({ open, sdkMode, price }: { open: boolean; sdkMode: 'production' | 'sandbox'; price: number }) {
+function useTestKey() {
+  const [test, setTest] = useState('')
+  const [src, setSrc] = useState('')
+  useEffect(() => {
+    try {
+      const p = new URLSearchParams(window.location.search)
+      setTest(p.get('test') || '')
+      setSrc(p.get('utm_source') ? `${p.get('utm_source')}/${p.get('utm_campaign') || ''}` : p.get('src') || '')
+    } catch {}
+  }, [])
+  return { test, src }
+}
+
+function BuyForm({ course, open, sdkMode, price }: { course: CourseView['id']; open: boolean; sdkMode: 'production' | 'sandbox'; price: number }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '' })
   const [state, setState] = useState<'idle' | 'paying' | 'error'>('idle')
   const [msg, setMsg] = useState('')
-  const [test, setTest] = useState('')
-
-  useEffect(() => {
-    try {
-      setTest(new URLSearchParams(window.location.search).get('test') || '')
-    } catch {}
-  }, [])
+  const { test, src } = useTestKey()
 
   const canPay = open || Boolean(test)
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -53,12 +79,12 @@ function BuyForm({ open, sdkMode, price }: { open: boolean; sdkMode: 'production
       const r = await fetch('/api/academy/kit/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, test }),
+        body: JSON.stringify({ ...form, course, test, src }),
       })
       const order = await r.json().catch(() => ({}))
       if (!r.ok) throw new Error(order.error || 'Could not start checkout')
       const qs = `order_id=${encodeURIComponent(order.orderId)}${test ? `&test=${encodeURIComponent(test)}` : ''}`
-      trackPixelEvent('InitiateCheckout', { content_name: 'Webbes Reel Kit', content_type: 'product', content_ids: ['reel-kit'], value: price, currency: 'INR' })
+      trackPixelEvent('InitiateCheckout', { content_name: `Webbes Academy ${course}`, content_type: 'product', content_ids: [course], value: (order.amountPaise ?? price * 100) / 100, currency: 'INR' })
       if (order.mock) {
         window.location.href = `/academy/kit/thanks?${qs}`
         return
@@ -83,36 +109,74 @@ function BuyForm({ open, sdkMode, price }: { open: boolean; sdkMode: 'production
 
   if (!canPay) {
     return (
-      <div className="rounded-2xl border border-black/10 bg-white p-6 text-center">
-        <p className="text-lg font-bold" style={{ fontFamily: SYNE }}>Checkout opens soon</p>
-        <p className="mt-2 text-[15px] text-black/60">Follow @webbes.academy. We&rsquo;ll post the moment it&rsquo;s open, at the founding price.</p>
-        <a href={IG} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-full bg-[#0a0a0a] px-6 py-3 text-[15px] font-bold text-white">Follow @webbes.academy</a>
+      <div className="rounded-2xl border border-black/10 bg-[#fafafa] p-5 text-center">
+        <p className="text-[17px] font-bold" style={{ fontFamily: SYNE }}>Checkout opens Sun 13 Dec, 7 PM IST</p>
+        <p className="mt-1.5 text-[14px] text-black/60">Follow @webbes.academy. We post the moment it opens.</p>
+        <a href={IG} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full bg-[#0a0a0a] px-5 py-2.5 text-[14px] font-bold text-white">Follow @webbes.academy</a>
       </div>
     )
   }
 
   return (
-    <form onSubmit={pay} noValidate className="rounded-2xl border border-black/10 bg-white p-5 sm:p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.25)]">
+    <form onSubmit={pay} noValidate className="rounded-2xl border border-black/10 bg-white p-5 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.25)]">
       {test && <p className="mb-3 rounded-lg bg-[#FFF1E6] px-3 py-2 text-[13px] font-semibold text-[#9a3412]">TEST MODE · no real money moves</p>}
       <div className="grid gap-3">
         <input className={input} value={form.name} onChange={set('name')} autoComplete="name" placeholder="Your name" aria-label="Your name" required />
-        <input className={input} value={form.email} onChange={set('email')} type="email" inputMode="email" autoComplete="email" placeholder="Email (for your receipt)" aria-label="Email" required />
+        <input className={input} value={form.email} onChange={set('email')} type="email" inputMode="email" autoComplete="email" placeholder="Email (your access comes here)" aria-label="Email" required />
         <input className={input} value={form.phone} onChange={set('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="WhatsApp number" aria-label="WhatsApp number" required />
         <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.company} onChange={set('company')} name="company" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
         <button type="submit" disabled={state === 'paying'} className="mt-1 w-full rounded-xl bg-[#0a0a0a] px-6 py-4 text-[16px] font-bold text-white transition-transform hover:-translate-y-px disabled:opacity-60">
-          {state === 'paying' ? 'Opening secure payment…' : `Pay ₹${price} · get it instantly`}
+          {state === 'paying' ? 'Opening secure payment…' : `Pay ₹${price.toLocaleString('en-IN')} · get access now`}
         </button>
         {state === 'error' && <p className="text-[14px] font-medium text-[#c2410c]" role="alert">{msg}</p>}
-        <p className="text-[12px] leading-relaxed text-black/45">UPI, cards and net banking, secured by Cashfree. The download appears on the next page.</p>
+        <p className="text-[12px] leading-relaxed text-black/45">UPI, cards and net banking, secured by Cashfree. Your access shows on the next page and comes by email.</p>
       </div>
     </form>
   )
 }
 
-export default function KitClient({ open, sdkMode, price, later }: { open: boolean; sdkMode: 'production' | 'sandbox'; price: number; later: number }) {
+function SeatsBar({ left, total }: { left: number; total: number }) {
+  const pct = Math.round(((total - left) / total) * 100)
+  return (
+    <div className="rounded-2xl border border-black/10 bg-white p-4 sm:p-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[15px] font-bold">
+          {left > 0 ? (
+            <>
+              <span style={{ color: OR }}>{left}</span> of {total} founding seats left
+            </>
+          ) : (
+            <>All {total} founding seats are taken</>
+          )}
+        </p>
+        <p className="text-[12px] text-black/45">Counts real paid orders</p>
+      </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10" aria-hidden="true">
+        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: OR }} />
+      </div>
+    </div>
+  )
+}
+
+export default function KitClient({
+  open,
+  sdkMode,
+  courses,
+  seatsLeft,
+  seatsTotal,
+  community,
+}: {
+  open: boolean
+  sdkMode: 'production' | 'sandbox'
+  courses: CourseView[]
+  seatsLeft: number
+  seatsTotal: number
+  community: number
+}) {
+  const founding = seatsLeft > 0
   return (
     <main className="bg-white text-[#0a0a0a] overflow-x-hidden">
-      <section className="relative px-4 pt-24 pb-14 sm:px-5 sm:pt-32">
+      <section className="relative px-4 pt-24 pb-10 sm:px-5 sm:pt-32">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -123,68 +187,70 @@ export default function KitClient({ open, sdkMode, price, later }: { open: boole
             WebkitMaskImage: 'radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%)',
           }}
         />
-        <div className="relative mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <a href="/academy" className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white py-1.5 pl-1.5 pr-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/academy/logo.svg" width={26} height={26} alt="" aria-hidden="true" />
-              <span className="text-[13px] font-semibold text-black/70">Webbes Academy · Product #1</span>
-            </a>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 'clamp(2rem, 4.6vw, 3.4rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.04 }}>
-              The Reel Kit. <span style={{ color: OR }}>Make the &ldquo;If I built a website today&rdquo; reel for any business.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-black/60">
-              Type a business. Get the hook, 5 automations that business would pay for, the voiceover, the caption and the comment keyword. Then the template turns it into a white, numbered reel with your logo.
-            </p>
-            <div className="mt-7 flex items-end gap-3">
-              <span style={{ fontFamily: SYNE, fontSize: 44, fontWeight: 800, lineHeight: 1 }}>₹{price}</span>
-              <span className="pb-1 text-[18px] text-black/40 line-through">₹{later}</span>
-              <span className="mb-1 rounded-full px-3 py-1 text-[12px] font-bold text-white" style={{ background: OR }}>FOUNDING PRICE</span>
-            </div>
-            <p className="mt-2 text-[13px] text-black/45">One-time payment. Founding price now, ₹{later} later.</p>
-            <div className="mt-6 max-w-md" id="buy">
-              <BuyForm open={open} sdkMode={sdkMode} price={price} />
-            </div>
-          </div>
-
-          <div className="mx-auto w-full max-w-[340px]">
-            <div className="rounded-[44px] bg-[#0d0d10] p-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.45)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/academy/kit/preview.jpg" alt="A frame from a reel made with the kit: If I built a dental clinic website today" className="block w-full rounded-[34px]" width={1080} height={1920} />
-            </div>
-            <p className="mt-3 text-center text-[12px] text-black/45">Made with the kit. The business is an example.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-14 sm:px-5">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="m-0" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 700, letterSpacing: '-1px' }}>How it works</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {STEPS.map(([n, t, d]) => (
-              <div key={n} className="rounded-2xl border border-black/10 p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-bold text-white" style={{ background: '#0a0a0a' }}>{n}</span>
-                <p className="mt-4 text-[18px] font-bold">{t}</p>
-                <p className="mt-1.5 text-[15px] text-black/60">{d}</p>
-              </div>
+        <div className="relative mx-auto max-w-6xl">
+          <a href="/academy" className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-black/10 bg-white py-1.5 pl-1.5 pr-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/academy/logo.svg" width={26} height={26} alt="" aria-hidden="true" />
+            <span className="text-[13px] font-semibold text-black/70">Webbes Academy · Batch 1</span>
+          </a>
+          <h1 className="m-0 max-w-3xl" style={{ fontFamily: SYNE, fontSize: 'clamp(2rem, 4.6vw, 3.4rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.04 }}>
+            Three courses. <span style={{ color: OR }}>Pick one, or start with websites.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/60">
+            {founding
+              ? `Founding offer for the first ${seatsTotal} buyers: the Website course is ₹99 instead of ₹199, and every one of the first ${seatsTotal} (any course) gets the Academy community free. After that the community is ₹${community}/month.`
+              : `The founding seats are gone. The community is ₹${community}/month.`}
+          </p>
+          <nav className="mt-6 flex flex-wrap gap-2" aria-label="Courses">
+            {courses.map((c) => (
+              <a key={c.id} href={`#${c.anchor}`} className="rounded-full border border-black/15 bg-white px-4 py-2 text-[14px] font-semibold hover:border-black">
+                {COPY[c.id].short} · ₹{c.now.toLocaleString('en-IN')}
+              </a>
             ))}
+          </nav>
+          <div className="mt-6 max-w-xl">
+            <SeatsBar left={seatsLeft} total={seatsTotal} />
           </div>
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-5">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="m-0" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 700, letterSpacing: '-1px' }}>What&rsquo;s in the zip</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {INSIDE.map(([t, d]) => (
-              <div key={t} className="rounded-2xl border border-black/10 p-6">
-                <p className="text-[18px] font-bold">{t}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-black/60">{d}</p>
+      {courses.map((c, i) => {
+        const t = COPY[c.id]
+        const cut = c.now < c.price
+        return (
+          <section key={c.id} id={c.anchor} className={`scroll-mt-20 px-4 py-12 sm:px-5 ${i % 2 ? 'bg-[#fafafa]' : ''}`}>
+            <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+              <div>
+                <p className="text-[13px] font-bold tracking-widest text-black/40">COURSE {t.n}</p>
+                <h2 className="m-0 mt-2" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.08 }}>
+                  {t.title}
+                </h2>
+                <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-black/60">{t.pitch}</p>
+                <ul className="mt-5 grid gap-2.5">
+                  {t.get.map((g) => (
+                    <li key={g} className="flex gap-3 text-[15px] leading-relaxed">
+                      <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full" style={{ background: OR }} aria-hidden="true" />
+                      <span>{g}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-[14px] text-black/55">{t.when}</p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+              <div>
+                <div className="mb-4 flex flex-wrap items-end gap-3">
+                  <span style={{ fontFamily: SYNE, fontSize: 44, fontWeight: 800, lineHeight: 1 }}>₹{c.now.toLocaleString('en-IN')}</span>
+                  {cut && <span className="pb-1 text-[18px] text-black/40 line-through">₹{c.price.toLocaleString('en-IN')}</span>}
+                  {cut && <span className="mb-1 rounded-full px-3 py-1 text-[12px] font-bold text-white" style={{ background: OR }}>FIRST {seatsTotal} ONLY</span>}
+                </div>
+                <p className="mb-4 text-[13px] text-black/50">
+                  One-time payment.{founding ? ` Community free while ${seatsLeft} founding seat${seatsLeft === 1 ? '' : 's'} last.` : ` Community ₹${community}/month.`}
+                </p>
+                <BuyForm course={c.id} open={open} sdkMode={sdkMode} price={c.now} />
+              </div>
+            </div>
+          </section>
+        )
+      })}
 
       <section className="px-4 py-14 sm:px-5">
         <div className="mx-auto max-w-3xl">
@@ -200,12 +266,9 @@ export default function KitClient({ open, sdkMode, price, later }: { open: boole
               </details>
             ))}
           </div>
-          <div className="mt-10 text-center">
-            <a href="#buy" className="inline-flex rounded-full bg-[#0a0a0a] px-7 py-4 text-[16px] font-bold text-white">Get the kit · ₹{price}</a>
-            <p className="mt-4 text-[13px] text-black/45">
-              Questions? <a className="underline" href="mailto:hello@webbes.in">hello@webbes.in</a> · <a className="underline" href="/terms">Terms</a> · <a className="underline" href="/refund-policy">Refunds</a>
-            </p>
-          </div>
+          <p className="mt-8 text-center text-[13px] text-black/45">
+            Questions? <a className="underline" href="mailto:hello@webbes.in">hello@webbes.in</a> · <a className="underline" href="/terms">Terms</a> · <a className="underline" href="/refund-policy">Refunds</a>
+          </p>
         </div>
       </section>
     </main>
