@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { redirect } from 'next/navigation'
 import { consumeShareToken } from '@/lib/templates/invites'
 import TemplateRenderer from '@/components/templates/TemplateRenderer'
 
@@ -18,6 +19,9 @@ export default async function SharePreviewPage({ params }: { params: Promise<{ t
       </div>
     )
   }
+
+  // 5 Dec 2026: once paid, the preview link customers already shared opens the clean live invite (no watermark, RSVP works)
+  if (invite.status === 'paid') redirect(`/templates/invite/${invite.id}`)
 
   // Strip the core photo for stock-poster templates the same way the normal
   // preview does — this link is view-once, not a way around that gate.
