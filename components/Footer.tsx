@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Logo from '@/components/Logo'
 
 const SERVICES_LINKS = [
   { label: 'AI Automation', href: '/ai-automation' },
@@ -30,18 +31,10 @@ export default function Footer() {
         <div className="md:col-span-1">
           <Link
             href="/"
-            className="flex items-center gap-2 font-bold text-[15px] tracking-tight text-white mb-4"
+            className="flex items-center text-white mb-4"
             aria-label="Webbes — Home"
           >
-            <svg className="w-[26px] h-[26px]" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g stroke="currentColor" strokeWidth="16" fill="none">
-                <rect x="24" y="24" width="152" height="152" rx="32" />
-                <line x1="100" y1="176" x2="100" y2="60" />
-                <line x1="100" y1="120" x2="176" y2="120" />
-              </g>
-              <circle cx="62" cy="60" r="14" fill="currentColor" />
-            </svg>
-            webbes
+            <Logo />
           </Link>
           <p className="text-white/35 text-[13px] leading-relaxed">
             Web design &amp; AI automation agency in Kochi, India. Serving businesses across India and the GCC.

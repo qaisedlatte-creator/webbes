@@ -21,7 +21,7 @@ function Label({ text, dark = false }: { text: string; dark?: boolean }) {
       whileInView={{ opacity: 1, x: 0 }}
       viewport={VP}
       transition={{ duration: 0.45, ease: 'easeOut' }}
-      style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: c, marginBottom: 24, display: 'flex', alignItems: 'center', gap: 10 }}
+      style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: c, marginBottom: 24, display: 'flex', alignItems: 'center', gap: 10 }}
     >
       <span style={{ width: 18, height: 1, background: c, flexShrink: 0, display: 'inline-block' }} />
       {text}
@@ -36,7 +36,7 @@ function Heading({ children, dark = false, delay = 0 }: { children: React.ReactN
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VP}
       transition={{ duration: 0.6, ease: 'easeOut', delay }}
-      style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 700, color: dark ? '#ffffff' : '#0a0a0a', letterSpacing: '-1px', lineHeight: 1.1, margin: 0 }}
+      style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', fontWeight: 700, color: dark ? '#ffffff' : '#0a0a0a', letterSpacing: '-1px', lineHeight: 1.1, margin: 0 }}
     >
       {children}
     </motion.h2>
@@ -92,7 +92,7 @@ export default function HomeClient() {
             I build the AI agent that replies instantly instead. Webbes — AI automation, wedding invitations, and websites. Kochi, India.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <DemoPickerButton className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <DemoPickerButton className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Try the live demo →
             </DemoPickerButton>
           </div>
@@ -118,12 +118,12 @@ export default function HomeClient() {
               {AI_FEATURES.map((f, i) => (
                 <motion.div key={f.title} initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={VP} transition={{ duration: 0.45, delay: i * 0.08 }}
                   style={{ padding: '22px 0', borderTop: '1px solid rgba(255,255,255,0.08)', ...(i === AI_FEATURES.length - 1 ? { borderBottom: '1px solid rgba(255,255,255,0.08)' } : {}) }}>
-                  <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '1.02rem', color: '#fff', marginBottom: 6 }}>{f.title}</p>
+                  <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '1.02rem', color: '#fff', marginBottom: 6 }}>{f.title}</p>
                   <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.42)', lineHeight: 1.6 }}>{f.desc}</p>
                 </motion.div>
               ))}
               <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.35, delay: 0.3 }} style={{ marginTop: 28 }}>
-                <Link href="/ai-automation" className="glass-btn btn-ghost-dark" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
+                <Link href="/ai-automation" className="glass-btn btn-ghost-dark" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.09)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
                   See pricing & how it works →
                 </Link>
               </motion.div>
@@ -137,7 +137,7 @@ export default function HomeClient() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <Label text="Wedding Invitations" dark />
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6, delay: 0.05 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#FFF6EA', letterSpacing: '-1px' }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#FFF6EA', letterSpacing: '-1px' }}>
             Printed cards get thrown away.<br />This gets shared on WhatsApp.
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.45, delay: 0.1 }}
@@ -166,10 +166,10 @@ export default function HomeClient() {
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Link href="/wedding-invitations" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#3A0D0A', background: '#FFF6EA', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <Link href="/wedding-invitations" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#3A0D0A', background: '#FFF6EA', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Explore wedding invitations →
             </Link>
-            <a href="https://webbes.in/templates" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#FFF6EA', border: '1.5px solid rgba(255,246,234,0.3)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
+            <a href="https://webbes.in/templates" className="glass-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#FFF6EA', border: '1.5px solid rgba(255,246,234,0.3)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
               Browse templates
             </a>
           </div>
@@ -182,11 +182,11 @@ export default function HomeClient() {
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, marginBottom: 28 }}>
             <div>
               <Label text="Websites" />
-              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
+              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
                 Full websites & e-commerce, when you need one.
               </h2>
             </div>
-            <Link href="/portfolio" className="text-sm font-semibold link-accent-plain" style={{ fontFamily: "'Syne', sans-serif" }}>
+            <Link href="/portfolio" className="text-sm font-semibold link-accent-plain" style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
               See all sites →
             </Link>
           </div>
@@ -206,7 +206,7 @@ export default function HomeClient() {
                 <div className="relative h-32 overflow-hidden flex items-center justify-center p-3" style={{ background: '#f7f5f0' }}>
                   <Image src={s.img} alt={s.name} fill sizes="33vw" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.85rem', fontWeight: 700, color: '#0a0a0a', padding: '10px 12px' }}>{s.name}</p>
+                <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.85rem', fontWeight: 700, color: '#0a0a0a', padding: '10px 12px' }}>{s.name}</p>
               </motion.a>
             ))}
           </div>
@@ -223,7 +223,7 @@ export default function HomeClient() {
               <motion.div key={i} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.4, ease: 'easeOut', delay: i * 0.06 }}
                 style={{ borderTop: '1px solid rgba(0,0,0,0.08)', ...(i === FAQS.length - 1 ? { borderBottom: '1px solid rgba(0,0,0,0.08)' } : {}) }}>
                 <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 0', background: 'none', border: 'none', textAlign: 'left', color: '#0a0a0a', fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.93rem', gap: 16, lineHeight: 1.4, cursor: 'pointer' }}>
+                  style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 0', background: 'none', border: 'none', textAlign: 'left', color: '#0a0a0a', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.93rem', gap: 16, lineHeight: 1.4, cursor: 'pointer' }}>
                   {f.q}
                   <span style={{ fontSize: '1.2rem', fontWeight: 300, color: 'rgba(10,10,10,0.32)', flexShrink: 0, transition: 'transform 0.25s', transform: openFaq === i ? 'rotate(45deg)' : 'none' }}>+</span>
                 </button>
@@ -240,18 +240,18 @@ export default function HomeClient() {
       <section id="contact" style={{ background: '#0a0a0a', padding: 'clamp(80px,11vw,140px) clamp(20px,5vw,64px)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
           <Label text="Get In Touch" dark />
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1.5px', lineHeight: 1.0, marginBottom: 18, marginTop: 0 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1.5px', lineHeight: 1.0, marginBottom: 18, marginTop: 0 }}>
             Ready to build?
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.38)', lineHeight: 1.72, marginBottom: 32 }}>
             Tell us about your project and we&apos;ll get back within 24 hours. No sales pitch — just straight talk.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.88rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}>
+            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.88rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}>
               Start a Project →
             </Link>
             <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="glass-btn btn-ghost-dark"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1.5px solid rgba(255,255,255,0.15)', color: '#ffffff', padding: '13px 28px', fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.88rem', background: 'rgba(255,255,255,0.07)', borderRadius: 100, textDecoration: 'none' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, border: '1.5px solid rgba(255,255,255,0.15)', color: '#ffffff', padding: '13px 28px', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.88rem', background: 'rgba(255,255,255,0.07)', borderRadius: 100, textDecoration: 'none' }}>
               Chat on WhatsApp
             </a>
           </div>

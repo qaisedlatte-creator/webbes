@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { trackPixelEvent } from '@/lib/meta-pixel-client'
 
 const OR = '#FF6A00'
-const SYNE = "'Syne', sans-serif"
+const SYNE = "var(--font-inter), 'Helvetica Neue', Arial, sans-serif"
 const IG = 'https://instagram.com/webbes.academy'
 
 type CourseView = { id: 'website' | 'ai-video' | 'automation'; anchor: string; price: number; now: number }

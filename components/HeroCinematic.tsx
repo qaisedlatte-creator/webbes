@@ -50,7 +50,7 @@ export default function HeroCinematic({ text, speed = 18, children }: Props) {
     >
       <h1
         style={{
-          fontFamily: "'Syne', sans-serif",
+          fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
           fontSize: 'clamp(1.8rem, 4vw, 3.6rem)',
           fontWeight: 700,
           color: '#ffffff',

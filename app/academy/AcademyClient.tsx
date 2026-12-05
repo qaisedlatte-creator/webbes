@@ -7,7 +7,7 @@ import { TRACKS, FOR_WHO, STEPS, PROOF, FAQS, STAGE_OPTIONS } from './content'
 
 const OR = '#FF6A00'
 const NAVY = '#1E2A33'
-const SYNE = "'Syne', sans-serif"
+const SYNE = "var(--font-inter), 'Helvetica Neue', Arial, sans-serif"
 const VP = { once: true, margin: '-60px' } as const
 const IG = 'https://instagram.com/webbes.academy'
 

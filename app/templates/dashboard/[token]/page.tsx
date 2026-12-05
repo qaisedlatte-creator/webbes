@@ -25,7 +25,7 @@ export default async function RsvpDashboardPage({ params }: { params: Promise<{ 
     <div className="min-h-screen" style={{ background: '#f7f5f0' }}>
       <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
         <p className="text-xs uppercase tracking-[0.2em] text-black/40 font-semibold mb-2">RSVP Dashboard</p>
-        <h1 style={{ fontFamily: "'Syne', sans-serif" }} className="text-2xl md:text-3xl font-bold text-black mb-8">
+        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-2xl md:text-3xl font-normal text-black mb-8">
           {invite.data.brideName} &amp; {invite.data.groomName}
         </h1>
 

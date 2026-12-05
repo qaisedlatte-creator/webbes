@@ -19,7 +19,8 @@ body {
   color: #0a0a0a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-inter), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 400;
   overflow-x: hidden;
 }
 
@@ -31,10 +32,13 @@ body {
   body.has-custom-cursor *::after { cursor: none !important; }
 }
 
-/* ── Heading font override → Syne ────────────────────────────────────────── */
+/* ── Headings: Inter, light (6 Dec 2026, like the Operating Plan cover; Syne was too blocky) ── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Syne', var(--font-plus-jakarta), sans-serif;
+  font-family: var(--font-inter), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  letter-spacing: -0.02em;
 }
+h1, h2 { font-weight: 400; }
+h3, h4 { font-weight: 500; }
 
 /* ── Webbes accent: Signal Green #1FB259 (brand book v2, page 7) ─────────
    Green fills ALWAYS take ink text: white on #1FB259 is 2.77:1 (fails AA),

@@ -72,7 +72,7 @@ export function emailShell(title: string, bodyHtml: string) {
   return `<!doctype html><html><body style="margin:0;background:#f6f7f6;font-family:Arial,Helvetica,sans-serif;color:#0a0a0a">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f6;padding:24px 12px"><tr><td align="center">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-top:4px solid #1FB259">
-<tr><td style="padding:28px 28px 8px"><img src="https://www.webbes.in/logo-sharp.png" width="44" height="44" alt="Webbes" style="display:block;border-radius:0"></td></tr>
+<tr><td style="padding:28px 28px 8px"><img src="https://www.webbes.in/logo.png" width="44" height="44" alt="Webbes" style="display:block;border-radius:0"></td></tr>
 <tr><td style="padding:8px 28px 4px"><h1 style="font-size:22px;margin:0 0 12px">${title}</h1></td></tr>
 <tr><td style="padding:0 28px 24px;font-size:15px;line-height:1.6">${bodyHtml}</td></tr>
 <tr><td style="padding:16px 28px 24px;border-top:1px solid #eee;font-size:12px;color:#666">Webbes, web design and AI automation, Kochi, Kerala.<br>

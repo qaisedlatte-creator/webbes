@@ -92,7 +92,7 @@ function BentoCard({
         />
       ) : (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: '1.2rem', color: 'rgba(255,255,255,0.06)' }}>{project.name}</span>
+          <span style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '1.2rem', color: 'rgba(255,255,255,0.06)' }}>{project.name}</span>
         </div>
       )}
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%)', pointerEvents: 'none' }} />
@@ -100,7 +100,7 @@ function BentoCard({
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.28)', backdropFilter: on ? 'blur(2px)' : 'blur(0px)', WebkitBackdropFilter: on ? 'blur(2px)' : 'blur(0px)', opacity: on ? 1 : 0, transition: 'opacity 0.3s, backdrop-filter 0.3s', pointerEvents: 'none' }} />
       {/* Number badge */}
       <div style={{ position: 'absolute', top: 14, left: 14, background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 100, padding: '4px 13px' }}>
-        <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.65rem', color: 'rgba(255,255,255,0.85)', letterSpacing: '0.06em' }}>{project.n}</span>
+        <span style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.65rem', color: 'rgba(255,255,255,0.85)', letterSpacing: '0.06em' }}>{project.n}</span>
       </div>
       {/* Bottom meta */}
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '24px 18px 16px' }}>
@@ -111,7 +111,7 @@ function BentoCard({
             </span>
           ))}
         </div>
-        <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 'clamp(0.85rem, 1.4vw, 1rem)', color: '#ffffff', margin: 0, letterSpacing: '-0.2px' }}>{project.name}</p>
+        <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: 'clamp(0.85rem, 1.4vw, 1rem)', color: '#ffffff', margin: 0, letterSpacing: '-0.2px' }}>{project.name}</p>
         <p style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.35)', marginTop: 3 }}>{project.industry}</p>
       </div>
     </motion.div>
@@ -156,22 +156,22 @@ function CaseStudyRow({ project, i }: { project: (typeof PROJECTS)[0]; i: number
           />
         ) : (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: '1.2rem', color: 'rgba(255,255,255,0.06)' }}>{project.name}</span>
+            <span style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '1.2rem', color: 'rgba(255,255,255,0.06)' }}>{project.name}</span>
           </div>
         )}
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '45%', background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 100%)', pointerEvents: 'none' }} />
         {/* Glass number badge */}
         <div style={{ position: 'absolute', top: 14, left: 14, background: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.22)', borderRadius: 100, padding: '4px 14px', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' }}>
-          <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.68rem', color: 'rgba(255,255,255,0.85)', letterSpacing: '0.06em' }}>{project.n}</span>
+          <span style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.68rem', color: 'rgba(255,255,255,0.85)', letterSpacing: '0.06em' }}>{project.n}</span>
         </div>
       </div>
 
       {/* Full story content */}
       <div className="work-cs-content" style={{ order: flip ? 1 : 2 }}>
-        <p style={{ fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', fontWeight: 700, marginBottom: 14, fontFamily: "'Syne', sans-serif" }}>
+        <p style={{ fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', fontWeight: 700, marginBottom: 14, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
           {project.industry}
         </p>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 'clamp(1.3rem, 2.2vw, 1.85rem)', color: '#ffffff', letterSpacing: '-0.5px', lineHeight: 1.1, marginBottom: 16 }}>
+        <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: 'clamp(1.3rem, 2.2vw, 1.85rem)', color: '#ffffff', letterSpacing: '-0.5px', lineHeight: 1.1, marginBottom: 16 }}>
           {project.name}
         </h2>
         {/* Tags */}
@@ -185,7 +185,7 @@ function CaseStudyRow({ project, i }: { project: (typeof PROJECTS)[0]; i: number
 
         {/* What we built */}
         <div style={{ marginBottom: 22 }}>
-          <p style={{ fontSize: '0.58rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)', fontWeight: 700, marginBottom: 10, fontFamily: "'Syne', sans-serif" }}>
+          <p style={{ fontSize: '0.58rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)', fontWeight: 700, marginBottom: 10, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
             What we built
           </p>
           <p style={{ fontSize: '0.88rem', lineHeight: 1.78, color: 'rgba(255,255,255,0.5)' }}>
@@ -204,7 +204,7 @@ function CaseStudyRow({ project, i }: { project: (typeof PROJECTS)[0]; i: number
           marginBottom: 26,
           boxShadow: '0 4px 24px rgba(0,0,0,0.15)',
         }}>
-          <p style={{ fontSize: '0.58rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)', fontWeight: 700, marginBottom: 8, fontFamily: "'Syne', sans-serif" }}>
+          <p style={{ fontSize: '0.58rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.2)', fontWeight: 700, marginBottom: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
             Impact
           </p>
           <p style={{ fontSize: '0.87rem', lineHeight: 1.7, color: 'rgba(255,255,255,0.62)', margin: 0 }}>
@@ -217,7 +217,7 @@ function CaseStudyRow({ project, i }: { project: (typeof PROJECTS)[0]; i: number
           target="_blank"
           rel="noopener noreferrer"
           className="glass-btn"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.8rem', color: '#ffffff', background: 'rgba(255,255,255,0.09)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '10px 22px', textDecoration: 'none', transition: 'background 0.22s, border-color 0.22s', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.8rem', color: '#ffffff', background: 'rgba(255,255,255,0.09)', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.18)', borderRadius: 100, padding: '10px 22px', textDecoration: 'none', transition: 'background 0.22s, border-color 0.22s', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}
           onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.15)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.32)' }}
           onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.09)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)' }}
         >
@@ -255,7 +255,7 @@ export default function WorkPage() {
             style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}
           >
             <span style={{ width: 18, height: 1, background: 'rgba(255,255,255,0.28)', display: 'inline-block' }} />
-            <span style={{ fontSize: '0.62rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 700, color: 'rgba(255,255,255,0.32)', fontFamily: "'Syne', sans-serif" }}>
+            <span style={{ fontSize: '0.62rem', letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 700, color: 'rgba(255,255,255,0.32)', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
               Portfolio
             </span>
           </motion.div>
@@ -264,7 +264,7 @@ export default function WorkPage() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.05 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(3.5rem, 8vw, 6.5rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-3px', lineHeight: 1.0, margin: '0 0 20px' }}
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(3.5rem, 8vw, 6.5rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-3px', lineHeight: 1.0, margin: '0 0 20px' }}
           >
             Work.
           </motion.h1>
@@ -281,7 +281,7 @@ export default function WorkPage() {
             <div style={{ display: 'flex', gap: 'clamp(20px, 4vw, 48px)', flexShrink: 0 }}>
               {[['5', 'Projects'], ['3', 'Countries'], ['100%', 'Owner-built']].map(([n, l]) => (
                 <div key={l} style={{ textAlign: 'right' }}>
-                  <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', color: '#ffffff', letterSpacing: '-0.5px', lineHeight: 1, marginBottom: 4 }}>{n}</p>
+                  <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: 'clamp(1.4rem, 2.5vw, 2rem)', color: '#ffffff', letterSpacing: '-0.5px', lineHeight: 1, marginBottom: 4 }}>{n}</p>
                   <p style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.28)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600 }}>{l}</p>
                 </div>
               ))}
@@ -324,7 +324,7 @@ export default function WorkPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={VP}
               transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
-              style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.28)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 }}
+              style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.28)', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 10 }}
             >
               <span style={{ width: 18, height: 1, background: 'rgba(255,255,255,0.28)', display: 'inline-block' }} />
               The Full Story
@@ -334,7 +334,7 @@ export default function WorkPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VP}
               transition={{ duration: 0.55, ease: 'easeOut', delay: 0.1 }}
-              style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.1, margin: 0 }}
+              style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.1, margin: 0 }}
             >
               What we built,<br />and what changed.
             </motion.h2>
@@ -357,10 +357,10 @@ export default function WorkPage() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           style={{ maxWidth: 520, margin: '0 auto' }}
         >
-          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', fontWeight: 700, marginBottom: 18 }}>
+          <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', fontWeight: 700, marginBottom: 18 }}>
             Your brand is next
           </p>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 14 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 14 }}>
             Ready to be<br />on this list?
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.33)', lineHeight: 1.7, marginBottom: 32 }}>
@@ -370,7 +370,7 @@ export default function WorkPage() {
             <Link
               href="/contact"
               className="glass-btn btn-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 4px 20px rgba(0,0,0,0.3)', transition: 'opacity 0.2s' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', boxShadow: '0 4px 20px rgba(0,0,0,0.3)', transition: 'opacity 0.2s' }}
             >
               Start a Project →
             </Link>
@@ -379,7 +379,7 @@ export default function WorkPage() {
               target="_blank"
               rel="noopener noreferrer"
               className="glass-btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#ffffff', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', transition: 'border-color 0.22s, background 0.22s' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#ffffff', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none', backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)', transition: 'border-color 0.22s, background 0.22s' }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.35)'; e.currentTarget.style.background = 'rgba(255,255,255,0.12)' }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.15)'; e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
             >

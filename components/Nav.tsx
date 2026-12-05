@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import Logo from '@/components/Logo'
 
 const NAV_LINKS = [
   { label: 'AI Automation', href: '/ai-automation' },
@@ -18,15 +19,19 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [pastHeroScroll, setPastHero] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)   // 6 Dec: hide on scroll down, show on scroll up
   const pathname = usePathname()
   // White pages (Academy) have no dark hero, so the nav starts in its light style.
   const lightPage = !!pathname && ['/academy', '/book', '/web-design-'].some(p => pathname.startsWith(p))
   const pastHero = pastHeroScroll || lightPage
 
   useEffect(() => {
+    let lastY = window.scrollY
     const onScroll = () => {
-      setScrolled(window.scrollY > 40)
-      setPastHero(window.scrollY > window.innerHeight - 80)
+      const y = window.scrollY
+      setScrolled(y > 40)
+      setPastHero(y > window.innerHeight - 80)
+      if (Math.abs(y - lastY) > 6) { setHidden(y > lastY && y > 120); lastY = y }
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -44,6 +49,7 @@ export default function Nav() {
         aria-label="Main navigation"
         className={cn(
           'fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 h-16 transition-all duration-500',
+          hidden && !mobileOpen ? '-translate-y-full' : 'translate-y-0',
           pastHero
             ? 'shadow-[0_1px_0_rgba(0,0,0,0.06)]'
             : '',
@@ -60,20 +66,12 @@ export default function Nav() {
         <Link
           href="/"
           className={cn(
-            'flex items-center gap-2 font-bold text-[15px] tracking-tight transition-colors duration-500',
+            'flex items-center transition-colors duration-500',
             pastHero ? 'text-[#0a0a0a]' : 'text-white'
           )}
           aria-label="Webbes — Home"
         >
-          <svg className="w-[26px] h-[26px]" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <g stroke="currentColor" strokeWidth="16" fill="none" strokeLinejoin="miter">
-              <rect x="24" y="24" width="152" height="152" />
-              <line x1="100" y1="176" x2="100" y2="60" />
-              <line x1="100" y1="120" x2="176" y2="120" />
-            </g>
-            <circle cx="62" cy="60" r="14" fill="currentColor" />
-          </svg>
-          webbes
+          <Logo />
         </Link>
 
         {/* Desktop links */}
@@ -153,8 +151,7 @@ export default function Nav() {
           <Link
             key={item.label}
             href={item.href}
-            className="text-3xl font-semibold text-[#0a0a0a] tracking-tight hover:text-[#0a0a0a]/40 transition-colors"
-            style={{ fontFamily: "'Syne', sans-serif" }}
+            className="text-3xl font-normal text-[#0a0a0a] tracking-tight hover:text-[#0a0a0a]/40 transition-colors"
             onClick={() => setMobileOpen(false)}
           >
             {item.label}

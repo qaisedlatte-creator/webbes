@@ -50,7 +50,7 @@ export default function ClearAllButton() {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-6" style={{ background: 'rgba(0,0,0,0.4)' }}>
           <div className="w-full max-w-sm bg-white rounded-xl border border-black/8 p-6">
-            <h2 style={{ fontFamily: "'Syne', sans-serif" }} className="text-lg font-bold text-black mb-2">
+            <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-lg font-normal text-black mb-2">
               Delete every draft &amp; order?
             </h2>
             <p className="text-sm text-black/50 mb-4">

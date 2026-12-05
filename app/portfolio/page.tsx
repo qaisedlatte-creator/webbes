@@ -20,10 +20,10 @@ export default function PortfolioPage() {
   return (
     <section style={{ background: '#0a0a0a', padding: 'clamp(130px,15vw,180px) clamp(20px,5vw,64px) clamp(80px,10vw,120px)' }}>
       <div style={{ maxWidth: 1000, margin: '0 auto' }}>
-        <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>
+        <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>
           Websites
         </p>
-        <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 16 }}>
+        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 16 }}>
           A few sites we&apos;ve built.
         </h1>
         <p style={{ fontSize: '0.92rem', color: 'rgba(255,255,255,0.4)', maxWidth: 480, marginBottom: 48, lineHeight: 1.7 }}>
@@ -45,17 +45,17 @@ export default function PortfolioPage() {
                 <img src={s.img} alt={s.name} className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div className="p-4">
-                <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.95rem', color: '#fff' }}>{s.name}</p>
+                <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.95rem', color: '#fff' }}>{s.name}</p>
                 <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.35)', marginTop: 2 }}>{s.industry}</p>
               </div>
             </a>
           ))}
         </div>
         <div className="mt-12 flex gap-3 flex-wrap">
-          <Link href="/ai-automation" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full" style={{ fontFamily: "'Syne', sans-serif", background: '#fff', color: '#0a0a0a' }}>
+          <Link href="/ai-automation" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full" style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", background: '#fff', color: '#0a0a0a' }}>
             Need automation, not just a site? →
           </Link>
-          <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full" style={{ fontFamily: "'Syne', sans-serif", border: '1.5px solid rgba(255,255,255,0.15)', color: '#fff' }}>
+          <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full" style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", border: '1.5px solid rgba(255,255,255,0.15)', color: '#fff' }}>
             Start a project
           </Link>
         </div>

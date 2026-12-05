@@ -13,7 +13,7 @@ const VP = { once: true, margin: '-60px' } as const
 function Label({ text }: { text: string }) {
   const c = 'rgba(255,255,255,0.35)'
   return (
-    <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: c, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+    <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: c, marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
       <span style={{ width: 18, height: 1, background: c, display: 'inline-block' }} />
       {text}
     </p>
@@ -52,7 +52,7 @@ export default function AIAutomationClient() {
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             <DemoPickerButton
               className="glass-btn btn-primary"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}
             >
               Try the live demo →
             </DemoPickerButton>
@@ -61,7 +61,7 @@ export default function AIAutomationClient() {
               target="_blank"
               rel="noopener noreferrer"
               className="glass-btn btn-ghost-dark"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#fff', background: 'rgba(255,255,255,0.07)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}
             >
               Chat on WhatsApp
             </a>
@@ -80,7 +80,7 @@ export default function AIAutomationClient() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VP}
             transition={{ duration: 0.6, ease: 'easeOut' }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 14 }}
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 14 }}
           >
             This isn&apos;t a mockup. It&apos;s a real agent, running right now.
           </motion.h2>
@@ -103,19 +103,19 @@ export default function AIAutomationClient() {
       <section style={{ background: '#fff', padding: 'clamp(72px,9vw,120px) clamp(20px,5vw,64px)' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <motion.p initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={VP} transition={{ duration: 0.45 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(10,10,10,0.32)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(10,10,10,0.32)', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ width: 18, height: 1, background: 'rgba(10,10,10,0.32)', display: 'inline-block' }} />
             What you get
           </motion.p>
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 48 }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 48 }}>
             An agent that actually runs your front door.
           </motion.h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => (
               <motion.div key={f.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.5, delay: (i % 6) * 0.06 }}
                 className="rounded-2xl p-6 border border-black/8" style={{ background: '#faf9f6' }}>
-                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.02rem', fontWeight: 700, color: '#0a0a0a', marginBottom: 10 }}>{f.title}</p>
+                <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.02rem', fontWeight: 700, color: '#0a0a0a', marginBottom: 10 }}>{f.title}</p>
                 <p style={{ fontSize: '13.5px', color: 'rgba(10,10,10,0.55)', lineHeight: 1.6 }}>{f.desc}</p>
               </motion.div>
             ))}
@@ -128,14 +128,14 @@ export default function AIAutomationClient() {
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <Label text="How it works" />
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 48 }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 48 }}>
             From first call to live in your business.
           </motion.h2>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <motion.div key={s.n} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.5, delay: i * 0.08 }}>
-                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '2rem', fontWeight: 700, color: 'rgba(255,255,255,0.12)' }}>{s.n}</p>
-                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#fff', marginTop: 4 }}>{s.title}</p>
+                <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '2rem', fontWeight: 700, color: 'rgba(255,255,255,0.12)' }}>{s.n}</p>
+                <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#fff', marginTop: 4 }}>{s.title}</p>
                 <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.4)', lineHeight: 1.6, marginTop: 8 }}>{s.body}</p>
               </motion.div>
             ))}
@@ -148,7 +148,7 @@ export default function AIAutomationClient() {
         <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
           <Label text="Pricing" />
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
             Priced to what your business actually needs.
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.45, delay: 0.1 }}
@@ -160,7 +160,7 @@ export default function AIAutomationClient() {
             target="_blank"
             rel="noopener noreferrer"
             className="glass-btn btn-primary"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 32px', textDecoration: 'none' }}
           >
             Get a quote on WhatsApp →
           </a>
@@ -172,14 +172,14 @@ export default function AIAutomationClient() {
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
           <Label text="FAQ" />
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }}
-            style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 40 }}>
+            style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.8rem, 3.5vw, 2.4rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 40 }}>
             Common questions.
           </motion.h2>
           {FAQS.map((f, i) => (
             <motion.div key={f.q} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.4, delay: i * 0.05 }}
               style={{ borderTop: '1px solid rgba(255,255,255,0.08)', ...(i === FAQS.length - 1 ? { borderBottom: '1px solid rgba(255,255,255,0.08)' } : {}) }}>
               <button onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 0', background: 'none', border: 'none', textAlign: 'left', color: '#fff', fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.93rem', gap: 16, lineHeight: 1.4, cursor: 'pointer' }}>
+                style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 0', background: 'none', border: 'none', textAlign: 'left', color: '#fff', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.93rem', gap: 16, lineHeight: 1.4, cursor: 'pointer' }}>
                 {f.q}
                 <span style={{ fontSize: '1.2rem', fontWeight: 300, color: 'rgba(255,255,255,0.35)', flexShrink: 0, transition: 'transform 0.25s', transform: openFaq === i ? 'rotate(45deg)' : 'none' }}>+</span>
               </button>
@@ -194,18 +194,18 @@ export default function AIAutomationClient() {
       {/* CTA */}
       <section style={{ background: '#fff', padding: 'clamp(72px,10vw,120px) clamp(20px,5vw,64px)', textAlign: 'center' }}>
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }} style={{ maxWidth: 520, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
             Stop losing leads to slow replies.
           </h2>
           <p style={{ fontSize: '0.92rem', color: 'rgba(10,10,10,0.5)', lineHeight: 1.7, marginBottom: 32 }}>
             Tell me about your business and I&apos;ll show you exactly what an automation for it would look like.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <Link href="/contact" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Start a project →
             </Link>
             <a href="https://wa.me/918075959157" target="_blank" rel="noopener noreferrer" className="glass-btn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#0a0a0a', border: '1.5px solid rgba(0,0,0,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.85rem', color: '#0a0a0a', border: '1.5px solid rgba(0,0,0,0.15)', borderRadius: 100, padding: '13px 28px', textDecoration: 'none' }}>
               Chat on WhatsApp
             </a>
           </div>

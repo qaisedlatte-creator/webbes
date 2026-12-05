@@ -95,7 +95,7 @@ export default function BookClient() {
       <div style={{ maxWidth: 560, margin: '0 auto' }}>
         {done ? (
           <section role="status" style={{ borderTop: `4px solid ${GREEN}`, background: '#f3faf6', padding: '28px 20px' }}>
-            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, marginBottom: 12, lineHeight: 1.15 }}>
+            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 28, fontWeight: 700, marginBottom: 12, lineHeight: 1.15 }}>
               You&apos;re booked{done.name ? `, ${done.name}` : ''}.
             </h1>
             <p style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>{done.when} (India time)</p>
@@ -108,7 +108,7 @@ export default function BookClient() {
             <p style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700, color: GREEN_TEXT, marginBottom: 10 }}>
               Free · 10 minutes · Google Meet
             </p>
-            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(28px, 7vw, 40px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: 12 }}>
+            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(28px, 7vw, 40px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: 12 }}>
               Book a 10-minute call with Webbes
             </h1>
             <p style={{ color: '#555', lineHeight: 1.6, marginBottom: 28, fontSize: 15 }}>

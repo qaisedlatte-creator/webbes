@@ -84,7 +84,7 @@ export default function StartCapture({ templateId, religion, religionLabel, init
 
       <div className="flex-1 flex flex-col justify-center px-5 py-8 max-w-sm mx-auto w-full">
         <h1
-          style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.5rem, 6vw, 1.9rem)', lineHeight: 1.15 }}
+          style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.5rem, 6vw, 1.9rem)', lineHeight: 1.15 }}
           className="font-bold text-black text-center mb-8"
         >
           Let&apos;s build your {religionLabel} invitation 💍

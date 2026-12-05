@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, DM_Sans } from 'next/font/google'
+import { Plus_Jakarta_Sans, DM_Sans, Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import Nav from '@/components/Nav'
@@ -11,6 +11,14 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-plus-jakarta',
+  display: 'swap',
+})
+
+// 6 Dec 2026: Inter (light, clean) replaces Syne/Jakarta/DM Sans across the site (Qais: too blocky)
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
@@ -60,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID
 
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${plusJakarta.variable} ${dmSans.variable} ${inter.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -78,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 '@type': 'Organization',
                 name: 'Webbes',
                 url: 'https://www.webbes.in',
-                logo: 'https://www.webbes.in/logo-sharp.png',
+                logo: 'https://www.webbes.in/logo.png',
                 email: 'hello@webbes.in',
                 telephone: '+91-80759-59157',
                 foundingLocation: {
@@ -110,7 +118,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 url: 'https://www.webbes.in',
                 email: 'hello@webbes.in',
                 telephone: '+91-80759-59157',
-                image: 'https://www.webbes.in/logo-sharp.png',
+                image: 'https://www.webbes.in/logo.png',
                 priceRange: '$$',
                 currenciesAccepted: 'INR, AED, USD',
                 address: {
@@ -154,7 +162,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
         <meta name="geo.region" content="IN-KL" />
         <meta name="geo.placename" content="Kochi, Kerala, India" />
       </head>

@@ -38,7 +38,7 @@ function PersonaPicker({ onPick }: { onPick: (p: DemoPersona) => void }) {
   return (
     <div className="p-6 md:p-8">
       <p className="text-white/40 text-[11px] uppercase tracking-[0.18em] font-semibold mb-1">Try it yourself</p>
-      <h3 style={{ fontFamily: "'Syne', sans-serif" }} className="text-white text-xl font-bold mb-2">
+      <h3 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-white text-xl font-bold mb-2">
         Pick who you&apos;re messaging
       </h3>
       <p className="text-white/45 text-[13px] mb-6 leading-relaxed">

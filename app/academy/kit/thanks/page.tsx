@@ -6,7 +6,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 
-const SYNE = "'Syne', sans-serif"
+const SYNE = "var(--font-inter), 'Helvetica Neue', Arial, sans-serif"
 
 function ThanksInner() {
   const params = useSearchParams()

@@ -37,7 +37,7 @@ export default function ContactClient() {
 
             <h2
               style={{
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
                 fontSize: 'clamp(2rem, 4.5vw, 3rem)',
                 fontWeight: 700,
                 color: '#0a0a0a',

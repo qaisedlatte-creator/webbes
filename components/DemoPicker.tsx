@@ -133,7 +133,7 @@ export default function DemoPickerButton({ children, className, style }: Props) 
                 <div>
                   <h2
                     id="demo-picker-title"
-                    style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.2rem', fontWeight: 700, margin: 0, letterSpacing: '-0.3px' }}
+                    style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.2rem', fontWeight: 700, margin: 0, letterSpacing: '-0.3px' }}
                   >
                     Pick a demo
                   </h2>
@@ -185,7 +185,7 @@ export default function DemoPickerButton({ children, className, style }: Props) 
                       }}
                     >
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <span style={{ display: 'block', fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.98rem' }}>{d.title}</span>
+                        <span style={{ display: 'block', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.98rem' }}>{d.title}</span>
                         <span style={{ display: 'block', fontSize: '0.8rem', color: 'rgba(10,10,10,0.6)', lineHeight: 1.45, marginTop: 2 }}>{d.desc}</span>
                       </span>
                       <span aria-hidden="true" style={{ color: '#137A3E', fontWeight: 700, fontSize: '1.1rem' }}>→</span>

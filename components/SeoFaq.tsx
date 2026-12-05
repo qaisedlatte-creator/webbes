@@ -32,7 +32,7 @@ export default function SeoFaq({
         }}
       />
       <div style={{ maxWidth: 820, margin: '0 auto' }}>
-        <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.5rem,3.4vw,2.2rem)', fontWeight: 700, color: ink, letterSpacing: '-0.5px', lineHeight: 1.2, marginBottom: 14 }}>
+        <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.5rem,3.4vw,2.2rem)', fontWeight: 700, color: ink, letterSpacing: '-0.5px', lineHeight: 1.2, marginBottom: 14 }}>
           {heading}
         </h2>
         {intro && <p style={{ color: soft, lineHeight: 1.75, marginBottom: 28, fontSize: '1rem' }}>{intro}</p>}
