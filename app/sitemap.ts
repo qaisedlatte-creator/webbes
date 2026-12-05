@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/wedding-invitations`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${BASE}/templates`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/academy`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE}/academy/kit`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE}/team`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${BASE}/terms`, changeFrequency: 'yearly', priority: 0.2 },
     { url: `${BASE}/privacy-policy`, changeFrequency: 'yearly', priority: 0.2 },
