@@ -82,6 +82,8 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
   const eventLabel = data.eventLabel || terminology.eventLabel
   // 4 Dec 2026: a custom event (e.g. Engagement) also changes the default hero line, e.g. '... celebrate our Engagement'
   const heroSubtitle = data.heroSubtitle || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.heroSubtitle.replace(terminology.eventLabel, data.eventLabel) : terminology.heroSubtitle)
+  // 5 Dec 2026: the cover screen follows a custom event too ('A Nikah Invitation' -> 'A Wedding Invitation')
+  const invitationLabel = (data as { invitationLabel?: string }).invitationLabel || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.invitationLabel.replace(terminology.eventLabel, data.eventLabel) : terminology.invitationLabel)
   const closingLine = data.closingLine || terminology.closingLine
   const footerBlessing = data.footerBlessing || terminology.footerBlessing
   const audioSrc = data.audioUrl || music.src
@@ -99,7 +101,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
           groomName={secondName}
           monogram={monogram}
           monogramCaps={data.monogramStyle === 'caps'}
-          invitationLabel={terminology.invitationLabel}
+          invitationLabel={invitationLabel}
           dateDotted={formatDateDotted(data.date)}
           theme={theme}
           onComplete={onComplete}
