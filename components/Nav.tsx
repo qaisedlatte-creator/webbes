@@ -151,7 +151,8 @@ export default function Nav() {
           <Link
             key={item.label}
             href={item.href}
-            className="text-3xl font-normal text-[#0a0a0a] tracking-tight hover:text-[#0a0a0a]/40 transition-colors"
+            className="text-3xl font-semibold text-[#0a0a0a] tracking-tight hover:text-[#0a0a0a]/40 transition-colors"
+            style={{ fontFamily: "'Syne', sans-serif" }}
             onClick={() => setMobileOpen(false)}
           >
             {item.label}

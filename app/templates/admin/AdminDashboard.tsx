@@ -33,7 +33,7 @@ export default function AdminDashboard({
         <div className="flex items-start justify-between mb-8 gap-4 flex-wrap">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-black/40 font-semibold mb-2">Webbes Admin</p>
-            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-2xl font-normal text-black">
+            <h1 style={{ fontFamily: "'Syne', sans-serif" }} className="text-2xl font-bold text-black">
               Templates dashboard
             </h1>
           </div>

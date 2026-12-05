@@ -61,7 +61,7 @@ export default function LeadForm({ source }: { source?: string }) {
   if (state === 'done') {
     return (
       <div role="status" style={{ borderTop: '3px solid #1FB259', background: '#f3faf6', padding: '28px 24px' }}>
-        <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '1.4rem', marginBottom: 10 }}>
+        <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '1.4rem', marginBottom: 10 }}>
           Thanks{firstName ? `, ${firstName}` : ''}. We got it.
         </p>
         <p style={{ color: 'rgba(10,10,10,0.7)', lineHeight: 1.7, marginBottom: 18 }}>
@@ -112,7 +112,7 @@ export default function LeadForm({ source }: { source?: string }) {
         <button
           type="submit"
           disabled={state === 'sending'}
-          style={{ background: '#1FB259', color: '#0a0a0a', border: '1.5px solid #1FB259', borderRadius: 100, cursor: 'pointer', padding: '14px 32px', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: '0.9rem', opacity: state === 'sending' ? 0.6 : 1 }}
+          style={{ background: '#1FB259', color: '#0a0a0a', border: '1.5px solid #1FB259', borderRadius: 100, cursor: 'pointer', padding: '14px 32px', fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.9rem', opacity: state === 'sending' ? 0.6 : 1 }}
         >
           {state === 'sending' ? 'Sending…' : 'Send enquiry →'}
         </button>
@@ -120,7 +120,7 @@ export default function LeadForm({ source }: { source?: string }) {
           href="https://wa.me/918075959157"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ display: 'inline-flex', alignItems: 'center', border: '1.5px solid rgba(0,0,0,0.15)', color: '#0a0a0a', padding: '14px 26px', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 600, fontSize: '0.9rem', borderRadius: 100 }}
+          style={{ display: 'inline-flex', alignItems: 'center', border: '1.5px solid rgba(0,0,0,0.15)', color: '#0a0a0a', padding: '14px 26px', fontFamily: "'Syne', sans-serif", fontWeight: 600, fontSize: '0.9rem', borderRadius: 100 }}
         >
           WhatsApp instead
         </a>

@@ -103,7 +103,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: 24, marginBottom: 12, letterSpacing: '0.05em' }}>
             {formatDate(post.date)} · {post.readMinutes} min read
           </p>
-          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 500, color: '#fff', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 36 }}>
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', lineHeight: 1.15, marginBottom: 36 }}>
             {post.title}
           </h1>
 
@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             {post.sections.map((section, si) => (
               <div key={`section-${si}`}>
                 {section.heading && (
-                  <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.3rem', fontWeight: 500, color: '#fff', marginTop: 40, marginBottom: 16, letterSpacing: '-0.3px' }}>
+                  <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: '#fff', marginTop: 40, marginBottom: 16, letterSpacing: '-0.3px' }}>
                     {section.heading}
                   </h2>
                 )}
@@ -132,19 +132,19 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* CTA */}
           <div className="mt-16 p-8" style={{ background: 'rgba(31,178,89,0.08)', border: '1px solid rgba(31,178,89,0.3)' }}>
-            <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.15rem', fontWeight: 700, color: '#fff', marginBottom: 10 }}>
+            <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.15rem', fontWeight: 700, color: '#fff', marginBottom: 10 }}>
               Want this for your business?
             </p>
             <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.6)', marginBottom: 20, lineHeight: 1.6 }}>
               Book a free 10-minute call, or try the live AI automation demo first. No signup needed.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/book" className="inline-flex items-center text-sm font-semibold px-6 py-3 rounded-full" style={{ background: '#1FB259', color: '#0a0a0a', fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>
+              <Link href="/book" className="inline-flex items-center text-sm font-semibold px-6 py-3 rounded-full" style={{ background: '#1FB259', color: '#0a0a0a', fontFamily: "'Syne', sans-serif" }}>
                 Book a 10-minute call →
               </Link>
               <DemoPickerButton
                 className="inline-flex items-center gap-2 text-sm font-semibold px-6 py-3 rounded-full border border-white/25 text-white"
-                style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}
+                style={{ fontFamily: "'Syne', sans-serif" }}
               >
                 Try the live demo
               </DemoPickerButton>
@@ -154,13 +154,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           {/* Related posts */}
           {related.length > 0 && (
             <div className="mt-14 pt-10" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20 }}>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: 20 }}>
                 Related reading
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {related.map((r) => (
                   <Link key={r.slug} href={`/blog/${r.slug}`} className="block p-5 border" style={{ borderColor: 'rgba(255,255,255,0.09)', background: 'rgba(255,255,255,0.02)' }}>
-                    <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.92rem', fontWeight: 700, color: '#fff', lineHeight: 1.35 }}>{r.title}</p>
+                    <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.92rem', fontWeight: 700, color: '#fff', lineHeight: 1.35 }}>{r.title}</p>
                   </Link>
                 ))}
               </div>

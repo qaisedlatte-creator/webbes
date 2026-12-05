@@ -113,19 +113,19 @@ export default function OverviewTab() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
             <div className="bg-white rounded-xl border border-black/8 p-5">
               <p className="text-xs uppercase tracking-wide text-black/40 font-semibold mb-1.5">Revenue</p>
-              <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-2xl font-bold text-black">
+              <p style={{ fontFamily: "'Syne', sans-serif" }} className="text-2xl font-bold text-black">
                 {formatINR(stats.revenue.totalPaise)}
               </p>
             </div>
             <div className="bg-white rounded-xl border border-black/8 p-5">
               <p className="text-xs uppercase tracking-wide text-black/40 font-semibold mb-1.5">Orders</p>
-              <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-2xl font-bold text-black">
+              <p style={{ fontFamily: "'Syne', sans-serif" }} className="text-2xl font-bold text-black">
                 {stats.revenue.orderCount}
               </p>
             </div>
             <div className="bg-white rounded-xl border border-black/8 p-5">
               <p className="text-xs uppercase tracking-wide text-black/40 font-semibold mb-1.5">Avg. order value</p>
-              <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-2xl font-bold text-black">
+              <p style={{ fontFamily: "'Syne', sans-serif" }} className="text-2xl font-bold text-black">
                 {stats.revenue.orderCount ? formatINR(stats.revenue.avgOrderPaise) : '—'}
               </p>
             </div>
@@ -134,7 +134,7 @@ export default function OverviewTab() {
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {/* Funnel */}
             <div className="bg-white rounded-xl border border-black/8 p-5">
-              <h3 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-sm font-bold text-black mb-4">
+              <h3 style={{ fontFamily: "'Syne', sans-serif" }} className="text-sm font-bold text-black mb-4">
                 Where people get stuck
               </h3>
               <div className="space-y-2.5">
@@ -183,7 +183,7 @@ export default function OverviewTab() {
 
             {/* Best sellers */}
             <div className="bg-white rounded-xl border border-black/8 p-5">
-              <h3 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-sm font-bold text-black mb-4">
+              <h3 style={{ fontFamily: "'Syne', sans-serif" }} className="text-sm font-bold text-black mb-4">
                 Best sellers
               </h3>
               {stats.bestSellers.length === 0 ? (
@@ -217,7 +217,7 @@ export default function OverviewTab() {
 
           {/* Recommendations */}
           <div className="bg-white rounded-xl border border-black/8 p-5">
-            <h3 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-sm font-bold text-black mb-4">
+            <h3 style={{ fontFamily: "'Syne', sans-serif" }} className="text-sm font-bold text-black mb-4">
               How to improve
             </h3>
             <ul className="space-y-2.5">

@@ -95,7 +95,7 @@ export default function BookClient() {
       <div style={{ maxWidth: 560, margin: '0 auto' }}>
         {done ? (
           <section role="status" style={{ borderTop: `4px solid ${GREEN}`, background: '#f3faf6', padding: '28px 20px' }}>
-            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 28, fontWeight: 500, marginBottom: 12, lineHeight: 1.15 }}>
+            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, marginBottom: 12, lineHeight: 1.15 }}>
               You&apos;re booked{done.name ? `, ${done.name}` : ''}.
             </h1>
             <p style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>{done.when} (India time)</p>
@@ -108,14 +108,14 @@ export default function BookClient() {
             <p style={{ fontSize: 12, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700, color: GREEN_TEXT, marginBottom: 10 }}>
               Free · 10 minutes · Google Meet
             </p>
-            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(28px, 7vw, 40px)', fontWeight: 500, lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: 12 }}>
+            <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(28px, 7vw, 40px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.5px', marginBottom: 12 }}>
               Book a 10-minute call with Webbes
             </h1>
             <p style={{ color: '#555', lineHeight: 1.6, marginBottom: 28, fontSize: 15 }}>
               Tell us about your business and we&apos;ll tell you, straight, what a website or WhatsApp automation would do for it. No pitch deck. Times are India time (IST).
             </p>
 
-            <h2 style={{ fontSize: 15, fontWeight: 500, marginBottom: 10 }}>1. Pick a day</h2>
+            <h2 style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}>1. Pick a day</h2>
             {!days && !loadErr && <p style={{ color: '#777' }}>Loading times…</p>}
             {loadErr && <p role="alert" style={{ color: '#b42318' }}>{loadErr}</p>}
             {days && days.length === 0 && <p>No free slots in the next two weeks. Please message us on WhatsApp.</p>}
@@ -140,7 +140,7 @@ export default function BookClient() {
 
             {current && (
               <>
-                <h2 style={{ fontSize: 15, fontWeight: 500, marginBottom: 10 }}>2. Pick a time</h2>
+                <h2 style={{ fontSize: 15, fontWeight: 700, marginBottom: 10 }}>2. Pick a time</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(92px, 1fr))', gap: 8, marginBottom: 28 }}>
                   {current.slots.map(s => {
                     const on = s === slot
@@ -162,7 +162,7 @@ export default function BookClient() {
 
             {slot && (
               <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <h2 style={{ fontSize: 15, fontWeight: 500 }}>
+                <h2 style={{ fontSize: 15, fontWeight: 700 }}>
                   3. Your details <span style={{ fontWeight: 500, color: GREEN_TEXT }}>· {current?.label}, {timeLabel(slot)}</span>
                 </h2>
                 <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, opacity: 0 }} />

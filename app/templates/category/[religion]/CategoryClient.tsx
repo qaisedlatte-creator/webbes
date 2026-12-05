@@ -19,7 +19,7 @@ export default function CategoryClient({ religion, label, variants }: { religion
       </div>
       <section className="px-6 pt-16 pb-14 md:pt-24 md:pb-16 text-center" style={{ background: '#f7f5f0' }}>
         <Link href="/templates" className="text-xs text-black/40 hover:text-black/70 mb-6 inline-block">← All categories</Link>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4.5vw, 2.8rem)', fontWeight: 500, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
+        <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 'clamp(1.9rem, 4.5vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
           {label} Wedding Invitations
         </h1>
         <p className="mt-3 mx-auto max-w-md text-[15px]" style={{ fontFamily: 'var(--font-dm-sans), sans-serif', color: 'rgba(10,10,10,0.55)' }}>
@@ -47,7 +47,7 @@ export default function CategoryClient({ religion, label, variants }: { religion
                   <p className="text-[11px] uppercase tracking-[0.2em] mb-1 font-semibold text-black/40">
                     {v.kind === 'poster' ? 'Fixed background' : 'Customizable colors'}
                   </p>
-                  <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.1rem', fontWeight: 700, color: '#0a0a0a' }}>{v.label}</p>
+                  <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.1rem', fontWeight: 700, color: '#0a0a0a' }}>{v.label}</p>
                   <p className="text-[13px] font-semibold mt-1" style={{ color: '#2563EB' }}>{formatINR(BASE_PRICE_INR)}</p>
                 </div>
               </Link>
@@ -62,7 +62,7 @@ export default function CategoryClient({ religion, label, variants }: { religion
               style={{ background: '#faf9f6' }}
             >
               <Upload size={22} className="text-black/30 mb-3" />
-              <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#0a0a0a' }}>Custom</p>
+              <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#0a0a0a' }}>Custom</p>
               <p className="text-[13px] text-black/45 mt-1 px-6 text-center">Upload your own photo as the background</p>
               <p className="text-[13px] font-semibold mt-2" style={{ color: '#2563EB' }}>{formatINR(BASE_PRICE_INR)}</p>
             </Link>

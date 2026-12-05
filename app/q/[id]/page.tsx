@@ -78,7 +78,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.svg" width={36} height={36} alt="Webbes logo" />
-            <span style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontWeight: 500, fontSize: 20 }}>webbes</span>
+            <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 20 }}>webbes</span>
           </div>
           <div style={{ textAlign: 'right', fontSize: 13, color: '#555' }}>
             <div style={{ fontWeight: 700, color: '#0a0a0a', fontSize: 15 }}>Quote {q.number}</div>
@@ -93,7 +93,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         )}
         <section style={{ padding: '16px 20px 8px' }}>
           <p style={{ fontSize: 13, color: '#777', marginBottom: 2 }}>Prepared for</p>
-          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 26, fontWeight: 500, lineHeight: 1.2, marginBottom: 4 }}>{q.client}</h1>
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 26, fontWeight: 700, lineHeight: 1.2, marginBottom: 4 }}>{q.client}</h1>
           <p style={{ fontSize: 16, color: '#333' }}>{q.title}</p>
         </section>
         <section style={{ padding: '12px 20px' }}>

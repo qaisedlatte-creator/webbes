@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { trackPixelEvent } from '@/lib/meta-pixel-client'
 
 const OR = '#FF6A00'
-const SYNE = "var(--font-inter), 'Helvetica Neue', Arial, sans-serif"
+const SYNE = "'Syne', sans-serif"
 const IG = 'https://instagram.com/webbes.academy'
 
 type CourseView = { id: 'website' | 'ai-video' | 'automation'; anchor: string; price: number; now: number }
@@ -193,7 +193,7 @@ export default function KitClient({
             <img src="/academy/logo.svg" width={26} height={26} alt="" aria-hidden="true" />
             <span className="text-[13px] font-semibold text-black/70">Webbes Academy · Batch 1</span>
           </a>
-          <h1 className="m-0 max-w-3xl" style={{ fontFamily: SYNE, fontSize: 'clamp(2rem, 4.6vw, 3.4rem)', fontWeight: 500, letterSpacing: '-0.03em', lineHeight: 1.04 }}>
+          <h1 className="m-0 max-w-3xl" style={{ fontFamily: SYNE, fontSize: 'clamp(2rem, 4.6vw, 3.4rem)', fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1.04 }}>
             Three courses. <span style={{ color: OR }}>Pick one, or start with websites.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-black/60">
@@ -222,7 +222,7 @@ export default function KitClient({
             <div className="mx-auto grid max-w-6xl items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <p className="text-[13px] font-bold tracking-widest text-black/40">COURSE {t.n}</p>
-                <h2 className="m-0 mt-2" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1.08 }}>
+                <h2 className="m-0 mt-2" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.08 }}>
                   {t.title}
                 </h2>
                 <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-black/60">{t.pitch}</p>
@@ -254,7 +254,7 @@ export default function KitClient({
 
       <section className="px-4 py-14 sm:px-5">
         <div className="mx-auto max-w-3xl">
-          <h2 className="m-0" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 500, letterSpacing: '-1px' }}>Questions</h2>
+          <h2 className="m-0" style={{ fontFamily: SYNE, fontSize: 'clamp(1.7rem, 3.6vw, 2.5rem)', fontWeight: 700, letterSpacing: '-1px' }}>Questions</h2>
           <div className="mt-6 divide-y divide-black/10 border-y border-black/10">
             {FAQS.map(([q, a]) => (
               <details key={q} className="group py-5">

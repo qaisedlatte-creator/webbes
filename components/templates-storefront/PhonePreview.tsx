@@ -81,7 +81,7 @@ export default function PhonePreview({ variantId, onClose }: Props) {
             </div>
 
             <div className="text-center">
-              <p className="text-white font-semibold" style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }}>{variant.label}</p>
+              <p className="text-white font-semibold" style={{ fontFamily: "'Syne', sans-serif" }}>{variant.label}</p>
               <p className="text-white/50 text-sm mt-0.5">This is exactly what your guests will see</p>
             </div>
 

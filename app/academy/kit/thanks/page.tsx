@@ -6,7 +6,7 @@
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 
-const SYNE = "var(--font-inter), 'Helvetica Neue', Arial, sans-serif"
+const SYNE = "'Syne', sans-serif"
 
 function ThanksInner() {
   const params = useSearchParams()
@@ -57,7 +57,7 @@ function ThanksInner() {
         {test && <p className="mb-4 inline-block rounded-lg bg-[#FFF1E6] px-3 py-1.5 text-[13px] font-semibold text-[#9a3412]">TEST MODE · no real money moved</p>}
         {state === 'paid' ? (
           <>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 34, fontWeight: 500, letterSpacing: '-0.02em' }}>You&rsquo;re in.</h1>
+            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>You&rsquo;re in.</h1>
             <p className="mt-3 text-[16px] text-black/60">{info.courseName}. We also emailed this page to you. Bookmark it: it is your access.</p>
             <div className="mt-7 grid gap-3 text-left">
               {link && (
@@ -85,18 +85,18 @@ function ThanksInner() {
           </>
         ) : state === 'checking' || (state === 'pending' && tries < 10) ? (
           <>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 500 }}>Confirming your payment…</h1>
+            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 800 }}>Confirming your payment…</h1>
             <p className="mt-3 text-[15px] text-black/60">This usually takes a few seconds. Don&rsquo;t close this page.</p>
           </>
         ) : state === 'pending' ? (
           <>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 500 }}>We couldn&rsquo;t confirm the payment yet.</h1>
+            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 800 }}>We couldn&rsquo;t confirm the payment yet.</h1>
             <p className="mt-3 text-[15px] text-black/60">If money left your account, it will show here once the bank confirms. Refresh in a minute, or email hello@webbes.in with order {orderId}.</p>
             <button onClick={() => setTries(0)} className="mt-6 rounded-xl border border-black/15 px-6 py-3 text-[15px] font-semibold">Check again</button>
           </>
         ) : (
           <>
-            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 500 }}>Order not found</h1>
+            <h1 className="m-0" style={{ fontFamily: SYNE, fontSize: 28, fontWeight: 800 }}>Order not found</h1>
             <p className="mt-3 text-[15px] text-black/60">Open the link from your payment again, or email hello@webbes.in.</p>
             <a href="/academy/kit" className="mt-6 inline-flex rounded-xl border border-black/15 px-6 py-3 text-[15px] font-semibold">Back to the courses</a>
           </>

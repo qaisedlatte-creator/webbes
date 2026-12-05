@@ -31,7 +31,7 @@ export default function TemplateCard({ item, delay, onPreview }: Props) {
         >
           <Upload size={22} className="text-black/30 mb-3" />
           <p className="text-[11px] uppercase tracking-[0.2em] mb-1 font-semibold text-black/40">{RELIGION_LABEL[item.religion]} · Custom</p>
-          <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#0a0a0a' }}>Upload your own photo</p>
+          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.05rem', fontWeight: 700, color: '#0a0a0a' }}>Upload your own photo</p>
           <p className="text-[13px] font-semibold mt-2" style={{ color: '#2563EB' }}>{formatINR(BASE_PRICE_INR)}</p>
         </Link>
       </motion.div>
@@ -63,7 +63,7 @@ export default function TemplateCard({ item, delay, onPreview }: Props) {
           <p className="text-[11px] uppercase tracking-[0.2em] mb-1 font-semibold text-black/40">
             {RELIGION_LABEL[variant.religion]} · {variant.kind === 'poster' ? 'Fixed background' : 'Customizable colors'}
           </p>
-          <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.1rem', fontWeight: 700, color: '#0a0a0a' }}>{variant.label}</p>
+          <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '1.1rem', fontWeight: 700, color: '#0a0a0a' }}>{variant.label}</p>
           <p className="text-[13px] font-semibold mt-1" style={{ color: '#2563EB' }}>{formatINR(BASE_PRICE_INR)}</p>
         </div>
       </button>

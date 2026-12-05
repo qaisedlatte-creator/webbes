@@ -141,7 +141,7 @@ export default function ServicesPage() {
       {/* ── HERO ───────────────────────────────────────────────────────────── */}
       <HeroCinematic text="Everything your business needs. Online." speed={18}>
         <p style={{
-          fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+          fontFamily: "'Syne', sans-serif",
           fontSize: 'clamp(0.82rem, 1.5vw, 0.95rem)',
           color: 'rgba(255,255,255,0.4)',
           lineHeight: 1.75,
@@ -176,7 +176,7 @@ export default function ServicesPage() {
                   border: 'none',
                   borderBottom: `2px solid ${activeId === s.id ? '#0a0a0a' : 'transparent'}`,
                   padding: '14px 14px',
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontWeight: activeId === s.id ? 700 : 500,
                   fontSize: '0.75rem',
                   letterSpacing: '0.02em',
@@ -212,7 +212,7 @@ export default function ServicesPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 28 }}>
                 <span style={{ display: 'inline-block', width: 16, height: 1, background: 'rgba(10,10,10,0.28)', flexShrink: 0 }} />
                 <span style={{
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontSize: '0.58rem',
                   fontWeight: 700,
                   letterSpacing: '0.22em',
@@ -240,7 +240,7 @@ export default function ServicesPage() {
                         border: 'none',
                         textAlign: 'left' as const,
                         padding: '9px 0',
-                        fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                        fontFamily: "'Syne', sans-serif",
                         fontWeight: active ? 700 : 400,
                         fontSize: '0.88rem',
                         color: active ? '#0a0a0a' : 'rgba(10,10,10,0.35)',
@@ -288,7 +288,7 @@ export default function ServicesPage() {
                 transition={{ duration: 0.55, ease: 'easeOut' }}
               >
                 <p style={{
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontSize: '0.6rem',
                   fontWeight: 700,
                   letterSpacing: '0.22em',
@@ -299,9 +299,9 @@ export default function ServicesPage() {
                   {s.num}
                 </p>
                 <h2 style={{
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontSize: 'clamp(1.7rem, 3vw, 2.6rem)',
-                  fontWeight: 500,
+                  fontWeight: 700,
                   color: '#0a0a0a',
                   letterSpacing: '-1px',
                   lineHeight: 1.1,
@@ -367,7 +367,7 @@ export default function ServicesPage() {
                 }}>
                   <span style={{ display: 'inline-block', width: 16, height: 1, background: 'rgba(10,10,10,0.28)', flexShrink: 0 }} />
                   <span style={{
-                    fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                    fontFamily: "'Syne', sans-serif",
                     fontSize: '0.6rem',
                     fontWeight: 700,
                     letterSpacing: '0.2em',
@@ -440,7 +440,7 @@ export default function ServicesPage() {
           >
             <span style={{ display: 'inline-block', width: 20, height: 1, background: 'rgba(10,10,10,0.3)', flexShrink: 0 }} />
             <span style={{
-              fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+              fontFamily: "'Syne', sans-serif",
               fontSize: '0.6rem',
               fontWeight: 700,
               letterSpacing: '0.22em',
@@ -457,7 +457,7 @@ export default function ServicesPage() {
             viewport={VP}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
-              fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+              fontFamily: "'Syne', sans-serif",
               fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)',
               fontWeight: 700,
               color: '#0a0a0a',
@@ -490,7 +490,7 @@ export default function ServicesPage() {
                 }}
               >
                 <p style={{
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontSize: '0.6rem',
                   fontWeight: 700,
                   letterSpacing: '0.2em',
@@ -501,7 +501,7 @@ export default function ServicesPage() {
                   {c.num}
                 </p>
                 <h3 style={{
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontWeight: 700,
                   fontSize: '1.15rem',
                   color: '#0a0a0a',
@@ -557,7 +557,7 @@ export default function ServicesPage() {
           >
             <span style={{ display: 'inline-block', width: 20, height: 1, background: 'rgba(255,255,255,0.28)', flexShrink: 0 }} />
             <span style={{
-              fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+              fontFamily: "'Syne', sans-serif",
               fontSize: '0.6rem',
               fontWeight: 700,
               letterSpacing: '0.22em',
@@ -580,7 +580,7 @@ export default function ServicesPage() {
               viewport={VP}
               transition={{ duration: 0.65, ease: 'easeOut' }}
               style={{
-                fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                fontFamily: "'Syne', sans-serif",
                 fontSize: 'clamp(2rem, 4vw, 3.4rem)',
                 fontWeight: 700,
                 color: '#ffffff',
@@ -615,7 +615,7 @@ export default function ServicesPage() {
                   background: '#ffffff',
                   color: '#0a0a0a',
                   padding: '13px 32px',
-                  fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+                  fontFamily: "'Syne', sans-serif",
                   fontWeight: 700,
                   fontSize: '0.88rem',
                   transition: 'opacity 0.2s',

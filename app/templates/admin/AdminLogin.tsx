@@ -34,7 +34,7 @@ export default function AdminLogin({ configured }: { configured: boolean }) {
     <div className="min-h-screen flex items-center justify-center px-6" style={{ background: '#f7f5f0' }}>
       <div className="w-full max-w-sm bg-white rounded-xl border border-black/8 p-8">
         <p className="text-xs uppercase tracking-[0.2em] text-black/40 font-semibold mb-2">Webbes</p>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-xl font-normal text-black mb-6">
+        <h1 style={{ fontFamily: "'Syne', sans-serif" }} className="text-xl font-bold text-black mb-6">
           Admin
         </h1>
 

@@ -9,7 +9,7 @@ function Label({ text }: { text: string }) {
   return (
     <p
       style={{
-        fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+        fontFamily: "'Syne', sans-serif",
         fontSize: '0.62rem',
         fontWeight: 700,
         letterSpacing: '0.22em',
@@ -85,9 +85,9 @@ export default function Hero() {
           <Label text="Webbes Invitations" />
           <h1
             style={{
-              fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
+              fontFamily: "'Syne', sans-serif",
               fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
-              fontWeight: 500,
+              fontWeight: 700,
               color: '#ffffff',
               letterSpacing: '-1px',
               lineHeight: 1.08,

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-10">
-      <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-xl font-normal text-black mb-3">
+      <h2 style={{ fontFamily: "'Syne', sans-serif" }} className="text-xl font-bold text-black mb-3">
         {title}
       </h2>
       <div className="text-[15px] leading-relaxed text-black/65 space-y-3">{children}</div>
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
     <div style={{ background: '#ffffff' }}>
       <section className="px-6 pt-40 pb-16 md:pt-48 md:pb-20 text-center" style={{ background: '#f7f5f0' }}>
         <p className="text-xs uppercase tracking-[0.2em] text-black/40 font-semibold mb-3">Policies</p>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif" }} className="text-3xl md:text-4xl font-normal text-black">
+        <h1 style={{ fontFamily: "'Syne', sans-serif" }} className="text-3xl md:text-4xl font-bold text-black">
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-black/40">Last updated: August 2026</p>
