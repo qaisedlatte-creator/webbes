@@ -87,7 +87,7 @@ export default function Hero() {
             style={{
               fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
               fontSize: 'clamp(2.2rem, 5vw, 3.4rem)',
-              fontWeight: 700,
+              fontWeight: 500,
               color: '#ffffff',
               letterSpacing: '-1px',
               lineHeight: 1.08,

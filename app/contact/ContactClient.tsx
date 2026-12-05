@@ -39,7 +39,7 @@ export default function ContactClient() {
               style={{
                 fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
                 fontSize: 'clamp(2rem, 4.5vw, 3rem)',
-                fontWeight: 700,
+                fontWeight: 500,
                 color: '#0a0a0a',
                 letterSpacing: '-1px',
                 lineHeight: 1.1,

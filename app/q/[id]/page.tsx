@@ -93,7 +93,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         )}
         <section style={{ padding: '16px 20px 8px' }}>
           <p style={{ fontSize: 13, color: '#777', marginBottom: 2 }}>Prepared for</p>
-          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 26, fontWeight: 700, lineHeight: 1.2, marginBottom: 4 }}>{q.client}</h1>
+          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 26, fontWeight: 500, lineHeight: 1.2, marginBottom: 4 }}>{q.client}</h1>
           <p style={{ fontSize: 16, color: '#333' }}>{q.title}</p>
         </section>
         <section style={{ padding: '12px 20px' }}>

@@ -194,7 +194,7 @@ export default function AIAutomationClient() {
       {/* CTA */}
       <section style={{ background: '#fff', padding: 'clamp(72px,10vw,120px) clamp(20px,5vw,64px)', textAlign: 'center' }}>
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }} style={{ maxWidth: 520, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4vw, 2.8rem)', fontWeight: 500, color: '#0a0a0a', letterSpacing: '-1px', marginBottom: 16 }}>
             Stop losing leads to slow replies.
           </h2>
           <p style={{ fontSize: '0.92rem', color: 'rgba(10,10,10,0.5)', lineHeight: 1.7, marginBottom: 32 }}>

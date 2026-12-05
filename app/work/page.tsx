@@ -360,7 +360,7 @@ export default function WorkPage() {
           <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.6rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.25)', fontWeight: 700, marginBottom: 18 }}>
             Your brand is next
           </p>
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 14 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 500, color: '#ffffff', letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 14 }}>
             Ready to be<br />on this list?
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.33)', lineHeight: 1.7, marginBottom: 32 }}>

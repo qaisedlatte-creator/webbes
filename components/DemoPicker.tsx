@@ -133,7 +133,7 @@ export default function DemoPickerButton({ children, className, style }: Props) 
                 <div>
                   <h2
                     id="demo-picker-title"
-                    style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.2rem', fontWeight: 700, margin: 0, letterSpacing: '-0.3px' }}
+                    style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.2rem', fontWeight: 500, margin: 0, letterSpacing: '-0.3px' }}
                   >
                     Pick a demo
                   </h2>

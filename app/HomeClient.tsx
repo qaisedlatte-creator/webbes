@@ -182,7 +182,7 @@ export default function HomeClient() {
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, marginBottom: 28 }}>
             <div>
               <Label text="Websites" />
-              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
+              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.4rem, 2.5vw, 1.8rem)', fontWeight: 500, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
                 Full websites & e-commerce, when you need one.
               </h2>
             </div>
@@ -240,7 +240,7 @@ export default function HomeClient() {
       <section id="contact" style={{ background: '#0a0a0a', padding: 'clamp(80px,11vw,140px) clamp(20px,5vw,64px)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: 700, margin: '0 auto', textAlign: 'center' }}>
           <Label text="Get In Touch" dark />
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', fontWeight: 700, color: '#ffffff', letterSpacing: '-1.5px', lineHeight: 1.0, marginBottom: 18, marginTop: 0 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2.4rem, 5.5vw, 4rem)', fontWeight: 500, color: '#ffffff', letterSpacing: '-1.5px', lineHeight: 1.0, marginBottom: 18, marginTop: 0 }}>
             Ready to build?
           </h2>
           <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.38)', lineHeight: 1.72, marginBottom: 32 }}>

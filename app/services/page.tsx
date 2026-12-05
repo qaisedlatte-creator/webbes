@@ -301,7 +301,7 @@ export default function ServicesPage() {
                 <h2 style={{
                   fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
                   fontSize: 'clamp(1.7rem, 3vw, 2.6rem)',
-                  fontWeight: 700,
+                  fontWeight: 500,
                   color: '#0a0a0a',
                   letterSpacing: '-1px',
                   lineHeight: 1.1,

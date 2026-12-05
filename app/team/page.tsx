@@ -170,7 +170,7 @@ export default function TeamPage() {
           transition={{ duration: 0.7, ease: 'easeOut' }}
           style={{ maxWidth: 540, margin: '0 auto' }}
         >
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-1px', lineHeight: 1.1, marginBottom: 14 }}>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 500, color: '#0a0a0a', letterSpacing: '-1px', lineHeight: 1.1, marginBottom: 14 }}>
             Ready to work together?
           </h2>
           <p style={{ fontSize: '0.92rem', color: 'rgba(10,10,10,0.45)', marginBottom: 32, lineHeight: 1.7 }}>

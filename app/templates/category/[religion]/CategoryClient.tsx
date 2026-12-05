@@ -19,7 +19,7 @@ export default function CategoryClient({ religion, label, variants }: { religion
       </div>
       <section className="px-6 pt-16 pb-14 md:pt-24 md:pb-16 text-center" style={{ background: '#f7f5f0' }}>
         <Link href="/templates" className="text-xs text-black/40 hover:text-black/70 mb-6 inline-block">← All categories</Link>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4.5vw, 2.8rem)', fontWeight: 700, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
+        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.9rem, 4.5vw, 2.8rem)', fontWeight: 500, color: '#0a0a0a', letterSpacing: '-0.5px' }}>
           {label} Wedding Invitations
         </h1>
         <p className="mt-3 mx-auto max-w-md text-[15px]" style={{ fontFamily: 'var(--font-dm-sans), sans-serif', color: 'rgba(10,10,10,0.55)' }}>

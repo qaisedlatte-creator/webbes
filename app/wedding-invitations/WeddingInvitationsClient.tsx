@@ -75,7 +75,7 @@ export default function WeddingInvitationsClient() {
             className="order-2 md:order-1 text-center md:text-left"
           >
             <Label text="Webbes Wedding Invitations" />
-            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2.1rem, 5vw, 3.2rem)', fontWeight: 700, color: '#FFF6EA', letterSpacing: '-1px', lineHeight: 1.1 }}>
+            <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2.1rem, 5vw, 3.2rem)', fontWeight: 500, color: '#FFF6EA', letterSpacing: '-1px', lineHeight: 1.1 }}>
               You know those printed wedding cards everyone throws away?
             </h1>
             <p className="mt-6 mx-auto md:mx-0 max-w-md" style={{ fontFamily: 'var(--font-dm-sans), sans-serif', fontSize: '1.02rem', color: 'rgba(255,246,234,0.75)', lineHeight: 1.7 }}>

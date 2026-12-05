@@ -52,7 +52,7 @@ export default function HeroCinematic({ text, speed = 18, children }: Props) {
         style={{
           fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif",
           fontSize: 'clamp(1.8rem, 4vw, 3.6rem)',
-          fontWeight: 700,
+          fontWeight: 500,
           color: '#ffffff',
           lineHeight: 1.26,
           letterSpacing: '-0.5px',

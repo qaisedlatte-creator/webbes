@@ -23,7 +23,7 @@ export default function PortfolioPage() {
         <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>
           Websites
         </p>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 16 }}>
+        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 500, color: '#fff', letterSpacing: '-1px', marginBottom: 16 }}>
           A few sites we&apos;ve built.
         </h1>
         <p style={{ fontSize: '0.92rem', color: 'rgba(255,255,255,0.4)', maxWidth: 480, marginBottom: 48, lineHeight: 1.7 }}>

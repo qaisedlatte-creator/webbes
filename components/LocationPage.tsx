@@ -47,7 +47,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           <nav aria-label="Breadcrumb" style={{ fontSize: 13, color: '#666', marginBottom: 18 }}>
             <Link href="/" style={{ color: '#137A3E' }}>Home</Link> / <span>{l.h1}</span>
           </nav>
-          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem,5.5vw,3.4rem)', fontWeight: 700, letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 18 }}>{l.h1}</h1>
+          <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem,5.5vw,3.4rem)', fontWeight: 500, letterSpacing: '-1px', lineHeight: 1.08, marginBottom: 18 }}>{l.h1}</h1>
           <p style={{ fontSize: '1.08rem', lineHeight: 1.75, color: 'rgba(10,10,10,0.72)', marginBottom: 26 }}>{l.lead}</p>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link href="/book" style={{ background: '#1FB259', color: '#0a0a0a', fontWeight: 700, padding: '13px 24px', borderRadius: 100 }}>Book a free 10-minute call</Link>
@@ -59,14 +59,14 @@ export default function LocationPage({ slug }: { slug: string }) {
         <div style={{ maxWidth: 820, margin: '0 auto' }}>
           {l.sections.map(s => (
             <div key={s.h} style={{ marginTop: 36 }}>
-              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.35rem,3vw,1.8rem)', fontWeight: 700, marginBottom: 12 }}>{s.h}</h2>
+              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.35rem,3vw,1.8rem)', fontWeight: 500, marginBottom: 12 }}>{s.h}</h2>
               {s.p.map((p, i) => (
                 <p key={i} style={{ lineHeight: 1.8, color: 'rgba(10,10,10,0.75)', marginBottom: 14 }}>{p}</p>
               ))}
             </div>
           ))}
           <div style={{ marginTop: 36 }}>
-            <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.35rem,3vw,1.8rem)', fontWeight: 700, marginBottom: 12 }}>Services</h2>
+            <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.35rem,3vw,1.8rem)', fontWeight: 500, marginBottom: 12 }}>Services</h2>
             <ul style={{ lineHeight: 2, paddingLeft: 18, listStyle: 'square' }}>
               <li><Link href="/services" style={{ color: '#137A3E', fontWeight: 600 }}>Website design and development</Link></li>
               <li><Link href="/ai-automation" style={{ color: '#137A3E', fontWeight: 600 }}>WhatsApp AI agent and AI receptionist</Link></li>
@@ -83,7 +83,7 @@ export default function LocationPage({ slug }: { slug: string }) {
       />
       <section style={{ background: '#f6f7f6', padding: 'clamp(56px,8vw,96px) clamp(16px,5vw,64px)' }}>
         <div style={{ maxWidth: 620, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.5rem,3.4vw,2.2rem)', fontWeight: 700, marginBottom: 10 }}>Tell us about your business</h2>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(1.5rem,3.4vw,2.2rem)', fontWeight: 500, marginBottom: 10 }}>Tell us about your business</h2>
           <p style={{ color: 'rgba(10,10,10,0.65)', marginBottom: 26, lineHeight: 1.7 }}>You get an instant confirmation email and a reply on WhatsApp within a few hours.</p>
           <LeadForm source={l.slug} />
         </div>

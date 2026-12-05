@@ -23,7 +23,7 @@ export default function BlogIndexPage() {
         <p style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', marginBottom: 16 }}>
           Webbes Blog
         </p>
-        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 700, color: '#fff', letterSpacing: '-1px', marginBottom: 48 }}>
+        <h1 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: 'clamp(2rem, 4.5vw, 3rem)', fontWeight: 500, color: '#fff', letterSpacing: '-1px', marginBottom: 48 }}>
           Web design and AI automation guides.
         </h1>
 
@@ -38,13 +38,13 @@ export default function BlogIndexPage() {
               <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.35)', marginBottom: 8, letterSpacing: '0.05em' }}>
                 {formatDate(post.date)} · {post.readMinutes} min read
               </p>
-              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.15rem', fontWeight: 700, color: '#fff', marginBottom: 8, lineHeight: 1.3 }}>
+              <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1.15rem', fontWeight: 500, color: '#fff', marginBottom: 8, lineHeight: 1.3 }}>
                 {post.title}
               </h2>
               <p style={{ fontSize: '13.5px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>{post.description}</p>
             </Link>
           ))}
-          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1rem', fontWeight: 700, color: 'rgba(255,255,255,0.6)', marginTop: 48, marginBottom: 14 }}>More guides</h2>
+          <h2 style={{ fontFamily: "var(--font-inter), 'Helvetica Neue', Arial, sans-serif", fontSize: '1rem', fontWeight: 500, color: 'rgba(255,255,255,0.6)', marginTop: 48, marginBottom: 14 }}>More guides</h2>
           <ul style={{ listStyle: 'none', padding: 0 }}>
             {STATIC_GUIDES.map((g) => (
               <li key={g.slug} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '12px 0' }}>
