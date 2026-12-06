@@ -101,6 +101,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
           groomName={secondName}
           monogram={monogram}
           monogramCaps={data.monogramStyle === 'caps'}
+          namesSerif={(data as any).nameStyle === 'serif'}
           invitationLabel={invitationLabel}
           dateDotted={formatDateDotted(data.date)}
           theme={theme}

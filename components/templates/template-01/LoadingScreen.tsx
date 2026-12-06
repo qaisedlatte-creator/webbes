@@ -12,6 +12,7 @@ interface Props {
   groomName: string
   monogram: string
   monogramCaps?: boolean
+  namesSerif?: boolean   // 7 Dec: clear capitals (script font draws A like a small a)
   invitationLabel: string
   dateDotted: string
   theme: ColorPreset
@@ -69,7 +70,7 @@ function WaxSeal({ monogram, theme, caps }: { monogram: string; theme: ColorPres
   )
 }
 
-export default function LoadingScreen({ brideName, groomName, monogram, monogramCaps, invitationLabel, dateDotted, theme, onComplete }: Props) {
+export default function LoadingScreen({ brideName, groomName, monogram, monogramCaps, namesSerif, invitationLabel, dateDotted, theme, onComplete }: Props) {
   const [phase, setPhase] = useState<Phase>('sealed')
 
   const handleOpen = () => {
@@ -153,8 +154,9 @@ export default function LoadingScreen({ brideName, groomName, monogram, monogram
 
             <h1
               style={{
-                fontFamily: 'var(--invite-script)',
-                fontSize: 'clamp(2.8rem, 8vw, 4rem)',
+                fontFamily: namesSerif ? 'var(--invite-heading)' : 'var(--invite-script)',
+                fontSize: namesSerif ? 'clamp(2.1rem, 6.5vw, 3.1rem)' : 'clamp(2.8rem, 8vw, 4rem)',
+                ...(namesSerif ? { fontStyle: 'italic' as const, fontWeight: 400 } : {}),
                 color: theme.accent,
                 lineHeight: 1.1,
                 textShadow: `0 2px 12px ${withAlpha(theme.accent, 0.15)}`,
