@@ -5,8 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import HeroCinematic from '@/components/HeroCinematic'
-import ChatWidget from '@/components/ai-demo/ChatWidget'
-import DemoPickerButton from '@/components/DemoPicker'
+import { DEMOS, demoWaLink } from '@/components/DemoPicker'
 import { TEMPLATE_VARIANTS } from '@/lib/templates/posterVariants'
 import { BASE_PRICE_INR, LIST_PRICE_INR, formatINR } from '@/lib/templates/pricing'
 
@@ -51,9 +50,12 @@ const AI_FEATURES = [
 ] as const
 
 const PORTFOLIO_SITES = [
-  { name: 'Prism India', url: 'https://prismindia.co', img: '/prism-india.png' },
-  { name: 'Al Hilal Print', url: 'https://alhilalprint.com', img: '/al-hilal-og.jpg' },
-  { name: 'Pearl Imperial International', url: 'https://pearlimperialintl.com', img: '/pearl-imperial.png' },
+  { name: 'Pearl Imperial International', tag: 'B2B trade, Dubai', url: 'https://pearlimperialintl.com', img: '/work-pearl.jpg' },
+  { name: 'Al Hilal Print & Advertising', tag: 'Print & signage, Sharjah', url: 'https://alhilalprint.com', img: '/work-alhilal.jpg' },
+  { name: 'Aspen Aerotech', tag: 'Aircraft parts, Toronto', url: 'https://aspenaerotech.com', img: '/work-aspen.jpg' },
+  { name: 'Hotel Grand Blue Star', tag: 'Hotel, Mangaluru', url: 'https://hotelgrandbluestar.com', img: '/work-gbs.jpg' },
+  { name: 'Hearthy India', tag: 'Dry fruits & gifts, Kochi', url: 'https://hearthy.in', img: '/work-hearthy.jpg' },
+  { name: 'Wedding invite websites', tag: 'Invite + live RSVP dashboard', url: '/wedding-invitations', img: '/work-wedding.jpg' },
 ] as const
 
 const FAQS = [
@@ -92,9 +94,9 @@ export default function HomeClient() {
             I build the AI agent that replies instantly instead. Webbes — AI automation, wedding invitations, and websites. Kochi, India.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-            <DemoPickerButton className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
+            <a href={demoWaLink(DEMOS[0].keyword)} target="_blank" rel="noopener noreferrer" className="glass-btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.85rem', color: '#0a0a0a', background: '#1FB259', border: '1.5px solid #1FB259', borderRadius: 100, padding: '13px 30px', textDecoration: 'none' }}>
               Try the live demo →
-            </DemoPickerButton>
+            </a>
           </div>
         </div>
       </HeroCinematic>
@@ -106,12 +108,28 @@ export default function HomeClient() {
           <Heading dark delay={0.05}>The agent that never lets<br />a lead go quiet.</Heading>
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.45, delay: 0.1 }}
             style={{ fontSize: '0.92rem', color: 'rgba(255,255,255,0.4)', maxWidth: 460, lineHeight: 1.7, marginTop: 16, marginBottom: 40 }}>
-            Try it right now — pick a persona and message it exactly like a real customer would.
+            Our 3 best demos. Tap one, WhatsApp opens with the real agent. Just hit send and talk to it like a customer.
           </motion.p>
 
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] items-start">
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6, delay: 0.1 }}>
-              <ChatWidget />
+              <div style={{ display: 'grid', gap: 12 }}>
+                {DEMOS.map((d) => (
+                  <a key={d.keyword} href={demoWaLink(d.keyword)} target="_blank" rel="noopener noreferrer" className="wa-demo"
+                    style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '18px 20px', borderRadius: 16, border: '1px solid rgba(255,255,255,0.12)', background: 'rgba(255,255,255,0.04)', textDecoration: 'none', color: '#fff' }}>
+                    <span aria-hidden="true" style={{ flexShrink: 0, width: 44, height: 44, borderRadius: 12, background: '#1FB259', display: 'grid', placeItems: 'center' }}>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="#0a0a0a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>
+                    </span>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block', fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '1rem' }}>{d.title}</span>
+                      <span style={{ display: 'block', fontSize: '0.82rem', color: 'rgba(255,255,255,0.5)', lineHeight: 1.5, marginTop: 3 }}>{d.desc}</span>
+                    </span>
+                    <span aria-hidden="true" style={{ color: '#1FB259', fontWeight: 700, fontSize: '1.15rem' }}>→</span>
+                  </a>
+                ))}
+                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', margin: '4px 2px 0', lineHeight: 1.5 }}>Your own agent runs on your business number, trained on your prices. No keyword needed there.</p>
+                <style>{`.wa-demo{transition:border-color .2s,background .2s}.wa-demo:hover{border-color:#1FB259 !important;background:rgba(31,178,89,0.08) !important}`}</style>
+              </div>
             </motion.div>
 
             <div>
@@ -190,23 +208,25 @@ export default function HomeClient() {
               See all sites →
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PORTFOLIO_SITES.map((s, i) => (
               <motion.a
                 key={s.name}
                 href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(s.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={VP}
                 transition={{ duration: 0.45, delay: i * 0.07 }}
-                className="group block rounded-xl overflow-hidden border border-black/8"
+                className="group block rounded-2xl overflow-hidden border border-black/10 bg-white"
               >
-                <div className="relative h-32 overflow-hidden flex items-center justify-center p-3" style={{ background: '#f7f5f0' }}>
-                  <Image src={s.img} alt={s.name} fill sizes="33vw" className="object-contain p-3 transition-transform duration-500 group-hover:scale-105" />
+                <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9', background: '#0c0f0d' }}>
+                  <Image src={s.img} alt={`${s.name} website by Webbes`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
                 </div>
-                <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.85rem', fontWeight: 700, color: '#0a0a0a', padding: '10px 12px' }}>{s.name}</p>
+                <div style={{ padding: '12px 14px 14px' }}>
+                  <p style={{ fontFamily: "'Syne', sans-serif", fontSize: '0.9rem', fontWeight: 700, color: '#0a0a0a' }}>{s.name}</p>
+                  <p style={{ fontSize: '0.78rem', color: 'rgba(10,10,10,0.5)', marginTop: 2 }}>{s.tag}</p>
+                </div>
               </motion.a>
             ))}
           </div>

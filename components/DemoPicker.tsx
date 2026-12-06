@@ -9,14 +9,14 @@ const DEMO_WA = '918075089157'
 // Max 3. Keyword is sent as the first WhatsApp message; the agent switches to that business.
 export const DEMOS = [
   {
+    keyword: 'CLEANOWWW',
+    title: 'Product brand',
+    desc: 'Answers product questions, takes orders and understands voice notes, day or night.',
+  },
+  {
     keyword: 'ALHIND',
     title: 'Travel agency',
     desc: 'Flights, visas and Umrah enquiries. Pick English, Malayalam, Manglish or Hindi.',
-  },
-  {
-    keyword: 'RIDEZ',
-    title: 'Car & bike dealer',
-    desc: 'Used cars and bikes: budget and model, then books a test ride or showroom visit.',
   },
   {
     keyword: 'RUHH',

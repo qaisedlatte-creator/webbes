@@ -9,11 +9,12 @@ export const metadata: Metadata = {
 }
 
 const SITES = [
-  { name: 'Prism India', url: 'https://prismindia.co', img: '/prism-india.png', industry: 'Activewear e-commerce' },
-  { name: 'Al Hilal Print', url: 'https://alhilalprint.com', img: '/al-hilal-og.jpg', industry: 'Print & branding, UAE' },
-  { name: 'Pearl Imperial International', url: 'https://pearlimperialintl.com', img: '/pearl-imperial.png', industry: 'B2B trade, Dubai' },
-  { name: 'Hotel Grand Blue Star', url: 'https://hotelgrandbluestar.com', img: '/grand-blue-star-og.jpg', industry: 'Luxury hospitality' },
-  { name: 'Hearthy India', url: 'https://hearthy.in', img: '/hearthy-og.jpg', industry: 'D2C health foods' },
+  { name: 'Pearl Imperial International', url: 'https://pearlimperialintl.com', img: '/work-pearl.jpg', industry: 'B2B trade, Dubai' },
+  { name: 'Al Hilal Print & Advertising', url: 'https://alhilalprint.com', img: '/work-alhilal.jpg', industry: 'Print & signage, Sharjah' },
+  { name: 'Aspen Aerotech', url: 'https://aspenaerotech.com', img: '/work-aspen.jpg', industry: 'Aircraft parts, Toronto' },
+  { name: 'Hotel Grand Blue Star', url: 'https://hotelgrandbluestar.com', img: '/work-gbs.jpg', industry: 'Luxury hotel, Mangaluru' },
+  { name: 'Hearthy India', url: 'https://hearthy.in', img: '/work-hearthy.jpg', industry: 'Dry fruits & gifts, Kochi' },
+  { name: 'Wedding invite websites', url: '/wedding-invitations', img: '/work-wedding.jpg', industry: 'Invite + live RSVP dashboard' },
 ] as const
 
 export default function PortfolioPage() {
@@ -40,9 +41,9 @@ export default function PortfolioPage() {
               className="group block rounded-2xl overflow-hidden border transition-all hover:-translate-y-1"
               style={{ borderColor: 'rgba(255,255,255,0.09)', background: '#111' }}
             >
-              <div className="relative h-40 overflow-hidden flex items-center justify-center p-3">
+              <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9', background: '#0c0f0d' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.img} alt={s.name} className="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+                <img src={s.img} alt={`${s.name} website by Webbes`} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
               </div>
               <div className="p-4">
                 <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: '0.95rem', color: '#fff' }}>{s.name}</p>

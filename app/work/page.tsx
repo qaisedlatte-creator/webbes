@@ -12,7 +12,7 @@ const PROJECTS = [
     n: '01',
     name: 'Pearl Imperial International',
     url: 'https://pearlimperialintl.com',
-    img: '/pearl-imperial.png',
+    img: '/work-pearl.jpg',
     tags: ['B2B', 'Branding', 'Web Design'],
     industry: 'B2B Commodities · Dubai, UAE',
     built: 'Full-scale B2B trade website for a Dubai-based nuts & spices exporter. Credibility-first design with detailed product catalogues, company credentials, and direct inquiry flows built specifically for GCC procurement buyers.',
@@ -22,7 +22,7 @@ const PROJECTS = [
     n: '02',
     name: 'Hotel Grand Blue Star',
     url: 'https://hotelgrandbluestar.com',
-    img: '/grand-blue-star-og.jpg',
+    img: '/work-gbs.jpg',
     tags: ['Hospitality', 'Web Design'],
     industry: 'Luxury Hotel · Mangalore, India',
     built: 'Complete rebuild from zero — a destination-quality website for a coastal hotel that had no prior digital presence. Cormorant Garamond typography, ambient video backgrounds, room-by-room browsing, and a friction-free direct inquiry flow optimised for mobile.',
@@ -32,7 +32,7 @@ const PROJECTS = [
     n: '03',
     name: 'Hearthy India',
     url: 'https://hearthy.in',
-    img: '/hearthy-og.jpg',
+    img: '/work-hearthy.jpg',
     tags: ['E-commerce', 'Branding'],
     industry: 'Health Foods · Kochi, India',
     built: 'Shopify storefront and brand identity for a D2C dry fruits and health food brand with a physical store in Kochi. Custom theme, clean product architecture, photography direction, and a brand palette built around warmth and natural credibility.',
@@ -40,23 +40,33 @@ const PROJECTS = [
   },
   {
     n: '04',
-    name: 'Prism India',
-    url: 'https://prismindia.co',
-    img: '/prism-india.png',
-    tags: ['E-commerce', 'Shopify', 'CRO'],
-    industry: 'Activewear · India',
-    built: 'End-to-end Shopify build for a precision gymwear label entering the Indian fitness market. Custom theme, full product system, COD + UPI + Razorpay integration, and every page speed-optimised for India\'s mobile-first shoppers.',
-    impact: 'Live in under 3 weeks. Sub-2s load times on 4G. 80%+ of customers shop on mobile — the site was built for exactly that from day one. Repeat purchase rate climbing month-on-month.',
+    name: 'Aspen Aerotech',
+    url: 'https://aspenaerotech.com',
+    img: '/work-aspen.jpg',
+    tags: ['B2B', 'Aviation', 'Web Design'],
+    industry: 'Aircraft Parts · Toronto, Canada',
+    built: 'A full website for an aircraft parts supplier: cinematic hero, products, OEM partners, ISO and NATO credentials up front, and clear Contact Us paths for buyers who need a part fast.',
+    impact: 'Gave a specialist B2B supplier a site that looks as serious as the parts it sells, plus the company email set up end to end.',
   },
   {
     n: '05',
     name: 'Al Hilal Print',
     url: 'https://alhilalprint.com',
-    img: '/al-hilal-og.jpg',
+    img: '/work-alhilal.jpg',
     tags: ['Branding', 'Print', 'Web Design'],
     industry: 'Print & Branding · UAE',
     built: 'Full Next.js website for a UAE print and branding services company. Service-led architecture with a detailed gallery, structured inquiry system, and SEO-structured content targeting Dubai\'s B2B print buyer segment.',
     impact: 'Positioned Al Hilal as a premium print partner in a competitive market. Organic search visibility grew in key service categories within 60 days of launch.',
+  },
+  {
+    n: '06',
+    name: 'Wedding Invite Websites',
+    url: '/wedding-invitations',
+    img: '/work-wedding.jpg',
+    tags: ['Product', 'Automation', 'Web Design'],
+    industry: 'Digital Invites · Kerala & India',
+    built: 'Our own product: a wedding invite website for each couple with their names, events, venue map and song, plus a live RSVP dashboard that counts guests as they reply. A WhatsApp bot takes the order, builds the preview and collects payment.',
+    impact: 'Paying couples every week this wedding season, from ads to a finished invite without a single call.',
   },
 ]
 
@@ -88,7 +98,7 @@ function BentoCard({
           src={project.img}
           alt={project.name}
           onError={() => setImgErr(true)}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: on ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)' }}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block', transform: on ? 'scale(1.04)' : 'scale(1)', transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)' }}
         />
       ) : (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -152,7 +162,7 @@ function CaseStudyRow({ project, i }: { project: (typeof PROJECTS)[0]; i: number
             src={project.img}
             alt={project.name}
             onError={() => setImgErr(true)}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transform: on ? 'scale(1.03)' : 'scale(1)', transition: 'transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block', transform: on ? 'scale(1.03)' : 'scale(1)', transition: 'transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94)' }}
           />
         ) : (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -240,9 +250,6 @@ export default function WorkPage() {
           .work-cs-img     { order: 1 !important; }
           .work-cs-content { order: 2 !important; }
         }
-        @media (max-width: 1023px) and (min-width: 768px) {
-          .work-bento-bot { grid-template-columns: repeat(2,1fr) !important; }
-        }
       `}</style>
 
       {/* ── HERO (dark — consistent with rest of page) ─────────────────────── */}
@@ -297,18 +304,19 @@ export default function WorkPage() {
           {/* Bento grid overview */}
           <div
             className="work-bento-top"
-            style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: 14, marginBottom: 14 }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 14 }}
           >
-            <BentoCard project={PROJECTS[0]} aspectRatio="4/3" delay={0} />
-            <BentoCard project={PROJECTS[1]} aspectRatio="4/3" delay={0.07} />
+            <BentoCard project={PROJECTS[0]} aspectRatio="16/9" delay={0} />
+            <BentoCard project={PROJECTS[1]} aspectRatio="16/9" delay={0.07} />
+            <BentoCard project={PROJECTS[3]} aspectRatio="16/9" delay={0.1} />
           </div>
           <div
             className="work-bento-bot"
             style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 0 }}
           >
-            <BentoCard project={PROJECTS[2]} aspectRatio="1/1" delay={0.1} />
-            <BentoCard project={PROJECTS[3]} aspectRatio="1/1" delay={0.15} />
-            <BentoCard project={PROJECTS[4]} aspectRatio="1/1" delay={0.2} />
+            <BentoCard project={PROJECTS[2]} aspectRatio="16/9" delay={0.15} />
+            <BentoCard project={PROJECTS[4]} aspectRatio="16/9" delay={0.2} />
+            <BentoCard project={PROJECTS[5]} aspectRatio="16/9" delay={0.25} />
           </div>
 
           {/* Section divider — no background change, just spacing + rule */}
