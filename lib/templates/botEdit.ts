@@ -41,7 +41,7 @@ const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'maps
 export type EditResult = {
   ok: boolean; id?: string; status?: string; previewUrl?: string; liveUrl?: string; pageUrl?: string
   applied: Record<string, unknown>; skipped: { field: string; reason: string }[]; verified: Record<string, boolean>
-  unlockedEdits: string[]; unchanged: string[]; error?: string
+  unlockedEdits: string[]; unchanged: string[]; hiddenUntilPaid: string[]; error?: string
 }
 
 function pageNeedle(v: unknown): string[] {
@@ -49,11 +49,14 @@ function pageNeedle(v: unknown): string[] {
   if (typeof v === 'boolean') return []          // booleans: checked in the DB row only
   const s = String(v)
   const j = JSON.stringify(s).slice(1, -1)
-  return [...new Set([s, j, j.replace(/\\/g, '\\\\').replace(/"/g, '\\"')])]
+  const u = (x: string) => x.replace(/&/g, '\\u0026').replace(/</g, '\\u003c').replace(/>/g, '\\u003e')   // RSC escapes these
+  const h = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')            // visible HTML text
+  const dbl = (x: string) => x.replace(/\\/g, '\\\\').replace(/"/g, '\\"')                                  // JSON inside JSON
+  return [...new Set([s, j, u(j), h(s), dbl(j), dbl(u(j))])]
 }
 
 export async function editInvite(input: { id?: string; whatsapp?: string; changes?: Record<string, unknown>; clear?: string[]; respectLocks?: boolean; verifyPage?: boolean }): Promise<EditResult> {
-  const out: EditResult = { ok: false, applied: {}, skipped: [], verified: {}, unlockedEdits: [], unchanged: [] }
+  const out: EditResult = { ok: false, applied: {}, skipped: [], verified: {}, unlockedEdits: [], unchanged: [], hiddenUntilPaid: [] }
   const wa = String(input.whatsapp || '').replace(/\D/g, '')
   const row = input.id
     ? await prisma.invite.findUnique({ where: { id: String(input.id) } })
@@ -107,6 +110,8 @@ export async function editInvite(input: { id?: string; whatsapp?: string; change
       const v = want[k]
       if (!out.verified[k]) continue
       if (v === '' || v === null || typeof v === 'boolean') continue   // cleared / toggles: the DB check is the proof
+      // the watermarked preview never shows the photo (share page sets photoUrl null until paid): DB check only, flagged
+      if (k === 'photoUrl' && row.status !== 'paid') { out.hiddenUntilPaid.push(k); continue }
       out.verified[k] = !!html && pageNeedle(v).some(n => html.includes(n))
     }
   }
