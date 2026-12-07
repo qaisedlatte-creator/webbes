@@ -55,7 +55,7 @@ function pageNeedle(v: unknown): string[] {
   return [...new Set([s, j, u(j), h(s), dbl(j), dbl(u(j))])]
 }
 
-export async function editInvite(input: { id?: string; whatsapp?: string; changes?: Record<string, unknown>; clear?: string[]; respectLocks?: boolean; verifyPage?: boolean }): Promise<EditResult> {
+export async function editInvite(input: { id?: string; whatsapp?: string; changes?: Record<string, unknown>; clear?: string[]; respectLocks?: boolean; verifyPage?: boolean; lock?: boolean }): Promise<EditResult> {
   const out: EditResult = { ok: false, applied: {}, skipped: [], verified: {}, unlockedEdits: [], unchanged: [], hiddenUntilPaid: [] }
   const wa = String(input.whatsapp || '').replace(/\D/g, '')
   const row = input.id
@@ -91,7 +91,8 @@ export async function editInvite(input: { id?: string; whatsapp?: string; change
   const hist = Array.isArray(prev.editHistory) ? (prev.editHistory as unknown[]).slice(-4) : []
   const before: Record<string, unknown> = {}; for (const k of Object.keys(want)) before[k] = prev[k] ?? null
   hist.push({ t: new Date().toISOString(), before })
-  for (const k of Object.keys(want)) locked.add(k)
+  // lock (default) = a hand/Friday edit the bot's stale memory must not undo; the bot's own edits pass lock:false
+  if (input.lock !== false) for (const k of Object.keys(want)) locked.add(k)
   const next = { ...prev, ...want, lockedFields: [...locked], editHistory: hist }
   const token = row.previewShareToken || crypto.randomBytes(16).toString('hex')
   await prisma.invite.update({ where: { id: row.id }, data: { data: next as object, ...(row.previewShareToken ? {} : { previewShareToken: token }) } })

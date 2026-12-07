@@ -93,12 +93,12 @@ export async function POST(req: NextRequest) {
     }
   }
   // 8 Dec 2026 (Friday): customer change request -> write + verify on the real page. Reply "updated" ONLY when ok === true.
-  //   { action: 'edit', id? | whatsapp, changes: { field: value }, clear?: [field], respectLocks?: bool }
+  //   { action: 'edit', id? | whatsapp, changes: { field: value }, clear?: [field], respectLocks?: bool, lock?: bool (bot: false) }
   if (b.action === 'edit') {
     const r = await editInvite({
       id: s(b.id, 40) || undefined, whatsapp: s(b.whatsapp, 20) || undefined,
       changes: (b.changes && typeof b.changes === 'object' ? b.changes : {}) as Record<string, unknown>,
-      clear: Array.isArray(b.clear) ? (b.clear as unknown[]).map(String) : [], respectLocks: b.respectLocks === true,
+      clear: Array.isArray(b.clear) ? (b.clear as unknown[]).map(String) : [], respectLocks: b.respectLocks === true, lock: b.lock !== false,
     })
     return NextResponse.json(r, { status: r.error ? 404 : 200 })
   }
