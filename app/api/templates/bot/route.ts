@@ -12,6 +12,7 @@ import { getVariant } from '@/lib/templates/posterVariants'
 import crypto from 'crypto'
 import { deleteInvite, markInvitePaid, upsertInvite } from '@/lib/templates/invites'
 import { editInvite } from '@/lib/templates/botEdit'
+import type { InviteData } from '@/lib/templates/types'
 
 const SITE = 'https://www.webbes.in'
 const s = (v: unknown, max = 120) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -25,10 +26,18 @@ function isoDate(raw: string): string {
   return d.toISOString().slice(0, 10)
 }
 
-// 4 Dec 2026 (Friday): fields a human fixed by hand (data.lockedFields) are never overwritten by a later bot preview.
-function lockKeep(prev: Record<string, unknown>, next: Record<string, unknown>) {
+// 4 Dec 2026 (Friday): fields a human fixed by hand (data.lockedFields) are never overwritten by a STALE bot preview.
+// 8 Dec 2026 (Friday): but a FRESH customer change must go through. data.botLast = what the bot sent last time: if the bot now
+// sends a different value for a locked field, the customer asked for it (Aamir: 'updated' 3x, nothing changed) -> apply it.
+// Same value as last time (stale memory) or no history yet -> the hand fix stays.
+function lockKeep(prev: Record<string, unknown>, next: Record<string, unknown>, sent: Record<string, unknown> = {}) {
   const locked = Array.isArray(prev.lockedFields) ? (prev.lockedFields as string[]) : []
-  for (const k of locked) if (k in prev) next[k] = prev[k]
+  const last = (prev.botLast && typeof prev.botLast === 'object' ? prev.botLast : {}) as Record<string, unknown>
+  for (const k of locked) {
+    if (!(k in prev)) continue
+    const fresh = k in sent && k in last && JSON.stringify(sent[k]) !== JSON.stringify(last[k]) && String(sent[k] ?? '') !== ''
+    if (!fresh) next[k] = prev[k]
+  }
   return next
 }
 
@@ -50,7 +59,10 @@ export async function POST(req: NextRequest) {
       ...(s(b.eventLabel, 60) ? { eventLabel: s(b.eventLabel, 60) } : {}),
       colorPresetId: variant.kind === 'envelope' ? variant.colorPresetId : '',
     }
-    const existing = await prisma.invite.findFirst({ where: { whatsapp, templateId: variant.id, status: { not: 'paid' } }, orderBy: { createdAt: 'desc' } })
+    const draft = await prisma.invite.findFirst({ where: { whatsapp, templateId: variant.id, status: { not: 'paid' } }, orderBy: { createdAt: 'desc' } })
+    // 8 Dec 2026 (Friday): a PAID customer's change (Aamir, Thesni) must edit their paid invite, not build a new draft nobody sees.
+    const paidInv = draft ? null : await prisma.invite.findFirst({ where: { whatsapp, status: 'paid' }, orderBy: [{ paidAt: 'desc' }, { updatedAt: 'desc' }] })
+    const existing = draft || paidInv
     // 4 Dec 2026 (Friday): a new bot preview must never wipe what the customer already asked for (name order, monogram,
     // wording, parents, photos...). Keep the old data, overwrite only what the bot sends now; accept the extra fields too.
     const prev = (existing?.data as Record<string, unknown>) || {}
@@ -65,15 +77,20 @@ export async function POST(req: NextRequest) {
     if (s(b.groomParents, 120)) extra.groomParents = s(b.groomParents, 120)
     if (s(b.brideParents, 120)) extra.brideParents = s(b.brideParents, 120)
     if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i.test(s(b.mapsUrl, 200))) extra.mapsUrl = s(b.mapsUrl, 200)
+    const sent: Record<string, unknown> = { ...data, ...extra }
+    const merged = lockKeep(prev, { ...prev, ...sent }, sent)
+    const changed = Object.keys(sent).filter(k => JSON.stringify(prev[k] ?? '') !== JSON.stringify(merged[k] ?? ''))
     const invite = await upsertInvite({
-      id: existing?.id, templateId: variant.id, religion: variant.religion, data: lockKeep(prev, { ...prev, ...data, ...extra }),
-      whatsapp, contactName: s(b.contactName, 40) || undefined, rsvpEnabled: b.rsvp === true,
+      id: existing?.id, templateId: paidInv ? paidInv.templateId : variant.id, religion: paidInv ? (paidInv.religion as typeof variant.religion) : variant.religion,
+      data: { ...merged, botLast: sent } as Partial<InviteData>,
+      whatsapp, contactName: s(b.contactName, 40) || undefined, ...(paidInv ? (b.rsvp === true ? { rsvpEnabled: true } : {}) : { rsvpEnabled: b.rsvp === true }),
     })
     const row = await prisma.invite.update({
       where: { id: invite.id },
       data: { reminderSentAt: new Date(), ...(invite.previewShareToken ? {} : { previewShareToken: crypto.randomBytes(16).toString('hex') }) },
     })
-    return NextResponse.json({ id: invite.id, status: invite.status, previewUrl: `${SITE}/templates/share/${row.previewShareToken}`, editorUrl: `${SITE}/templates/preview/${invite.id}`, liveUrl: `${SITE}/templates/invite/${invite.id}` })
+    const liveUrl = `${SITE}/templates/invite/${invite.id}`
+    return NextResponse.json({ id: invite.id, status: invite.status, previewUrl: invite.status === 'paid' ? liveUrl : `${SITE}/templates/share/${row.previewShareToken}`, editorUrl: `${SITE}/templates/preview/${invite.id}`, liveUrl, changed })
   }
 
   if (b.action === 'paid') {
