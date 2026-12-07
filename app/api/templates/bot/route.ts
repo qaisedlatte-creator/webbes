@@ -11,6 +11,7 @@ import { prisma } from '@/lib/prisma'
 import { getVariant } from '@/lib/templates/posterVariants'
 import crypto from 'crypto'
 import { deleteInvite, markInvitePaid, upsertInvite } from '@/lib/templates/invites'
+import { editInvite } from '@/lib/templates/botEdit'
 
 const SITE = 'https://www.webbes.in'
 const s = (v: unknown, max = 120) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -90,6 +91,22 @@ export async function POST(req: NextRequest) {
     } catch (e) {
       return NextResponse.json({ error: String((e as Error).message || e) }, { status: 404 })
     }
+  }
+  // 8 Dec 2026 (Friday): customer change request -> write + verify on the real page. Reply "updated" ONLY when ok === true.
+  //   { action: 'edit', id? | whatsapp, changes: { field: value }, clear?: [field], respectLocks?: bool }
+  if (b.action === 'edit') {
+    const r = await editInvite({
+      id: s(b.id, 40) || undefined, whatsapp: s(b.whatsapp, 20) || undefined,
+      changes: (b.changes && typeof b.changes === 'object' ? b.changes : {}) as Record<string, unknown>,
+      clear: Array.isArray(b.clear) ? (b.clear as unknown[]).map(String) : [], respectLocks: b.respectLocks === true,
+    })
+    return NextResponse.json(r, { status: r.error ? 404 : 200 })
+  }
+  if (b.action === 'get') {   // read-only: what the invite holds now (for the bot / fallback tool)
+    const id = s(b.id, 40), wa = s(b.whatsapp, 20).replace(/\D/g, '')
+    const inv = id ? await prisma.invite.findUnique({ where: { id } }) : wa ? await prisma.invite.findFirst({ where: { whatsapp: wa }, orderBy: { updatedAt: 'desc' } }) : null
+    if (!inv) return NextResponse.json({ error: 'not found' }, { status: 404 })
+    return NextResponse.json({ id: inv.id, status: inv.status, templateId: inv.templateId, updatedAt: inv.updatedAt, data: inv.data, previewUrl: inv.previewShareToken ? `${SITE}/templates/share/${inv.previewShareToken}` : '', liveUrl: `${SITE}/templates/invite/${inv.id}` })
   }
   if (b.action === 'delete') {   // test clean-up only: never deletes a paid invite
     const id = s(b.id, 40)
