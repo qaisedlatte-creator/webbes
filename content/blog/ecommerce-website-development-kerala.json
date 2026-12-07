@@ -1,0 +1,79 @@
+{
+  "slug": "ecommerce-website-development-kerala",
+  "title": "Ecommerce Website Development in Kerala: Shopify or Custom for Your Shop?",
+  "description": "Ecommerce website development in Kerala explained: Shopify vs a custom build, payment gateways, COD, delivery partners and GST invoices for small shops.",
+  "keyword": "ecommerce website development in Kerala",
+  "date": "2026-12-07",
+  "readMinutes": 6,
+  "intro": [
+    "Most shop owners who ask us about ecommerce website development in Kerala start with the same question: should we use Shopify or get something built for us? It is the right question, but it is usually asked too early. The platform matters less than three boring things: how customers will pay, how the parcel will reach them, and how you will produce a correct GST invoice for every order.",
+    "This guide walks through those decisions in the order we would make them for a small business in Kochi, Kozhikode or Thrissur, or for a trader in Dubai or Sharjah selling online. Get these right and the Shopify vs custom choice becomes much easier."
+  ],
+  "sections": [
+    {
+      "heading": "Start with what you sell, not the platform",
+      "paragraphs": [
+        "Write down your product list before you talk to any developer. How many products? Do they have sizes, colours or weights? Do prices change often, like gold, spices or fresh food? Do you sell to the public, to other businesses, or both?",
+        "A boutique with 80 dresses in four sizes has very different needs from a wholesaler who sends price lists to 200 retailers. The first needs a clean catalogue, size charts and easy returns. The second may not need a cart at all. It may need a login, quantity based pricing and a quote request that lands on WhatsApp. Pearl Imperial International, a B2B trade business in Dubai, is closer to the second type. Prism India, an activewear online store, is closer to the first."
+      ]
+    },
+    {
+      "heading": "Shopify vs custom ecommerce website development in Kerala",
+      "paragraphs": [
+        "Shopify is a hosted store builder. You pay a monthly plan, pick a theme, add products and start selling. Hosting, security updates and checkout are handled for you. It works well when your products are standard, you want to launch quickly, and you are happy to work inside the way Shopify does things. Apps add features such as GST invoices, reviews and WhatsApp alerts, but each app can add a monthly fee and some slow the store down.",
+        "A custom build is a store written for your business, often on a framework like Next.js with a payment gateway and a database behind it. You pay more at the start and you need someone to maintain it. In return you get exactly the checkout flow you want, no per app fees, and full control over speed and search. It makes sense when you have unusual rules: B2B pricing, made to order products, bookings mixed with products, or a strong need to rank on Google for many product and category pages.",
+        "A simple rule: if you can describe your store as \"products, cart, pay, ship\", start with Shopify. If you keep saying \"but in our case\", a custom build is usually cheaper over three years than fighting a platform with apps."
+      ]
+    },
+    {
+      "heading": "Payments: what Kerala and UAE customers expect",
+      "paragraphs": [
+        "In India your checkout should accept UPI, cards and net banking. Razorpay, PayU and Cashfree are common gateways, and all of them need your business documents and a current account for approval. Start that paperwork early, because a store without an approved gateway cannot take money. Shopify also offers its own options in India, and you can connect a third party gateway instead.",
+        "Cash on delivery is still expected for many categories in Kerala. It brings more orders but also more returns and refused parcels. A common middle path is to offer COD only above or below a certain order value, or to ask for a small advance through UPI. Decide this before the site is built, because it changes the checkout.",
+        "In the UAE, customers expect cards and Apple Pay, and many gateways work there, such as Network International and Telr. If you sell in both countries, plan for two currencies and two tax setups from day one rather than adding the second later."
+      ]
+    },
+    {
+      "heading": "Delivery: who picks up the parcel?",
+      "paragraphs": [
+        "Small shops in Kerala rarely sign up with one courier directly. Most use a shipping aggregator such as Shiprocket, which lets you compare couriers, print labels and send tracking links from one dashboard. Both Shopify and a custom store can connect to these, so the order flows in without retyping addresses.",
+        "Think about pin codes too. Some couriers do not serve every pin code in Idukki or Wayanad, and COD may not be available everywhere. Your site should check the pin code before payment, not after. For local delivery inside a city, a simple rule such as \"free delivery within 10 km of our shop\" is often enough, with the order alert going straight to your WhatsApp."
+      ]
+    },
+    {
+      "heading": "GST invoices: do not leave this to the end",
+      "paragraphs": [
+        "If you are GST registered, every order needs a proper tax invoice with your GSTIN, the HSN code for each product, the correct tax split (CGST and SGST inside Kerala, IGST for other states) and an invoice number that follows a series. Business customers will also want to enter their own GSTIN at checkout so they can claim input credit.",
+        "Shopify can do this with an invoice app, but check that it handles the intra state and inter state split correctly before you launch. In a custom build we generate the invoice as a PDF at the moment of payment and email it to the customer. Either way, ask your accountant to check three sample invoices before the first real order. For UAE stores the same thinking applies to VAT invoices."
+      ]
+    },
+    {
+      "heading": "Getting found on Google, and staying fast",
+      "paragraphs": [
+        "A store nobody finds is a cost, not an asset. Each product and category needs its own title, description and clean URL, and product structured data so Google can show price and stock. When we rebuilt the site for Al Hilal Print, a printing and advertising company in the UAE, structured data was a core part of the work so Google could understand their services for UAE searches. The same principle applies to products.",
+        "Speed matters as much. Most of your buyers will be on a phone. Compress photos, avoid heavy sliders, and be careful with apps that each add their own scripts. Our [web design in Kerala](/web-design-kerala) page covers how we approach speed and search for local businesses."
+      ]
+    },
+    {
+      "heading": "WhatsApp is part of the store",
+      "paragraphs": [
+        "In Kerala and the Gulf, many buyers will message before they pay. \"Is this available in XL?\" \"Can you deliver to Kannur by Friday?\" Plan for that. Add a WhatsApp button on every product page with the product name already in the message, and send order confirmations and shipping updates on WhatsApp as well as email.",
+        "If the same questions come in all day, an [AI agent on WhatsApp](/ai-automation) can answer stock, size and delivery questions and hand real buyers to you. Our [WhatsApp automation guide](/blog/whatsapp-business-automation-guide) explains how that works."
+      ]
+    },
+    {
+      "heading": "A checklist before you hire anyone",
+      "paragraphs": [
+        "Have your product list in a spreadsheet with prices, sizes, weights and HSN codes. Apply for a payment gateway. Decide your COD rule and your delivery areas. Take clear photos on a plain background. Make sure the domain is in your name. Then compare Shopify and custom quotes on the same written scope.",
+        "You can see the kind of work we do for brands like Hearthy India and Hotel Grand Blue Star in our [portfolio](/portfolio). If you want a straight answer on Shopify or custom for your shop, [book a free call](/book) and bring your product list. We will tell you which one fits, even if the answer is the cheaper option."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "Is Shopify or a custom website better for a small shop in Kerala?", "a": "Shopify is usually better if you sell standard products and want to launch quickly. A custom build is better if you have B2B pricing, made to order items, bookings mixed with products, or need full control over speed and Google rankings without paying for many apps." },
+    { "q": "Which payment methods should a Kerala ecommerce website accept?", "a": "UPI, debit and credit cards and net banking through a gateway such as Razorpay, PayU or Cashfree. Many shops also offer cash on delivery, often limited by order value or pin code to reduce returns." },
+    { "q": "Does an ecommerce website in India need to issue GST invoices?", "a": "If you are GST registered, yes. Each invoice needs your GSTIN, HSN codes, the correct CGST and SGST or IGST split, and a sequential invoice number. Business buyers should be able to add their GSTIN at checkout." },
+    { "q": "How do small Kerala shops handle delivery for online orders?", "a": "Most use a shipping aggregator such as Shiprocket to compare couriers, print labels and share tracking links. The website should check the customer's pin code before payment so they know if delivery and COD are available." }
+  ],
+  "related": ["whatsapp-business-automation-guide", "signs-losing-leads-slow-response"]
+}
