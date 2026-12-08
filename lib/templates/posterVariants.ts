@@ -102,8 +102,9 @@ export const TEMPLATE_VARIANTS: TemplateVariant[] = [
     kind: 'poster',
     religion: 'christian',
     label: 'Arjun & Meghana style',
-    backgroundImage: '/backgrounds/christian-arjun-meghana.jpg',
-    thumbnail: '/backgrounds/christian-arjun-meghana.jpg',
+    // 8 Dec 2026 (Friday): christian-arjun-meghana.jpg is a HINDU art (Ganesh, temple arch, lamps) -> Christian leads saw Ganesh. Use the Christian arch.
+    backgroundImage: '/backgrounds/christian-chandelier-arch.jpg',
+    thumbnail: '/backgrounds/christian-chandelier-arch.jpg',
     accent: { ink: '#3A0D15', accent: '#7B1F2B', gold: '#B8860B', cardBg: '#F3E8D6' },
     demo: { brideName: 'Meghana', groomName: 'Arjun', date: '2026-05-23', time: '4:00 PM', venue: 'St. Thomas Church', venueCity: 'Bengaluru, Karnataka' },
   },
