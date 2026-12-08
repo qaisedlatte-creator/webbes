@@ -7,6 +7,7 @@
 //    Pass respectLocks:true to refuse locked fields instead.
 //  - After the write: re-read the row AND fetch the real page HTML the customer opens (share link, or live link when paid)
 //    and check every new value is really there. `ok` is true only when every requested change is verified on the page.
+import { RELIGION_PRESETS } from './religion-themes'
 import { prisma } from '@/lib/prisma'
 import crypto from 'crypto'
 
@@ -37,6 +38,7 @@ const FIELDS: Record<string, (v: unknown) => unknown> = {
   nameOrder: oneOf('brideFirst', 'groomFirst'), monogram: str(12),
   monogramStyle: oneOf('script', 'caps'), nameStyle: oneOf('serif', 'script'), showCountdown: bool, showLocation: bool,
   showWeddingDetails: bool, showPetals: bool, audioUrl: audio, photoUrl: photo,
+  colorPresetId: oneOf(...Object.values(RELIGION_PRESETS).flat().map(p => p.id)),   // 8 Dec 2026: recolour (Mufeed: maroon like his reference)
 }
 const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
 
