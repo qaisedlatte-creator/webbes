@@ -8,13 +8,14 @@ import { withAlpha } from '@/lib/templates/color'
 interface Props {
   brideName: string
   groomName: string
+  second?: [string, string] | null
   eventLabel: string
   subtitle: string
   dateLong: string
   theme: ColorPreset
 }
 
-export default function Hero({ brideName, groomName, eventLabel, subtitle, dateLong, theme }: Props) {
+export default function Hero({ brideName, groomName, second, eventLabel, subtitle, dateLong, theme }: Props) {
   return (
     <section id="hero" className="relative min-h-screen flex flex-col items-center justify-start overflow-hidden">
       <div
@@ -53,6 +54,25 @@ export default function Hero({ brideName, groomName, eventLabel, subtitle, dateL
           {subtitle}
         </motion.p>
 
+        {second ? (
+          <>
+            {[[brideName, groomName], second].map(([a, b], i) => (
+              <motion.div key={i} variants={heroItem} className="flex flex-col items-center">
+                {i === 1 && (
+                  <div className="flex items-center justify-center gap-3 my-5 w-full max-w-[200px]">
+                    <div className="h-px flex-1" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.45)})` }} />
+                    <div className="w-1.5 h-1.5 rotate-45" style={{ background: theme.gold, opacity: 0.55 }} />
+                    <div className="h-px flex-1" style={{ background: `linear-gradient(to left, transparent, ${withAlpha(theme.gold, 0.45)})` }} />
+                  </div>
+                )}
+                <h1 className="italic font-light leading-none" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(2.3rem, 9vw, 3.8rem)', color: theme.ink, letterSpacing: '-0.01em' }}>{a}</h1>
+                <span className="italic my-1" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1.2rem, 4vw, 1.6rem)', color: theme.accent, opacity: 0.7 }}>&amp;</span>
+                <h1 className="italic font-light leading-none" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(2.3rem, 9vw, 3.8rem)', color: theme.ink, letterSpacing: '-0.01em' }}>{b}</h1>
+              </motion.div>
+            ))}
+          </>
+        ) : (
+          <>
         <motion.h1
           variants={heroItem}
           className="italic font-light leading-none"
@@ -74,6 +94,8 @@ export default function Hero({ brideName, groomName, eventLabel, subtitle, dateL
         >
           {groomName}
         </motion.h1>
+          </>
+        )}
 
         <motion.div variants={heroItem} className="flex items-center justify-center gap-3 mt-6 mb-5 w-full max-w-[200px]">
           <div className="h-px flex-1" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.45)})` }} />

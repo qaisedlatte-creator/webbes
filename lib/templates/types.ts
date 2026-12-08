@@ -86,6 +86,11 @@ export interface InviteData {
   /** Photo album/gallery — separate from the single hero/cover photo above. */
   photoAlbumEnabled: boolean;
   photoAlbum: string[];
+  /** 8 Dec 2026 (Qais: 2 couples in 1 invite, Rs 1,399): optional SECOND couple, same date/hall. Blank = normal 1-couple invite. */
+  brideName2?: string;
+  groomName2?: string;
+  brideParents2?: string;
+  groomParents2?: string;
 }
 
 export interface RsvpResponseRecord {

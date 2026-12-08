@@ -76,6 +76,10 @@ export async function POST(req: NextRequest) {
     if (s(b.venueAddress, 200)) extra.venueAddress = s(b.venueAddress, 200)
     if (s(b.groomParents, 120)) extra.groomParents = s(b.groomParents, 120)
     if (s(b.brideParents, 120)) extra.brideParents = s(b.brideParents, 120)
+    // 8 Dec 2026 (Qais): 2 couples in ONE invite (Rs 1,399) -> optional second couple
+    if (s(b.brideName2) && s(b.groomName2)) { extra.brideName2 = s(b.brideName2); extra.groomName2 = s(b.groomName2) }
+    if (s(b.brideParents2, 120)) extra.brideParents2 = s(b.brideParents2, 120)
+    if (s(b.groomParents2, 120)) extra.groomParents2 = s(b.groomParents2, 120)
     if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)\//i.test(s(b.mapsUrl, 200))) extra.mapsUrl = s(b.mapsUrl, 200)
     const sent: Record<string, unknown> = { ...data, ...extra }
     const merged = lockKeep(prev, { ...prev, ...sent }, sent)

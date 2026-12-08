@@ -32,11 +32,13 @@ const photo = (v: unknown) => { const s = str(400)(v); return s && /^https:\/\/[
 const FIELDS: Record<string, (v: unknown) => unknown> = {
   brideName: str(120), groomName: str(120), date, endDate: date, time: str(80), venue: str(160), venueCity: str(120),
   venueAddress: str(240), mapsUrl: maps, eventLabel: str(60), heroSubtitle: str(240), closingLine: str(240),
-  brideParents: str(160), groomParents: str(160), nameOrder: oneOf('brideFirst', 'groomFirst'), monogram: str(12),
+  brideParents: str(160), groomParents: str(160),
+  brideName2: str(120), groomName2: str(120), brideParents2: str(160), groomParents2: str(160),   // 8 Dec 2026: 2 couples in 1 invite (Rs 1,399)
+  nameOrder: oneOf('brideFirst', 'groomFirst'), monogram: str(12),
   monogramStyle: oneOf('script', 'caps'), nameStyle: oneOf('serif', 'script'), showCountdown: bool, showLocation: bool,
   showWeddingDetails: bool, showPetals: bool, audioUrl: audio, photoUrl: photo,
 }
-const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl'])
+const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
 
 export type EditResult = {
   ok: boolean; id?: string; status?: string; previewUrl?: string; liveUrl?: string; pageUrl?: string

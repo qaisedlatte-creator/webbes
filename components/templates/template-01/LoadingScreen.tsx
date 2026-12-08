@@ -10,6 +10,7 @@ type Phase = 'sealed' | 'opening' | 'done'
 interface Props {
   brideName: string
   groomName: string
+  second?: [string, string] | null
   monogram: string
   monogramCaps?: boolean
   namesSerif?: boolean   // 7 Dec: clear capitals (script font draws A like a small a)
@@ -70,7 +71,7 @@ function WaxSeal({ monogram, theme, caps }: { monogram: string; theme: ColorPres
   )
 }
 
-export default function LoadingScreen({ brideName, groomName, monogram, monogramCaps, namesSerif, invitationLabel, dateDotted, theme, onComplete }: Props) {
+export default function LoadingScreen({ brideName, groomName, second, monogram, monogramCaps, namesSerif, invitationLabel, dateDotted, theme, onComplete }: Props) {
   const [phase, setPhase] = useState<Phase>('sealed')
 
   const handleOpen = () => {
@@ -163,6 +164,7 @@ export default function LoadingScreen({ brideName, groomName, monogram, monogram
               }}
             >
               {brideName}<span style={{ margin: '0 0.3em 0 0.6em' }}>&amp;</span>{groomName}
+              {second && (<><br /><span style={{ fontSize: '0.55em', opacity: 0.8 }}>and</span><br />{second[0]}<span style={{ margin: '0 0.3em 0 0.6em' }}>&amp;</span>{second[1]}</>)}
             </h1>
 
             <p

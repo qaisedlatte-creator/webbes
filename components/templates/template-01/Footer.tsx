@@ -9,13 +9,14 @@ import { formatDateDotted } from '@/lib/templates/date'
 interface Props {
   brideName: string
   groomName: string
+  second?: [string, string] | null
   date: string
   footerBlessing: string
   religion: Religion
   theme: ColorPreset
 }
 
-export default function Footer({ brideName, groomName, date, footerBlessing, religion, theme }: Props) {
+export default function Footer({ brideName, groomName, second, date, footerBlessing, religion, theme }: Props) {
   return (
     <footer id="footer" className="relative py-16 md:py-24 overflow-hidden" style={{ backgroundColor: withAlpha(theme.cardBg, 0.88), backdropFilter: 'blur(8px)' }}>
       <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.3)}, transparent)` }} />
@@ -43,6 +44,20 @@ export default function Footer({ brideName, groomName, date, footerBlessing, rel
           <motion.p variants={fadeUp} style={{ fontFamily: 'var(--invite-heading)', fontSize: 'clamp(1.3rem, 4vw, 2rem)', color: theme.ink, fontWeight: 400 }}>
             {groomName}
           </motion.p>
+          {second && (<>
+            <motion.div variants={fadeUp} className="my-4"><span style={{ fontFamily: 'var(--invite-label)', fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: withAlpha(theme.ink, 0.45) }}>and</span></motion.div>
+          <motion.p variants={fadeUp} style={{ fontFamily: 'var(--invite-heading)', fontSize: 'clamp(1.3rem, 4vw, 2rem)', color: theme.ink, fontWeight: 400 }}>
+            {second[0]}
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="my-3">
+            <span style={{ fontFamily: 'var(--invite-script)', fontSize: 'clamp(2.2rem, 5.5vw, 3rem)', color: theme.label }}>&amp;</span>
+          </motion.div>
+
+          <motion.p variants={fadeUp} style={{ fontFamily: 'var(--invite-heading)', fontSize: 'clamp(1.3rem, 4vw, 2rem)', color: theme.ink, fontWeight: 400 }}>
+            {second[1]}
+          </motion.p>
+          </>)}
 
           <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 my-8">
             <div className="h-px w-16" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.4)})` }} />

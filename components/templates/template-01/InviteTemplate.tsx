@@ -78,7 +78,11 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
   // nameOrder swaps which real name lands in which slot.
   const [firstName, secondName] =
     data.nameOrder === 'groomFirst' ? [data.groomName || 'Groom', data.brideName || 'Bride'] : [data.brideName || 'Bride', data.groomName || 'Groom']
-  const monogram = data.monogram?.trim() || `${initials(firstName)} & ${initials(secondName)}`
+  // 8 Dec 2026: optional second couple (brideName2/groomName2), same nameOrder. null = normal invite.
+  const second: [string, string] | null = data.brideName2?.trim() && data.groomName2?.trim()
+    ? (data.nameOrder === 'groomFirst' ? [data.groomName2.trim(), data.brideName2.trim()] : [data.brideName2.trim(), data.groomName2.trim()])
+    : null
+  const monogram = data.monogram?.trim() || (second ? `${initials(firstName)}${initials(secondName)} & ${initials(second[0])}${initials(second[1])}` : `${initials(firstName)} & ${initials(secondName)}`)
   const eventLabel = data.eventLabel || terminology.eventLabel
   // 4 Dec 2026: a custom event (e.g. Engagement) also changes the default hero line, e.g. '... celebrate our Engagement'
   const heroSubtitle = data.heroSubtitle || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.heroSubtitle.replace(terminology.eventLabel, data.eventLabel) : terminology.heroSubtitle)
@@ -99,6 +103,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
         <LoadingScreen
           brideName={firstName}
           groomName={secondName}
+          second={second}
           monogram={monogram}
           monogramCaps={data.monogramStyle === 'caps'}
           namesSerif={(data as any).nameStyle === 'serif'}
@@ -159,6 +164,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
                   <Hero
                     brideName={firstName}
                     groomName={secondName}
+                    second={second}
                     eventLabel={eventLabel}
                     subtitle={heroSubtitle}
                     dateLong={formatDateLong(data.date)}
@@ -173,6 +179,16 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
                   groomFirst={data.nameOrder === 'groomFirst'}
                   theme={theme}
                 />
+                {second && (
+                  <FamilyNames
+                    brideName={data.brideName2 || 'Bride'}
+                    groomName={data.groomName2 || 'Groom'}
+                    brideParents={data.brideParents2 || ''}
+                    groomParents={data.groomParents2 || ''}
+                    groomFirst={data.nameOrder === 'groomFirst'}
+                    theme={theme}
+                  />
+                )}
                 {data.showWeddingDetails && (
                   <WeddingDetails date={data.date} endDate={data.endDate} time={data.time || '4:00 PM'} eventLabel={eventLabel} closingLine={closingLine} theme={theme} />
                 )}
@@ -192,7 +208,7 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
                 )}
                 {rsvpEnabled && inviteId && <RSVP inviteId={inviteId} theme={theme} style={data.rsvpStyle} />}
                 {data.showFooter && (
-                  <Footer brideName={firstName} groomName={secondName} date={data.date} footerBlessing={footerBlessing} religion={religion} theme={theme} />
+                  <Footer brideName={firstName} groomName={secondName} second={second} date={data.date} footerBlessing={footerBlessing} religion={religion} theme={theme} />
                 )}
               </main>
             </motion.div>
