@@ -91,7 +91,7 @@ export default function StaffPay() {
 
   return (
     <div className="min-h-screen bg-[#07090c] text-[#e8edf2]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)', backgroundSize: '44px 44px' }}>
-      <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
+      <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 md:pt-28">
         <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#3ddc84]/30 bg-[#3ddc84]/10 px-3 py-1 text-xs text-[#3ddc84]">LIVE DEMO · fake staff data · messages go to the Webbes test number only</div>
         <h1 className="text-3xl font-semibold md:text-4xl">Staff Pay Dashboard</h1>
         <p className="mt-1 text-[#8f99a6]">Imperial Trading · every staff member gets their own salary + incentive message on WhatsApp on the 5th.</p>
