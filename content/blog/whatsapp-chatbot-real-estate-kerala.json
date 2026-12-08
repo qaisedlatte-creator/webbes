@@ -1,0 +1,80 @@
+{
+  "slug": "whatsapp-chatbot-real-estate-kerala",
+  "title": "WhatsApp Chatbot for Real Estate in Kerala: Answer Night Enquiries, Book Site Visits, Share Price Lists",
+  "description": "How a WhatsApp chatbot for real estate in Kerala answers late night buyer enquiries, shares price lists and books site visits before a competitor replies.",
+  "keyword": "WhatsApp chatbot for real estate in Kerala",
+  "date": "2026-12-08",
+  "readMinutes": 6,
+  "intro": [
+    "A buyer in Dubai finishes work, opens Instagram at 11 pm Kerala time and taps your ad for a 3 BHK flat in Kakkanad. They send a WhatsApp message: price, size, possession date. Your sales team sees it at 10 the next morning. By then the same buyer has messaged three other builders. A WhatsApp chatbot for real estate in Kerala exists to close that gap, so the first reply goes out in seconds, at any hour.",
+    "This post is about the practical side. What the bot should say at night, how it shares a price list without giving away the wrong numbers, and how it books a site visit your team can actually keep. It is written for builders, developers, brokers and plot sellers in Kerala, and for UAE agents who sell Kerala property to Gulf buyers."
+  ],
+  "sections": [
+    {
+      "heading": "Why night enquiries matter so much in Kerala property",
+      "paragraphs": [
+        "A large share of Kerala property buyers live or work in the Gulf. Their free time is your night. A family in Sharjah might discuss a villa project after dinner and send five messages before midnight. Local buyers do the same after the shop closes or the children sleep.",
+        "Property is a slow, high value decision, but the first contact is fast. People message several projects at once and stay with whoever answers clearly first. If your reply waits until office hours, you are not losing a chat, you are losing a position in their shortlist. We wrote more about this pattern in [signs you are losing leads to slow replies](/blog/signs-losing-leads-slow-response)."
+      ]
+    },
+    {
+      "heading": "What a WhatsApp chatbot for real estate in Kerala should do",
+      "paragraphs": [
+        "Keep the job small and clear. A good property bot does four things well: answers the common questions, qualifies the buyer, shares the right documents, and books a site visit or a call. Everything else goes to a person.",
+        "The common questions are predictable. Price range, carpet area, floor plans, location, distance to the metro or airport, possession date, RERA number, loan tie ups, parking and maintenance charges. If your team answers these twenty times a day, the bot can answer them at 2 am with the same facts every time.",
+        "Qualifying means asking three or four short questions in a natural way: which project, budget range, when they plan to buy, and whether they live in Kerala or abroad. The answers decide what happens next. A buyer ready this quarter gets a call slot. Someone just browsing gets the brochure and a follow up later."
+      ]
+    },
+    {
+      "heading": "Sharing price lists without sending the wrong numbers",
+      "paragraphs": [
+        "Price lists are where most property chats go wrong. Prices change by floor, by facing, by phase, and sometimes by the week. A salesperson forwarding an old PDF at night can create a real problem the next day.",
+        "Set the bot up to send only the current approved price list for each project, stored in one place your team updates. When the price changes, you replace one file and every chat from then on gets the new one. The old file stops going out.",
+        "Decide what the bot can and cannot say. Many builders are happy to share a starting price and a full price sheet. Most do not want the bot to promise discounts, offer payment plan changes or confirm a specific unit is available. Those questions should be handed to a person with a note like: our sales team will confirm unit availability for you by 10 am."
+      ]
+    },
+    {
+      "heading": "Booking site visits that actually happen",
+      "paragraphs": [
+        "A site visit is the most valuable step in a property sale, so the booking flow needs care. The bot should offer real slots from your calendar, not a free text box. For example: Saturday 10 am, Saturday 3 pm or Sunday 11 am at the Kakkanad site.",
+        "Once the buyer picks a slot, the bot confirms it, sends the Google Maps location and the name of the person who will meet them, and adds the visit to your team calendar. A reminder the evening before and a short message on the morning of the visit cut down on no shows.",
+        "For buyers abroad, the bot can offer a video walkthrough instead, or a visit for a relative in Kerala. Many Gulf families send a parent or sibling to see the site first, so make that an easy option."
+      ]
+    },
+    {
+      "heading": "Handing over to your sales team",
+      "paragraphs": [
+        "The bot is the front desk, not the closer. Every qualified lead should reach a person with the full context: name, project, budget, timeline, location, what was already sent and any booked visit. Your sales team should never have to ask the buyer to repeat themselves.",
+        "This works best on the official WhatsApp Business API, not the free app on one phone. The API lets several team members handle chats from a shared inbox and lets the bot run around the clock. If you are not sure which one you need, read our comparison of the [WhatsApp Business app and the API](/blog/whatsapp-business-app-vs-api)."
+      ]
+    },
+    {
+      "heading": "Language and tone for Kerala buyers",
+      "paragraphs": [
+        "Many buyers write in English, some in Malayalam, and plenty in Manglish typed in English letters. The bot should understand all three and reply in the language the buyer uses. Keep replies short. Two or three lines, then a question or a button. Nobody wants a wall of text on a phone at midnight.",
+        "Be honest that it is an automated assistant. Buyers do not mind a bot that is fast and accurate. They mind a bot that pretends to be a person and then gets the facts wrong."
+      ]
+    },
+    {
+      "heading": "Connecting the bot to your website and ads",
+      "paragraphs": [
+        "Most property enquiries start on an ad or a project page. Each project page on your site should have a WhatsApp button that opens with a message already typed, such as: Hi, I am interested in the 3 BHK at the Kakkanad project. That one line tells the bot which project to talk about from the first reply.",
+        "If your project pages are slow, out of date or missing floor plans, fix that too. The bot can only send people to pages that answer their questions. Our [web design in Kerala](/web-design-kerala) work is built around this: one clear page per project, fast on mobile, with WhatsApp as the main way to enquire."
+      ]
+    },
+    {
+      "heading": "Getting started",
+      "paragraphs": [
+        "Start with one project. Write down the twenty questions your team answers most, the current price list, the site visit slots and who takes over each lead. That is enough to build and test a first version. Add the next project once the first one runs well.",
+        "If you want a WhatsApp chatbot that answers night enquiries, shares the right price list and books site visits for your projects, see how our [AI automation](/ai-automation) works, then [book a free call](/book) and we will walk through your current enquiry flow with you."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What does a WhatsApp chatbot for real estate in Kerala do?", "a": "It replies to buyer enquiries on WhatsApp at any hour, answers common questions such as price range, size, location and possession date, shares the current approved price list and brochure, asks a few qualifying questions, and books a site visit or a call with your sales team." },
+    { "q": "Can a property chatbot share price lists safely?", "a": "Yes, if it only sends the current approved price list stored in one place your team updates. It should not promise discounts, change payment plans or confirm a specific unit is available. Those questions should be handed to a salesperson." },
+    { "q": "Do I need the WhatsApp Business API for a real estate chatbot?", "a": "For a bot that runs around the clock and lets several salespeople share one inbox, yes. The free WhatsApp Business app works on one phone and does not support a proper automated assistant." },
+    { "q": "Can the chatbot handle NRI buyers in the Gulf?", "a": "Yes. It can reply in English, Malayalam or Manglish at any hour, offer video walkthroughs, and book a site visit for a relative in Kerala when the buyer cannot travel." }
+  ],
+  "related": ["whatsapp-ai-chatbot-2026", "signs-losing-leads-slow-response"]
+}
