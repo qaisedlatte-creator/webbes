@@ -32,7 +32,7 @@ const photo = (v: unknown) => { const s = str(400)(v); return s && /^https:\/\/[
 // field -> validator. Blank strings are allowed for optional text (pass "" via clear: [...]).
 const FIELDS: Record<string, (v: unknown) => unknown> = {
   brideName: str(120), groomName: str(120), date, endDate: date, time: str(80), venue: str(160), venueCity: str(120),
-  venueAddress: str(240), mapsUrl: maps, eventLabel: str(60), heroSubtitle: str(240), closingLine: str(240),
+  venueAddress: str(240), mapsUrl: maps, eventLabel: str(60), heroSubtitle: str(240), closingLine: str(240), footerBlessing: str(240),
   brideParents: str(160), groomParents: str(160),
   brideName2: str(120), groomName2: str(120), brideParents2: str(160), groomParents2: str(160),   // 8 Dec 2026: 2 couples in 1 invite (Rs 1,399)
   nameOrder: oneOf('brideFirst', 'groomFirst'), monogram: str(12),
@@ -40,7 +40,7 @@ const FIELDS: Record<string, (v: unknown) => unknown> = {
   showWeddingDetails: bool, showPetals: bool, audioUrl: audio, photoUrl: photo,
   colorPresetId: oneOf(...Object.values(RELIGION_PRESETS).flat().map(p => p.id)),   // 8 Dec 2026: recolour (Mufeed: maroon like his reference)
 }
-const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
+const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'footerBlessing', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
 
 export type EditResult = {
   ok: boolean; id?: string; status?: string; previewUrl?: string; liveUrl?: string; pageUrl?: string
