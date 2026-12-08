@@ -1,4 +1,4 @@
-// 8 Dec 2026 (Friday): Imperial Trading demo. Sends ONE salary breakdown to the Webbes TEST number only
+// 8 Dec 2026 (Friday): Staff pay demo. Sends ONE salary breakdown to the Webbes TEST number only
 // (never to the fake staff numbers). Goes out through the official WhatsApp Cloud API number 80750 89157 via n8n.
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   try {
     const r = await fetch(hook, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ to: TEST_TO, customer: name, send: true, textOnly: true, msg: `[DEMO · Imperial Trading payroll]\n${text}` }),
+      body: JSON.stringify({ to: TEST_TO, customer: name, send: true, textOnly: true, msg: `[DEMO · sample payroll]\n${text}` }),
     })
     const j = await r.json().catch(() => ({}))
     const ok = Array.isArray(j?.messages) && j.messages.length > 0

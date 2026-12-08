@@ -1,5 +1,5 @@
 'use client'
-// 8 Dec 2026 (Friday): DEMO for Imperial Trading (Dubai). Staff pay dashboard: base + incentives - deductions = net,
+// 8 Dec 2026 (Friday): DEMO (neutral sample company). Staff pay dashboard: base + incentives - deductions = net,
 // month history, and the monthly WhatsApp run (every 5th). Fake staff only; "Send test now" sends to the Webbes test number.
 import { useEffect, useMemo, useState } from 'react'
 
@@ -8,20 +8,20 @@ type Staff = { id: string; name: string; role: string; wa: string; base: number;
 type Month = { key: string; label: string; staff: Staff[]; sentAt?: string }
 
 const uid = () => Math.random().toString(36).slice(2, 9)
-const aed = (n: number) => 'AED ' + Math.round(n).toLocaleString('en-AE')
+const rs = (n: number) => 'Rs ' + Math.round(n).toLocaleString('en-IN')
 const net = (s: Staff) => s.base + s.inc.reduce((a, l) => a + l.amount, 0) - s.ded.reduce((a, l) => a + l.amount, 0)
 
 const SEED: [string, string, string, number, [string, number][], [string, number][]][] = [
-  ['Rahul Menon', 'Sales Executive', '+971 50 xxx 1042', 4500, [['Sales target hit (112%)', 900], ['New corporate client', 500]], []],
-  ['Fatima Al Zaabi', 'Senior Sales Executive', '+971 55 xxx 2210', 6500, [['Sales target hit (125%)', 1600]], []],
-  ['Arjun Nair', 'Ticketing Agent', '+971 52 xxx 7781', 3800, [['Group booking bonus', 350]], [['Wrong date issued, client refund', 400]]],
-  ['Sara Thomas', 'Accounts Assistant', '+971 50 xxx 6630', 4200, [], []],
-  ['Mohammed Rafi', 'Visa Officer', '+971 56 xxx 9014', 4000, [['48 visas processed', 480]], []],
-  ['Priya Sharma', 'Customer Service', '+971 54 xxx 3307', 3500, [['5-star reviews (12)', 240]], [['Late arrival (3 days)', 150]]],
-  ['Ahmed Khalid', 'Operations Supervisor', '+971 50 xxx 5528', 7200, [['Team target bonus', 1000]], []],
-  ['Nisha Varghese', 'Ticketing Agent', '+971 55 xxx 4419', 3800, [['Group booking bonus', 350]], []],
-  ['Imran Qureshi', 'Driver / Courier', '+971 52 xxx 8873', 2800, [['Overtime 14 h', 420]], [['Traffic fine', 300]]],
-  ['Leena Joseph', 'HR & Admin', '+971 56 xxx 1195', 5000, [], []],
+  ['Rahul Menon', 'Sales Executive', '+91 98xxx x1042', 22000, [['Sales target hit (112%)', 4000], ['New corporate client', 2500]], []],
+  ['Fathima Nasrin', 'Senior Sales Executive', '+91 97xxx x2210', 32000, [['Sales target hit (125%)', 7500]], []],
+  ['Arjun Nair', 'Customer Support', '+91 94xxx x7781', 18000, [['Fast resolution bonus', 1500]], [['Customer complaint: wrong order sent, refund', 2000]]],
+  ['Sara Thomas', 'Accounts Assistant', '+91 90xxx x6630', 20000, [], []],
+  ['Mohammed Rafi', 'Field Executive', '+91 99xxx x9014', 19000, [['48 visits completed', 2400]], []],
+  ['Priya Menon', 'Front Office', '+91 81xxx x3307', 16000, [['5-star reviews (12)', 1200]], [['Late arrival (3 days)', 750]]],
+  ['Anwar Sadath', 'Operations Supervisor', '+91 96xxx x5528', 35000, [['Team target bonus', 5000]], []],
+  ['Nisha Varghese', 'Sales Executive', '+91 95xxx x4419', 22000, [['Festival sales bonus', 1800]], []],
+  ['Imran Khan', 'Driver / Delivery', '+91 70xxx x8873', 15000, [['Overtime 14 h', 2100]], [['Traffic fine', 1500]]],
+  ['Leena Joseph', 'HR & Admin', '+91 88xxx x1195', 24000, [], []],
 ]
 
 function seedMonth(key: string, label: string, factor: number): Month {
@@ -36,13 +36,13 @@ function seedMonth(key: string, label: string, factor: number): Month {
   }
 }
 const START: Month[] = [seedMonth('2026-10', 'Oct 2026', 0.8), seedMonth('2026-11', 'Nov 2026', 0.9), seedMonth('2026-12', 'Dec 2026', 1)]
-const KEY = 'webbes-demo-staffpay-v1'
+const KEY = 'webbes-demo-staffpay-v2'
 
 function message(s: Staff, month: string) {
-  const L = [`Hi ${s.name.split(' ')[0]}, your salary for ${month} 👇`, '', `Basic salary: ${aed(s.base)}`]
-  s.inc.forEach(l => L.push(`+ ${l.label}: ${aed(l.amount)}`))
-  s.ded.forEach(l => L.push(`- ${l.label}: ${aed(l.amount)}`))
-  L.push('', `*Net pay: ${aed(net(s))}*`, 'Credited to your bank on the 5th. Questions? Reply here and HR will help.', '— Imperial Trading HR')
+  const L = [`Hi ${s.name.split(' ')[0]}, your salary for ${month} 👇`, '', `Basic salary: ${rs(s.base)}`]
+  s.inc.forEach(l => L.push(`+ ${l.label}: ${rs(l.amount)}`))
+  s.ded.forEach(l => L.push(`- ${l.label}: ${rs(l.amount)}`))
+  L.push('', `*Net pay: ${rs(net(s))}*`, 'Credited to your bank on the 5th. Questions? Reply here and HR will help.', '— Your Company HR')
   return L.join('\n')
 }
 
@@ -94,19 +94,19 @@ export default function StaffPay() {
       <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 md:pt-28">
         <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#3ddc84]/30 bg-[#3ddc84]/10 px-3 py-1 text-xs text-[#3ddc84]">LIVE DEMO · fake staff data · messages go to the Webbes test number only</div>
         <h1 className="text-3xl font-semibold md:text-4xl">Staff Pay Dashboard</h1>
-        <p className="mt-1 text-[#8f99a6]">Imperial Trading · every staff member gets their own salary + incentive message on WhatsApp on the 5th.</p>
+        <p className="mt-1 text-[#8f99a6]">Your Company · every staff member gets their own salary + incentive message on WhatsApp on the 5th.</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {months.map(x => (
             <button key={x.key} onClick={() => { setMk(x.key); setStatus({}) }} className={`rounded-lg border px-3 py-1.5 text-sm ${x.key === m.key ? 'border-[#3ddc84] bg-[#3ddc84]/15 text-[#3ddc84]' : 'border-white/10 bg-white/[.04] text-[#c5ccd4]'}`}>{x.label}{x.sentAt ? ' ✓' : ''}</button>
           ))}
-          <span className="ml-auto rounded-lg border border-white/10 bg-white/[.04] px-3 py-1.5 text-xs text-[#8f99a6]">⏰ Auto-run: 5th of every month, 09:00 Dubai · next 5 Jan 2027</span>
+          <span className="ml-auto rounded-lg border border-white/10 bg-white/[.04] px-3 py-1.5 text-xs text-[#8f99a6]">⏰ Auto-run: 5th of every month, 09:00 IST · next 5 Jan 2027</span>
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           {[['Basic salaries', totals.base, ''], ['Incentives', totals.inc, 'text-[#3ddc84]'], ['Deductions', totals.ded, 'text-[#ff6b6b]'], ['Net payroll', totals.net, 'text-white']].map(([l, v, c]) => (
             <div key={l as string} className="rounded-xl border border-white/10 bg-white/[.045] p-4 backdrop-blur">
-              <div className="text-xs text-[#8f99a6]">{l}</div><div className={`mt-1 text-xl font-semibold ${c}`}>{aed(v as number)}</div>
+              <div className="text-xs text-[#8f99a6]">{l}</div><div className={`mt-1 text-xl font-semibold ${c}`}>{rs(v as number)}</div>
             </div>
           ))}
         </div>
@@ -122,16 +122,16 @@ export default function StaffPay() {
                 <button onClick={() => setOpen(open === s.id ? null : s.id)} className="grid w-full grid-cols-2 gap-2 px-4 py-3 text-left text-sm hover:bg-white/[.03] md:grid-cols-[1.6fr_1fr_.9fr_.9fr_.9fr_1fr_.7fr]">
                   <div><div className="font-medium">{s.name}</div><div className="text-xs text-[#8f99a6]">{s.role}</div></div>
                   <div className="text-right text-xs text-[#8f99a6] md:text-left md:text-sm">{s.wa}</div>
-                  <div className="hidden md:block">{aed(s.base)}</div>
-                  <div className="hidden text-[#3ddc84] md:block">{inc ? '+' + aed(inc) : '–'}</div>
-                  <div className="hidden text-[#ff6b6b] md:block">{ded ? '−' + aed(ded) : '–'}</div>
-                  <div className="font-semibold">{aed(net(s))}</div>
+                  <div className="hidden md:block">{rs(s.base)}</div>
+                  <div className="hidden text-[#3ddc84] md:block">{inc ? '+' + rs(inc) : '–'}</div>
+                  <div className="hidden text-[#ff6b6b] md:block">{ded ? '−' + rs(ded) : '–'}</div>
+                  <div className="font-semibold">{rs(net(s))}</div>
                   <div className="text-right text-xs md:text-left">{st === 'sent' ? <span className="text-[#3ddc84]">✓ Sent</span> : st === 'failed' ? <span className="text-[#ff6b6b]">✗ Failed</span> : st === 'sending' ? <span className="text-[#f5c451]">Sending…</span> : st === 'wait' ? <span className="text-[#8f99a6]">Queued</span> : <span className="text-[#8f99a6]">{m.sentAt ? 'Sent' : 'Ready'}</span>}</div>
                 </button>
                 {open === s.id && (
                   <div className="grid gap-4 bg-black/30 px-4 py-4 md:grid-cols-2">
                     <div className="space-y-3 text-sm">
-                      <label className="block text-xs text-[#8f99a6]">Basic salary (AED)
+                      <label className="block text-xs text-[#8f99a6]">Basic salary (Rs)
                         <input type="number" value={s.base} onChange={e => upd(s.id, x => ({ ...x, base: Number(e.target.value) || 0 }))} className="mt-1 w-full rounded-md border border-white/10 bg-white/5 px-2 py-1.5 text-white" />
                       </label>
                       {(['inc', 'ded'] as const).map(k => (

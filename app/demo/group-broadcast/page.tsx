@@ -1,17 +1,24 @@
 'use client'
-// 8 Dec 2026 (Friday): DEMO for Imperial Trading (Dubai). Morning broadcast panel: one message (text + image) to 60 marketing
+// 8 Dec 2026 (Friday): DEMO (neutral sample company). Morning broadcast panel: one message (text + image) to 60 marketing
 // groups + 7 internal accounts groups, paced one by one, live sent/failed per group. This page SIMULATES the run with
 // sample group names.
 import { useEffect, useRef, useState } from 'react'
 
 type G = { id: string; name: string; kind: 'Marketing' | 'Accounts'; status: 'idle' | 'queued' | 'sending' | 'sent' | 'failed'; at?: string }
-const CITIES = ['Dubai', 'Sharjah', 'Abu Dhabi', 'Ajman', 'Kochi', 'Calicut', 'Trivandrum', 'Mumbai', 'Delhi', 'Riyadh', 'Doha', 'Muscat']
-const TOPICS = ['Travel Deals', 'Agents Network', 'Umrah Packages', 'Visa Updates', 'Holiday Offers']
+const CITIES = ['Kochi', 'Calicut', 'Trivandrum', 'Thrissur', 'Kannur', 'Kollam', 'Kottayam', 'Palakkad', 'Malappuram', 'Alappuzha', 'Bengaluru', 'Chennai']
+const TOPICS = ['Customers', 'Dealers', 'Sales Team', 'Offers', 'Partners']
 const make = (): G[] => [
   ...Array.from({ length: 60 }, (_, i) => ({ id: 'm' + i, name: `${CITIES[i % CITIES.length]} ${TOPICS[i % TOPICS.length]} ${Math.floor(i / 12) + 1}`, kind: 'Marketing' as const, status: 'idle' as const })),
-  ...['Accounts – Daily Sales', 'Accounts – Payments In', 'Accounts – Refunds', 'Accounts – Supplier Dues', 'Accounts – Cash Desk', 'Accounts – Visa Fees', 'Management Alerts'].map((n, i) => ({ id: 'a' + i, name: n, kind: 'Accounts' as const, status: 'idle' as const })),
+  ...['Accounts – Daily Sales', 'Accounts – Payments In', 'Accounts – Refunds', 'Accounts – Supplier Dues', 'Accounts – Cash Desk', 'Accounts – Expenses', 'Management Alerts'].map((n, i) => ({ id: 'a' + i, name: n, kind: 'Accounts' as const, status: 'idle' as const })),
 ]
-const MSG = `✈️ Good morning from Imperial Trading!\n\nToday's fares from Dubai:\n• Kochi from AED 520\n• Mumbai from AED 410\n• Jeddah (Umrah) from AED 690\n\nBook now: reply here or call 04 xxx xxxx`
+const MSG = `🌅 Good morning from Your Company!
+
+Today's offers:
+• Product A: 15% off till Sunday
+• Product B: buy 2, get 1 free
+• Free delivery on orders above Rs 999
+
+Order now: reply here or call 98xxx xxxxx`
 
 export default function GroupBroadcast() {
   const [groups, setGroups] = useState<G[]>(make)
@@ -44,7 +51,7 @@ export default function GroupBroadcast() {
       <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 md:pt-28">
         <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#3ddc84]/30 bg-[#3ddc84]/10 px-3 py-1 text-xs text-[#3ddc84]">DEMO · simulated run with sample group names</div>
         <h1 className="text-3xl font-semibold md:text-4xl">Morning Group Broadcast</h1>
-        <p className="mt-1 text-[#8f99a6]">Imperial Trading · one message to 60 marketing groups + 7 accounts groups, every morning, with a live sent / failed report.</p>
+        <p className="mt-1 text-[#8f99a6]">Your Company · one message to 60 marketing groups + 7 accounts groups, every morning, with a live sent / failed report.</p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-[1fr_1.4fr]">
           <div className="space-y-3">
@@ -56,7 +63,7 @@ export default function GroupBroadcast() {
             <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[.045] p-4 text-sm">
               <span className="text-[#8f99a6]">Sends every day at</span>
               <input type="time" value={time} onChange={e => setTime(e.target.value)} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-white" />
-              <span className="text-[#8f99a6]">Dubai time · 20–40 s gap between groups</span>
+              <span className="text-[#8f99a6]">IST · 20–40 s gap between groups</span>
             </div>
             <button disabled={running} onClick={run} className="w-full rounded-lg bg-[#3ddc84] px-4 py-3 font-semibold text-black disabled:opacity-50">{running ? 'Sending one group at a time…' : 'Run now (demo)'}</button>
           </div>
