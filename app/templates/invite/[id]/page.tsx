@@ -35,7 +35,8 @@ export default async function InvitePage({ params }: { params: Promise<{ id: str
           </a>
         </div>
       )}
-      {(invite.data as { posterUrl?: string | null }).posterUrl && (
+      {/* 10 Dec 2026 (Qais): poster stays OFF the page by default; only the WhatsApp link preview uses it. posterIntro: true = show it as an opening page. */}
+      {(invite.data as { posterUrl?: string | null; posterIntro?: boolean }).posterIntro === true && (invite.data as { posterUrl?: string | null }).posterUrl && (
         <PosterIntro src={(invite.data as { posterUrl?: string | null }).posterUrl as string} names={`${invite.data.brideName} & ${invite.data.groomName}`} />
       )}
       <TemplateRenderer templateId={invite.templateId} religion={invite.religion} data={invite.data} watermark={false} rsvpEnabled={invite.rsvpEnabled} inviteId={invite.id} />
