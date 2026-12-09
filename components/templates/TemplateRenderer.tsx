@@ -36,6 +36,25 @@ export default function TemplateRenderer({ templateId, religion, data, watermark
     )
   }
 
+  // 9 Dec 2026 (Friday): custom theatre-stage design (red velvet curtains, gold dust, spotlight).
+  // Not in TEMPLATE_VARIANTS on purpose: a one-off Custom-tier design, not listed in the public gallery.
+  if (templateId === 'stage-curtain') {
+    const theme = accentToColorPreset({ ink: '#3A0710', accent: '#8E1622', gold: '#C9A24A', cardBg: '#FFF5EE' }, 'stage-curtain', 'Stage curtain')
+    return (
+      <InviteTemplate
+        religion={religion}
+        data={data}
+        watermark={watermark}
+        skipReveal={skipReveal}
+        themeOverride={theme}
+        forcedBackground="/backgrounds/stage-curtain.svg"
+        rsvpEnabled={rsvpEnabled}
+        inviteId={inviteId}
+        reveal="curtain"
+      />
+    )
+  }
+
   // Custom: the customer's own uploaded photo is the background; palette
   // falls back to that religion's default envelope preset.
   if (templateId === 'custom') {

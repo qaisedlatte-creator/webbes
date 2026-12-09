@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import LoadingScreen from './LoadingScreen'
+import CurtainReveal from './CurtainReveal'
 import Hero from './Hero'
 import FamilyNames from './FamilyNames'
 import WeddingDetails from './WeddingDetails'
@@ -30,6 +31,8 @@ interface Props {
   themeOverride?: ColorPreset
   /** Poster variants force their fixed asset as the background, ignoring the uploaded photo. */
   forcedBackground?: string
+  /** 9 Dec 2026: 'curtain' = theatre-stage opening (stage-curtain design) instead of the envelope */
+  reveal?: 'envelope' | 'curtain'
   /** Shows the RSVP form — only meaningful together with inviteId. */
   rsvpEnabled?: boolean
   /** Real saved invite id, needed for the RSVP form to actually submit. */
@@ -40,7 +43,7 @@ function initials(name: string) {
   return name.trim().charAt(0).toUpperCase() || '?'
 }
 
-export default function InviteTemplate({ religion, data, watermark = false, skipReveal = false, themeOverride, forcedBackground, rsvpEnabled = false, inviteId }: Props) {
+export default function InviteTemplate({ religion, data, watermark = false, skipReveal = false, themeOverride, forcedBackground, rsvpEnabled = false, inviteId, reveal = 'envelope' }: Props) {
   const [isLoaded, setIsLoaded] = useState(skipReveal)
   const onComplete = useCallback(() => setIsLoaded(true), [])
 
@@ -99,7 +102,17 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
 
   return (
     <div style={{ fontFamily: 'var(--invite-label)', backgroundColor: theme.bodyBg, color: theme.ink, minHeight: '100%', position: 'relative' }}>
-      {!skipReveal && (
+      {!skipReveal && reveal === 'curtain' && !isLoaded && (
+        <CurtainReveal
+          firstName={firstName}
+          secondName={secondName}
+          second={second}
+          topLine={data.heroSubtitle?.trim() && data.heroSubtitle.length < 60 ? data.heroSubtitle : 'Together with their families'}
+          dateDotted={formatDateDotted(data.date)}
+          onComplete={onComplete}
+        />
+      )}
+      {!skipReveal && reveal !== 'curtain' && (
         <LoadingScreen
           brideName={firstName}
           groomName={secondName}

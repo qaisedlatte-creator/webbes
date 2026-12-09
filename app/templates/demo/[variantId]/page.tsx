@@ -24,6 +24,11 @@ export default async function DemoPage({
 }) {
   const { variantId } = await params
   const { skip } = await searchParams
+  // 9 Dec 2026 (Friday): unlisted Custom design demo (theatre stage, red curtains).
+  if (variantId === 'stage-curtain') {
+    const demo: InviteData = { ...DEFAULT_INVITE_DATA, brideName: 'Meher', groomName: 'Ayaan', date: '2027-01-16', time: '7:00 PM', venue: 'The Grand Ballroom', venueCity: 'Kochi, Kerala', colorPresetId: '' }
+    return <TemplateRenderer templateId="stage-curtain" religion="christian" data={demo} watermark skipReveal={skip === '1'} />
+  }
   const variant = getVariant(variantId)
   if (!variant) notFound()
 
