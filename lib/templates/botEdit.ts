@@ -37,10 +37,10 @@ const FIELDS: Record<string, (v: unknown) => unknown> = {
   brideName2: str(120), groomName2: str(120), brideParents2: str(160), groomParents2: str(160),   // 8 Dec 2026: 2 couples in 1 invite (Rs 1,399)
   nameOrder: oneOf('brideFirst', 'groomFirst'), monogram: str(12),
   monogramStyle: oneOf('script', 'caps'), nameStyle: oneOf('serif', 'script'), showCountdown: bool, showLocation: bool,
-  showWeddingDetails: bool, showPetals: bool, audioUrl: audio, photoUrl: photo,
+  showWeddingDetails: bool, showPetals: bool, audioUrl: audio, photoUrl: photo, posterUrl: photo,   // 10 Dec 2026: couple's poster = opening page + link preview
   colorPresetId: oneOf(...Object.values(RELIGION_PRESETS).flat().map(p => p.id)),   // 8 Dec 2026: recolour (Mufeed: maroon like his reference)
 }
-const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'footerBlessing', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
+const CLEARABLE = new Set(['endDate', 'time', 'venueCity', 'venueAddress', 'mapsUrl', 'heroSubtitle', 'closingLine', 'footerBlessing', 'brideParents', 'groomParents', 'monogram', 'audioUrl', 'photoUrl', 'posterUrl', 'brideName2', 'groomName2', 'brideParents2', 'groomParents2'])
 
 export type EditResult = {
   ok: boolean; id?: string; status?: string; previewUrl?: string; liveUrl?: string; pageUrl?: string

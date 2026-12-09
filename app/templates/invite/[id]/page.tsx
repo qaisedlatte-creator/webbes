@@ -2,14 +2,20 @@ import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getInvite } from '@/lib/templates/invites'
 import TemplateRenderer from '@/components/templates/TemplateRenderer'
+import PosterIntro from '@/components/templates/template-01/PosterIntro'
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const invite = await getInvite(id)
   if (!invite) return {}
+  const title = `${invite.data.brideName} & ${invite.data.groomName}`
+  // 10 Dec 2026 (Friday): the couple's poster (data.posterUrl) is the link preview photo on WhatsApp.
+  const poster = invite.status === 'paid' ? (invite.data as { posterUrl?: string | null }).posterUrl : null
+  const description = `You're invited${invite.data.eventLabel ? ` to the ${invite.data.eventLabel}` : ''}. Tap to open the invitation.`
   return {
-    title: `${invite.data.brideName} & ${invite.data.groomName}`,
+    title, description,
     robots: { index: false, follow: false },
+    ...(poster ? { openGraph: { title, description, type: 'website', images: [{ url: poster }] }, twitter: { card: 'summary_large_image', title, description, images: [poster] } } : {}),
   }
 }
 
@@ -28,6 +34,9 @@ export default async function InvitePage({ params }: { params: Promise<{ id: str
             view responses
           </a>
         </div>
+      )}
+      {(invite.data as { posterUrl?: string | null }).posterUrl && (
+        <PosterIntro src={(invite.data as { posterUrl?: string | null }).posterUrl as string} names={`${invite.data.brideName} & ${invite.data.groomName}`} />
       )}
       <TemplateRenderer templateId={invite.templateId} religion={invite.religion} data={invite.data} watermark={false} rsvpEnabled={invite.rsvpEnabled} inviteId={invite.id} />
     </>
