@@ -1,0 +1,81 @@
+{
+  "slug": "ai-receptionist-dental-clinics",
+  "title": "AI Receptionist for Dental Clinics: Booking, Reminders and When to Hand Over to a Person",
+  "description": "How an AI receptionist for dental clinics should book by treatment, send reminders and pass pain or emergency messages straight to your staff.",
+  "keyword": "AI receptionist for dental clinics",
+  "date": "2026-12-10",
+  "readMinutes": 6,
+  "intro": [
+    "An AI receptionist for dental clinics is not a general chatbot with a tooth logo on it. A dental front desk has its own problems: appointments of very different lengths, patients who forget their second sitting, and messages at 11 pm from someone with a swollen face. If the AI handles the first two well but gets the third one wrong, it does more harm than good.",
+    "This guide covers the three jobs that matter most for a dental clinic in Kerala or the UAE: booking the right slot, sending reminders that patients act on, and clear rules for handing pain and emergency messages to a person. If you want the general picture for all kinds of clinics first, read our [guide to AI receptionists for clinics in Kerala](/blog/ai-receptionist-clinics-kerala). This post goes deeper on dental."
+  ],
+  "sections": [
+    {
+      "heading": "Why a dental front desk is harder than it looks",
+      "paragraphs": [
+        "A general clinic books most patients into the same 10 or 15 minute slot. A dental clinic does not. A check-up, a scaling, a filling, a root canal sitting and an implant consultation all need different amounts of chair time. Some need a specific dentist. Some need the X-ray room free.",
+        "On top of that, much dental work happens over several visits. Root canals, crowns, braces and aligners all depend on the patient coming back on time. And unlike most clinics, a good share of your messages are about pain. Your receptionist, human or AI, has to tell the difference between \"my tooth is a bit sensitive\" and \"my jaw is swelling and I cannot swallow\"."
+      ]
+    },
+    {
+      "heading": "What an AI receptionist for dental clinics should handle",
+      "paragraphs": [
+        "Start with the questions your staff answer every day. Timings, location, parking, which dentist is in on Saturday, whether you accept a certain insurance card, the consultation fee, and how to reschedule. These have fixed answers, and the AI can give them instantly on WhatsApp or your website, at any hour.",
+        "Then booking. The AI should ask what the visit is for, offer slots that fit that treatment, and confirm in writing with the date, time, dentist and clinic location. It should not guess. If a patient says \"I need my tooth checked\", it books a consultation, not a root canal sitting.",
+        "Most clinics we speak to run this on WhatsApp, because that is where patients already message. If you are unsure which WhatsApp setup you need for automated booking and reminders, our post on [the WhatsApp Business app versus the API](/blog/whatsapp-business-app-vs-api) explains the difference."
+      ]
+    },
+    {
+      "heading": "Booking by treatment, not by time slot",
+      "paragraphs": [
+        "The single most useful thing you can do before setting up an AI receptionist is write a simple treatment table. For each type of visit, note how long it takes, which dentists do it, and whether it needs any equipment or room. A clinic owner can usually do this in an hour with the senior receptionist.",
+        "The AI then books against that table. A new patient asking about braces gets an orthodontic consultation with the right dentist. A patient coming for the second root canal sitting gets the longer slot with the dentist who started the treatment. This is where most double bookings and overruns are avoided.",
+        "Keep a few slots each day that the AI cannot book. These are for walk-ins, urgent cases and your staff's own judgement. Letting software fill every minute of the day leaves no room for the patient in pain who needs to be seen today."
+      ]
+    },
+    {
+      "heading": "Reminders patients actually respond to",
+      "paragraphs": [
+        "A reminder only helps if the patient can act on it in one tap. Send one the day before and one on the morning of the appointment, each with simple choices: confirm, reschedule or cancel. When a patient taps reschedule, the AI offers new slots straight away and frees the old one for someone else.",
+        "Dental clinics can go further than most. Send a follow-up when the next sitting of a multi-visit treatment is due. Send the care instructions after an extraction, in the patient's language. Send a recall message when a cleaning or a braces review is due. These are messages your staff mean to send but rarely have time for.",
+        "Keep the tone short and plain. One reminder that reads like a person wrote it works better than three that feel like spam."
+      ]
+    },
+    {
+      "heading": "Hand-off rules for pain and emergencies",
+      "paragraphs": [
+        "This is the part to write down before anything goes live. The AI must never diagnose, never suggest medicine and never tell a patient that something can wait. Its job is to spot certain words and situations and pass the conversation to a person immediately.",
+        "Agree the trigger list with your dentists. A sensible starting list: swelling of the face or jaw, bleeding that does not stop after an extraction, a tooth knocked out or broken in an accident, severe pain that stops the patient sleeping or eating, fever along with tooth pain, and any trouble swallowing or breathing. For the last one, the AI should tell the patient to go to the nearest hospital emergency department or call emergency services, and then alert your staff.",
+        "During opening hours, a hand-off should ping the front desk phone and the duty dentist, with the patient's name, number and the message they sent. Out of hours, the AI should give the patient your emergency contact number if you have one, and clearly tell them it is an automated reply. It should never leave a pain message sitting unanswered until the morning without saying so.",
+        "Also add a simple rule: if the patient asks for a person, they get a person. No arguing, no loops."
+      ]
+    },
+    {
+      "heading": "Language and local details in Kerala and the UAE",
+      "paragraphs": [
+        "In Kerala, patients often type in Malayalam, English, or Malayalam written in English letters. Your AI receptionist should understand all three and reply in the same style. In the UAE, a clinic may hear from patients writing in English, Arabic, Hindi, Urdu and Malayalam in the same week.",
+        "Patient records need care in both places. Keep the AI to booking details and the messages patients send, and keep clinical notes in your practice software. Check your health authority's rules on patient data before connecting anything to your records system."
+      ]
+    },
+    {
+      "heading": "How to roll it out without risk",
+      "paragraphs": [
+        "Do not switch everything on at once. Start with answering common questions and sending reminders for existing bookings. Let your staff read every conversation for the first two weeks and flag anything the AI got wrong. Then add booking, and only after that, the out-of-hours replies.",
+        "Your website matters here too. If patients cannot find your WhatsApp link, timings and treatment pages quickly on their phone, the AI never gets the chance to help. We build clinic sites with this in mind, whether you are in [Kerala](/web-design-kerala) or the [UAE](/web-design-uae)."
+      ]
+    },
+    {
+      "heading": "The short version",
+      "paragraphs": [
+        "Write a treatment table so bookings fit the chair time. Send one-tap reminders and follow-ups for multi-visit work. Agree a clear list of pain and emergency triggers that always go to a person, and test it before launch. You can see how we set up booking and WhatsApp systems on our [AI automation page](/ai-automation). If you want to talk through your own clinic's front desk, [book a free call](/book) and we will walk through it with you."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What can an AI receptionist do for a dental clinic?", "a": "It can answer common questions such as timings, location and consultation fees, book appointments according to treatment type and dentist, send reminders with confirm or reschedule options, and send follow-ups for multi-visit treatments and recalls. It should pass pain, emergency and clinical questions to a person." },
+    { "q": "Should an AI receptionist give advice about tooth pain?", "a": "No. It should never diagnose or suggest medicine. It should recognise signs such as facial swelling, heavy bleeding, a knocked-out tooth or trouble breathing, alert clinic staff straight away, and tell the patient to seek emergency care where needed." },
+    { "q": "How does an AI receptionist avoid double bookings at a dental clinic?", "a": "It books against a treatment table that lists how long each type of visit takes and which dentist or room it needs, and it works from the clinic's live calendar. Keeping a few slots each day that only staff can book leaves room for urgent cases." },
+    { "q": "Can an AI receptionist reply in Malayalam or Arabic?", "a": "Yes. It can be set up to understand and reply in Malayalam, Malayalam typed in English letters, English, Arabic and other common languages, so patients in Kerala and the UAE get answers in the way they wrote." }
+  ],
+  "related": ["whatsapp-ai-chatbot-2026", "automate-customer-support-human-touch"]
+}
