@@ -90,7 +90,9 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
   // 4 Dec 2026: a custom event (e.g. Engagement) also changes the default hero line, e.g. '... celebrate our Engagement'
   const heroSubtitle = data.heroSubtitle || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.heroSubtitle.replace(terminology.eventLabel, data.eventLabel) : terminology.heroSubtitle)
   // 5 Dec 2026: the cover screen follows a custom event too ('A Nikah Invitation' -> 'A Wedding Invitation')
-  const invitationLabel = (data as { invitationLabel?: string }).invitationLabel || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.invitationLabel.replace(terminology.eventLabel, data.eventLabel) : terminology.invitationLabel)
+  // 10 Dec 2026: fix the article when the event starts with a vowel ('A Engagement Invitation' -> 'An Engagement Invitation')
+  const invitationLabel = ((data as { invitationLabel?: string }).invitationLabel || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.invitationLabel.replace(terminology.eventLabel, data.eventLabel) : terminology.invitationLabel))
+    .replace(/^(A)(\s+)(?=[AEIOUaeiou])/, '$1n$2')
   const closingLine = data.closingLine || terminology.closingLine
   const footerBlessing = data.footerBlessing || terminology.footerBlessing
   const audioSrc = data.audioUrl || music.src
