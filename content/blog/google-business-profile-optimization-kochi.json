@@ -1,0 +1,83 @@
+{
+  "slug": "google-business-profile-optimization-kochi",
+  "title": "Google Business Profile Optimization in Kochi: Categories, Photos, Reviews and Near Me Searches",
+  "description": "A practical guide to Google Business Profile optimization in Kochi: choosing categories, adding photos, getting reviews and linking to the right service pages.",
+  "keyword": "Google Business Profile optimization Kochi",
+  "date": "2026-12-11",
+  "readMinutes": 6,
+  "intro": [
+    "When someone in Edappally types \"dentist near me\" or \"printing shop near me\", the first thing they usually see is a map with three businesses under it. Your website comes later, if at all. That map is powered by Google Business Profile, and good Google Business Profile optimization in Kochi is often the cheapest way for a small business to get more calls this month.",
+    "Most profiles we look at are half finished. The category is wrong, the photos are from the opening day, the last review reply was two years ago and the website link points to the home page. None of this is hard to fix. This guide walks through what to change, in the order we would change it, for businesses in Kerala and the UAE."
+  ],
+  "sections": [
+    {
+      "heading": "How Google decides who shows up for near me searches",
+      "paragraphs": [
+        "Google says local results are based on three things: relevance, distance and prominence. Relevance is how well your profile matches what the person searched. Distance is how far you are from them, or from the place named in the search. Prominence is how well known your business is, which includes your reviews, your rating and what the rest of the web says about you.",
+        "You cannot move your shop closer to every customer. You can control relevance and prominence. Everything below is about those two."
+      ]
+    },
+    {
+      "heading": "Get the primary category exactly right",
+      "paragraphs": [
+        "Your primary category is the single most important choice in the profile. It tells Google what you are. A bakery in Kaloor that picked \"Cafe\" will struggle to show up for \"cake shop near me\". A clinic that picked \"Medical Centre\" instead of \"Dental Clinic\" is competing in the wrong list.",
+        "Pick the most specific category that describes your main business. Then add a few secondary categories for real services you offer. A hotel like Hotel Grand Blue Star would use \"Hotel\" as primary and could add a restaurant category only if the restaurant is open to the public. Do not add categories for things you do once a year. Wrong categories bring wrong calls.",
+        "A simple test: search your main service in Google Maps, open the top three competitors and see which primary category each one uses. That shows you what Google already rewards for that search in Kochi."
+      ]
+    },
+    {
+      "heading": "Fill in the parts people skip",
+      "paragraphs": [
+        "Business name: use your real name as it appears on your board. Adding words like \"Best Web Design Kochi\" to the name breaks Google's guidelines and can get the profile suspended. It is not worth the risk.",
+        "Hours: keep them correct, and set special hours for Onam, Vishu, Eid, Christmas and other holidays. A customer who drives over to find the shutter down will not come back, and may leave a one star review.",
+        "Services and products: list each service with a short plain description. This helps relevance, because Google reads these when matching searches. If you are a printing company, list banners, visiting cards, vehicle branding and signage as separate services, not one line that says \"all printing works\".",
+        "Description: two or three sentences on what you do, where you are and who you serve. Write it for a person, not for a keyword tool."
+      ]
+    },
+    {
+      "heading": "Photos that actually help",
+      "paragraphs": [
+        "People look at photos before they call. Add real photos of the outside of your building so people can find you, the inside, your team at work and your actual products. Stock photos do not help, and customers can tell.",
+        "For a hotel, that means rooms, bathrooms, the view and the entrance from the road. For a clothing store like Prism India, it means products on real people and close ups of the fabric. For a food brand like Hearthy India, the packs as they look on a shelf.",
+        "Add a few new photos every month instead of fifty on one day. Check what customers have uploaded too, because those show up on your profile whether you like them or not."
+      ]
+    },
+    {
+      "heading": "Reviews: how to get them and how to reply",
+      "paragraphs": [
+        "Reviews feed prominence, and they are what people read before choosing between you and the shop next door. The easiest way to get more is to ask at the right moment: right after a good result. Copy the review link from your profile and send it on WhatsApp with a short thank you message. Many happy customers simply never thought of leaving one.",
+        "Do not offer discounts or gifts in exchange for reviews, and do not buy them. Both are against Google's policies, and fake reviews can be removed in bulk along with your rating.",
+        "Reply to every review. For good ones, thank the person and mention what they bought or used, in a natural way. For bad ones, reply calmly, give your side in one or two lines and offer a phone number to sort it out. Future customers read your reply more closely than the complaint."
+      ]
+    },
+    {
+      "heading": "Link to the right page, not just the home page",
+      "paragraphs": [
+        "Your profile has a website field, and most businesses paste in the home page. If you have one location and one main service, that is fine. If you offer several services, it is usually better to make sure your site has a separate page for each one, and link the profile to the page that matches your primary category.",
+        "This matters because Google compares your profile with your website. If the profile says \"Dental Clinic\" and the linked page talks about everything except dentistry, the signal is weak. A focused page with your name, address and phone number written the same way as on the profile makes the match clear. Structured data helps here too. When we rebuilt the Al Hilal Print site, we added structured data so search engines could read the business details clearly for UAE search.",
+        "If you have two branches, each branch gets its own profile and its own page on the website. Our [guide to choosing a web design company in Kochi](/blog/choose-web-design-company-kochi) explains why one page per service matters, and our [web design in Kochi](/web-design-kochi) page shows how we set this up for local businesses."
+      ]
+    },
+    {
+      "heading": "Track the calls, not just the views",
+      "paragraphs": [
+        "The profile shows you calls, direction requests and website clicks. Check them once a month. Add a tracking tag to the website link so you can see in your analytics which visits came from the map, and which page they landed on.",
+        "If most of your enquiries arrive on WhatsApp after hours, a [WhatsApp AI agent](/ai-automation) can answer the common questions straight away and pass serious leads to you in the morning. A good profile brings the enquiry. Replying quickly is what turns it into a booking."
+      ]
+    },
+    {
+      "heading": "A short checklist",
+      "paragraphs": [
+        "Correct primary category and a few honest secondary ones. Real business name. Correct hours, including holidays. Every service listed. Fresh photos each month. A review request sent after each good job, and a reply to every review. The website link pointing to a matching service page. Monthly check of calls and clicks.",
+        "If you want us to look at your profile and your website together and tell you what to fix first, [book a free 10 minute call](/book). You can also see the sites we have built on our [portfolio](/portfolio)."
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "What is the most important part of Google Business Profile optimization in Kochi?", "a": "The primary category. It tells Google what your business is and decides which searches you can appear for. Choose the most specific category for your main service, then add a few secondary categories only for services you really offer." },
+    { "q": "How do I show up for near me searches on Google Maps?", "a": "Google ranks local results on relevance, distance and prominence. You cannot change distance, but you can improve relevance with the right categories, a full services list and a matching website page, and improve prominence with genuine reviews, replies to every review and consistent business details across the web." },
+    { "q": "Can I add keywords to my business name on Google?", "a": "No. Google's guidelines say the name must match your real business name as used on your signage and documents. Adding keywords like a city or service can lead to the profile being suspended." },
+    { "q": "Should my Google Business Profile link to my home page?", "a": "Only if you have one location and one main service. Otherwise link to the page on your website that matches your primary category, with the same name, address and phone number as the profile. Each branch should have its own profile and its own page." }
+  ],
+  "related": ["signs-losing-leads-slow-response", "whatsapp-business-automation-guide"]
+}
