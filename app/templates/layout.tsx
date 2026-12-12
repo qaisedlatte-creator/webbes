@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Cinzel, Cormorant_Garamond, Great_Vibes, Amiri, Josefin_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import './invite-globals.css'
 
 // Overrides the root layout's agency-wide keywords/description for the whole
@@ -19,39 +19,43 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// 12 Dec 2026 (Friday): self-hosted (next/font/local). Vercel builds kept failing inside next/font/google
+// ("Cannot read properties of null (reading '1')") so the invite fonts now ship from app/templates/fonts.
+const cinzel = localFont({
+  src: [{ path: './fonts/cinzel-normal-400-700.woff2', weight: '400 700', style: 'normal' }],
   variable: '--invite-heading',
   display: 'swap',
 })
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const cormorant = localFont({
+  src: [
+    { path: './fonts/cormorant-normal-300-700.woff2', weight: '300 700', style: 'normal' },
+    { path: './fonts/cormorant-italic-300-700.woff2', weight: '300 700', style: 'italic' },
+  ],
   variable: '--invite-serif',
   display: 'swap',
 })
 
-const greatVibes = Great_Vibes({
-  subsets: ['latin'],
-  weight: ['400'],
+const greatVibes = localFont({
+  src: [{ path: './fonts/greatvibes-normal-400.woff2', weight: '400', style: 'normal' }],
   variable: '--invite-script',
   display: 'swap',
 })
 
-const amiri = Amiri({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
+const amiri = localFont({
+  src: [
+    { path: './fonts/amiri-normal-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/amiri-normal-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/amiri-italic-400.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/amiri-italic-700.woff2', weight: '700', style: 'italic' },
+  ],
   variable: '--invite-arabic',
   display: 'swap',
+  preload: false,
 })
 
-const josefin = Josefin_Sans({
-  subsets: ['latin'],
-  weight: ['100', '300', '400'],
+const josefin = localFont({
+  src: [{ path: './fonts/josefin-normal-100-400.woff2', weight: '100 400', style: 'normal' }],
   variable: '--invite-label',
   display: 'swap',
 })
