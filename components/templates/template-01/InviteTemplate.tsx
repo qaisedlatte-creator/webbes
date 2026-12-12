@@ -50,7 +50,7 @@ export function coverName(full: string): string {
   const name = (full || '').trim().replace(/\s+/g, ' ')
   if (!name) return name
   const words = name.split(' ')
-  if (words.length <= 2 && name.length <= 14) return name
+  if (words.length === 1 || name.length <= 10) return name
   // drop initials ("S.", "M", "S.M.") and honorific/common first parts, keep the first real given name
   const real = words.filter((w) => w.replace(/\./g, '').length > 2 && !/^([A-Za-z]\.)+[A-Za-z]?\.?$/.test(w))
   const given = real.filter((w) => !NAME_PREFIXES.test(w.replace(/\./g, '')))
