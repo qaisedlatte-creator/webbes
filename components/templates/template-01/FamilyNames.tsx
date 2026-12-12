@@ -22,11 +22,12 @@ function ParentCard({ name, parents, label, theme }: { name: string; parents: st
       className="flex-1 text-center p-7 md:p-8 rounded-[18px]"
       style={{ background: withAlpha(theme.cardBg, 0.88), border: `1px solid ${withAlpha(theme.gold, 0.22)}`, boxShadow: `0 8px 40px ${withAlpha(theme.accentDarkest, 0.1)}` }}
     >
-      <p className="tracking-[0.28em] text-xs uppercase mb-3" style={{ fontFamily: 'var(--invite-label)', color: theme.label, fontWeight: 300 }}>
-        {label}
-      </p>
+      {/* 12 Dec 2026 (Qais): name first, then "son of / daughter of", then the parents. Label above the name read as if the child were the parent. */}
       <p className="italic mb-2" style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1.1rem, 3vw, 1.35rem)', color: theme.ink }}>
         {name}
+      </p>
+      <p className="tracking-[0.28em] text-xs uppercase mb-2" style={{ fontFamily: 'var(--invite-label)', color: theme.label, fontWeight: 300 }}>
+        {label}
       </p>
       <p style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(1rem, 3.4vw, 1.1rem)', color: withAlpha(theme.ink, 0.8), lineHeight: 1.6, whiteSpace: 'pre-line' }}>{parents}</p>
     </motion.div>
