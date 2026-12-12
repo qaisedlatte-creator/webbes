@@ -25,8 +25,10 @@
 }
 
 .invite-bg-img {
-  filter: blur(var(--scroll-blur, 0px)) brightness(var(--scroll-dim, 1));
-  transition: filter 0.25s ease-out;
+  /* 12 Dec: blur removed (re-blurring a full-screen fixed image every scroll frame made phones stutter) */
+  filter: brightness(var(--scroll-dim, 1));
+  transform: translateZ(0);
+  will-change: filter;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -43,6 +43,21 @@ function initials(name: string) {
   return name.trim().charAt(0).toUpperCase() || '?'
 }
 
+// 12 Dec 2026 (Friday): long full names ("Syed Tanveer Ahmed & S. M. Ayesha Siddiqua") wrapped into 3 messy
+// lines on the phone cover. The cover/hero/seal use a short first name; family cards + footer keep full names.
+const NAME_PREFIXES = /^(syed|sayyid|sayed|mohammed|mohammad|muhammad|muhammed|mohamed|mohd|md|sheikh|shaikh|mr|mrs|ms|miss|dr|adv|er|sri|shri|smt|kumari)$/i
+export function coverName(full: string): string {
+  const name = (full || '').trim().replace(/\s+/g, ' ')
+  if (!name) return name
+  const words = name.split(' ')
+  if (words.length <= 2 && name.length <= 14) return name
+  // drop initials ("S.", "M", "S.M.") and honorific/common first parts, keep the first real given name
+  const real = words.filter((w) => w.replace(/\./g, '').length > 2 && !/^([A-Za-z]\.)+[A-Za-z]?\.?$/.test(w))
+  const given = real.filter((w) => !NAME_PREFIXES.test(w.replace(/\./g, '')))
+  const pick = given[0] || real[0] || words[0]
+  return pick.replace(/\.$/, '')
+}
+
 export default function InviteTemplate({ religion, data, watermark = false, skipReveal = false, themeOverride, forcedBackground, rsvpEnabled = false, inviteId, reveal = 'envelope' }: Props) {
   const [isLoaded, setIsLoaded] = useState(skipReveal)
   const onComplete = useCallback(() => setIsLoaded(true), [])
@@ -63,7 +78,6 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
       ticking = true
       requestAnimationFrame(() => {
         const progress = Math.min(window.scrollY / vh, 1)
-        document.documentElement.style.setProperty('--scroll-blur', `${(progress * 8).toFixed(1)}px`)
         document.documentElement.style.setProperty('--scroll-dim', `${(1 - progress * 0.25).toFixed(3)}`)
         document.documentElement.style.setProperty('--petals-opacity', `${Math.max(0, 1 - progress * 2).toFixed(3)}`)
         ticking = false
@@ -85,7 +99,10 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
   const second: [string, string] | null = data.brideName2?.trim() && data.groomName2?.trim()
     ? (data.nameOrder === 'groomFirst' ? [data.groomName2.trim(), data.brideName2.trim()] : [data.brideName2.trim(), data.groomName2.trim()])
     : null
-  const monogram = data.monogram?.trim() || (second ? `${initials(firstName)}${initials(secondName)} & ${initials(second[0])}${initials(second[1])}` : `${initials(firstName)} & ${initials(secondName)}`)
+  // short names for the cover, seal, curtain and hero (full names stay in FamilyNames + Footer)
+  const [firstShort, secondShort] = [coverName(firstName), coverName(secondName)]
+  const secondShortPair: [string, string] | null = second ? [coverName(second[0]), coverName(second[1])] : null
+  const monogram = data.monogram?.trim() || (second ? `${initials(firstShort)}${initials(secondShort)} & ${initials(secondShortPair![0])}${initials(secondShortPair![1])}` : `${initials(firstShort)} & ${initials(secondShort)}`)
   const eventLabel = data.eventLabel || terminology.eventLabel
   // 4 Dec 2026: a custom event (e.g. Engagement) also changes the default hero line, e.g. '... celebrate our Engagement'
   const heroSubtitle = data.heroSubtitle || (data.eventLabel && terminology.eventLabel && data.eventLabel !== terminology.eventLabel ? terminology.heroSubtitle.replace(terminology.eventLabel, data.eventLabel) : terminology.heroSubtitle)
@@ -106,9 +123,9 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
     <div style={{ fontFamily: 'var(--invite-label)', backgroundColor: theme.bodyBg, color: theme.ink, minHeight: '100%', position: 'relative' }}>
       {!skipReveal && reveal === 'curtain' && !isLoaded && (
         <CurtainReveal
-          firstName={firstName}
-          secondName={secondName}
-          second={second}
+          firstName={firstShort}
+          secondName={secondShort}
+          second={secondShortPair}
           topLine={data.heroSubtitle?.trim() && data.heroSubtitle.length < 60 ? data.heroSubtitle : 'Together with their families'}
           dateDotted={formatDateDotted(data.date)}
           onComplete={onComplete}
@@ -116,9 +133,9 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
       )}
       {!skipReveal && reveal !== 'curtain' && (
         <LoadingScreen
-          brideName={firstName}
-          groomName={secondName}
-          second={second}
+          brideName={firstShort}
+          groomName={secondShort}
+          second={secondShortPair}
           monogram={monogram}
           monogramCaps={data.monogramStyle === 'caps'}
           namesSerif={(data as any).nameStyle === 'serif'}
@@ -129,6 +146,9 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
         />
       )}
 
+      {/* 12 Dec: start loading the background while the envelope is still closed (it only mounted after opening, so phones saw a blank bg) */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <link rel="preload" as="image" href={backgroundImage} />
       <MusicToggle src={audioSrc} theme={theme} />
 
       {isLoaded && (
@@ -145,6 +165,8 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
               alt=""
               aria-hidden="true"
               className="invite-bg-img"
+              decoding="async"
+              fetchPriority="high"
               style={
                 usingStockAsset
                   ? // Full poster compositions (arch, corners, text) need to show
@@ -177,9 +199,9 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
               <main>
                 <ScrollParallax enabled={religion === 'christian'}>
                   <Hero
-                    brideName={firstName}
-                    groomName={secondName}
-                    second={second}
+                    brideName={firstShort}
+                    groomName={secondShort}
+                    second={secondShortPair}
                     eventLabel={eventLabel}
                     subtitle={heroSubtitle}
                     dateLong={formatDateLong(data.date)}

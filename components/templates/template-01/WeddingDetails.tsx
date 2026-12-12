@@ -104,7 +104,7 @@ export default function WeddingDetails({ date, endDate, time, eventLabel, closin
   }
 
   return (
-    <section id="details" className="relative py-24 md:py-36 overflow-hidden">
+    <section id="details" className="relative py-10 md:py-16 overflow-hidden">
       <ConfettiRenderer particles={particles} />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
@@ -117,7 +117,7 @@ export default function WeddingDetails({ date, endDate, time, eventLabel, closin
             {eventLabel} Day
           </motion.h2>
 
-          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mt-5 mb-14">
+          <motion.div variants={fadeUp} className="flex items-center justify-center gap-3 mt-5 mb-8">
             <div className="h-px w-16" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.42)})` }} />
             <span style={{ color: theme.gold, fontSize: '8px' }}>✦</span>
             <div className="h-px w-16" style={{ background: `linear-gradient(to left, transparent, ${withAlpha(theme.gold, 0.42)})` }} />

@@ -18,7 +18,7 @@ interface Props {
 
 export default function Footer({ brideName, groomName, second, date, footerBlessing, religion, theme }: Props) {
   return (
-    <footer id="footer" className="relative py-16 md:py-24 overflow-hidden" style={{ backgroundColor: withAlpha(theme.cardBg, 0.88), backdropFilter: 'blur(8px)' }}>
+    <footer id="footer" className="relative py-12 md:py-20 overflow-hidden" style={{ backgroundColor: withAlpha(theme.cardBg, 0.88), backdropFilter: 'blur(8px)' }}>
       <div className="absolute top-0 left-0 right-0 h-px" style={{ background: `linear-gradient(to right, transparent, ${withAlpha(theme.gold, 0.3)}, transparent)` }} />
 
       <div className="relative z-10 max-w-lg mx-auto px-6 text-center">

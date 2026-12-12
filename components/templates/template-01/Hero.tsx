@@ -76,7 +76,7 @@ export default function Hero({ brideName, groomName, second, eventLabel, subtitl
         <motion.h1
           variants={heroItem}
           className="italic font-light leading-none"
-          style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(3rem, 11vw, 5rem)', color: theme.ink, letterSpacing: '-0.01em' }}
+          style={{ fontFamily: 'var(--invite-serif)', fontSize: brideName.length > 9 || groomName.length > 9 ? 'clamp(2.4rem, 9vw, 4rem)' : 'clamp(3rem, 11vw, 5rem)', color: theme.ink, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}
         >
           {brideName}
         </motion.h1>
@@ -90,7 +90,7 @@ export default function Hero({ brideName, groomName, second, eventLabel, subtitl
         <motion.h1
           variants={heroItem}
           className="italic font-light leading-none"
-          style={{ fontFamily: 'var(--invite-serif)', fontSize: 'clamp(3rem, 11vw, 5rem)', color: theme.ink, letterSpacing: '-0.01em' }}
+          style={{ fontFamily: 'var(--invite-serif)', fontSize: brideName.length > 9 || groomName.length > 9 ? 'clamp(2.4rem, 9vw, 4rem)' : 'clamp(3rem, 11vw, 5rem)', color: theme.ink, letterSpacing: '-0.01em', overflowWrap: 'anywhere' }}
         >
           {groomName}
         </motion.h1>
@@ -112,8 +112,10 @@ export default function Hero({ brideName, groomName, second, eventLabel, subtitl
         </motion.p>
       </motion.div>
 
+      {/* 12 Dec: framer's y animation overwrote Tailwind's -translate-x-1/2, pushing the indicator right of centre. Centre with a full-width flex row instead. */}
+      <div className="absolute bottom-6 inset-x-0 z-20 flex justify-center pointer-events-none">
       <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
+        className="flex flex-col items-center gap-2"
         animate={{ y: [0, 7, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
       >
@@ -129,6 +131,7 @@ export default function Hero({ brideName, groomName, second, eventLabel, subtitl
           <path d="M1 1L10 10L19 1" stroke={withAlpha(theme.accent, 0.5)} strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       </motion.div>
+      </div>
     </section>
   )
 }
