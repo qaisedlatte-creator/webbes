@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
+import ClientMarquee from '@/components/ClientMarquee'
 import HeroCinematic from '@/components/HeroCinematic'
 import { DEMOS, demoWaLink } from '@/components/DemoPicker'
 import { TEMPLATE_VARIANTS } from '@/lib/templates/posterVariants'
@@ -88,7 +89,7 @@ export default function HomeClient() {
         }}
       />
       {/* HERO — AI automation pain point, opens the page */}
-      <HeroCinematic text="You message a business on WhatsApp. Nobody replies for six hours." speed={22}>
+      <HeroCinematic text="You message a business on WhatsApp. Nobody replies for six hours." speed={22} footer={<ClientMarquee />}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
           <p style={{ fontFamily: 'var(--font-dm-sans), sans-serif', fontSize: '1rem', color: 'rgba(255,255,255,0.55)', maxWidth: 560, lineHeight: 1.6, textAlign: 'center' }}>
             I build the AI agent that replies instantly instead. Webbes — AI automation, wedding invitations, and websites. Kochi, India.

@@ -6,9 +6,10 @@ interface Props {
   text: string
   speed?: number          // ms per character — default 18
   children?: React.ReactNode  // fades in after typing completes
+  footer?: React.ReactNode    // pinned to the bottom of the hero (e.g. client logo strip)
 }
 
-export default function HeroCinematic({ text, speed = 18, children }: Props) {
+export default function HeroCinematic({ text, speed = 18, children, footer }: Props) {
   const [displayed, setDisplayed] = useState('')
   const [done, setDone] = useState(false)
   const [showChildren, setShowChildren] = useState(false)
@@ -93,6 +94,7 @@ export default function HeroCinematic({ text, speed = 18, children }: Props) {
           {children}
         </div>
       )}
+      {footer}
     </section>
   )
 }
