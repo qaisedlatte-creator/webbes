@@ -243,6 +243,25 @@ export default function InviteTemplate({ religion, data, watermark = false, skip
                     scrollStyle={religion === 'christian' ? 'slide' : 'scale'}
                   />
                 )}
+                {(data.extraEvents || []).filter(ev => ev && ev.label && ev.date).map((ev, i) => (
+                  <div key={`extra-${i}`}>
+                    {data.showWeddingDetails && (
+                      <WeddingDetails date={ev.date} time={ev.time || ''} eventLabel={ev.label} closingLine={ev.closingLine || ''} theme={theme} />
+                    )}
+                    {data.showLocation && (
+                      <Location
+                        venue={ev.venue || 'Venue to be announced'}
+                        venueCity={ev.venueCity || ''}
+                        venueAddress={ev.venueAddress || ''}
+                        date={ev.date}
+                        eventLabel={ev.label}
+                        mapsUrl={ev.mapsUrl || ''}
+                        theme={theme}
+                        scrollStyle={religion === 'christian' ? 'slide' : 'scale'}
+                      />
+                    )}
+                  </div>
+                ))}
                 {rsvpEnabled && inviteId && <RSVP inviteId={inviteId} theme={theme} style={data.rsvpStyle} />}
                 {data.showFooter && (
                   <Footer brideName={firstName} groomName={secondName} second={second} date={data.date} footerBlessing={footerBlessing} religion={religion} theme={theme} />

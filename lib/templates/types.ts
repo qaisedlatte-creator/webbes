@@ -70,6 +70,8 @@ export interface InviteData {
   heroSubtitle: string;
   closingLine: string;
   footerBlessing: string;
+  /** 13 Dec 2026: extra events after the main one (e.g. Valima after Nikah), each with its own date, time and venue section. */
+  extraEvents?: { label: string; date: string; time: string; venue: string; venueCity?: string; venueAddress?: string; mapsUrl?: string; closingLine?: string }[];
   /** Which name appears first everywhere the couple's names are shown together. */
   nameOrder: 'brideFirst' | 'groomFirst';
   /** Optional custom monogram (e.g. "S S"). Blank/missing = initials of the two names in nameOrder. */
