@@ -171,12 +171,20 @@ export async function createPreviewShareLink(id: string): Promise<string> {
   return token
 }
 
-export async function consumeShareToken(token: string): Promise<InviteRecord | null> {
+/** 13 Dec 2026: an unpaid preview is one sitting only. The window opens at the first real open
+ *  (link-preview bots and staff checks don't count) and an edit to the invite reopens it. */
+export const PREVIEW_WINDOW_MS = 2 * 60 * 60 * 1000
+export async function consumeShareToken(token: string, opts: { count?: boolean } = {}): Promise<(InviteRecord & { previewExpired?: boolean }) | null> {
   const row = await prisma.invite.findUnique({ where: { previewShareToken: token } })
   if (!row) return null
-  if (!row.previewShareViewedAt) {
+  if (row.status === 'paid' || opts.count === false) return toRecord(row)
+  const viewed = row.previewShareViewedAt
+  const editedSinceView = viewed ? row.updatedAt.getTime() - viewed.getTime() > 5000 : false
+  if (!viewed || editedSinceView) {
     await prisma.invite.update({ where: { id: row.id }, data: { previewShareViewedAt: new Date() } })
+    return toRecord(row)
   }
+  if (Date.now() - viewed.getTime() > PREVIEW_WINDOW_MS) return { ...toRecord(row), previewExpired: true }
   return toRecord(row)
 }
 
